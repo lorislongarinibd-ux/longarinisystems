@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://longarinisystems.it/sitemap.xml
