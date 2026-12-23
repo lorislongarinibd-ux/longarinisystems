@@ -170,7 +170,7 @@ button:hover{background:#fff;color:#000}
   .piede p{text-align:left;margin-left:0}
 }
 
-/* ---- signature ---- */
+
 .scena{overflow-x:clip}
 .riga{display:block;translate:calc((1 - var(--o,1)) * var(--dx,0px)) 0}
 .scena:first-child .riga{animation:riga-entra 1.5s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--n) * .13s + .25s)}
@@ -181,7 +181,7 @@ button:hover{background:#fff;color:#000}
 @media (max-width:820px){.riga{translate:calc((1 - var(--o,1)) * var(--dx,0px) * .4) 0}}
 @media (prefers-reduced-motion:reduce){.riga{translate:none;animation:none!important}#parole{animation:none}}
 
-/* ---- carousel cards: text and drawing never share space on narrow screens ---- */
+
 .quadro{position:absolute;inset:0}
 @media (max-width:820px){
   .carta{height:auto;min-height:max(540px,74vh)}
@@ -196,7 +196,7 @@ button:hover{background:#fff;color:#000}
   .corsa .carta.carta.t5 .n{font-size:58vw}
 }
 
-/* ---- LINEE: product lines, a second sideways track (kit/linee.js). The home takes this block as it is ---- */
+
 .linee{background:#000;color:#f4f5f7;position:relative;z-index:2;padding:17vh 0 11vh;overflow:hidden}
 .linee-testa{padding:0 var(--m);margin-bottom:9vh}
 .linee-testa h2{font-size:clamp(46px,7.6vw,146px)}
@@ -228,7 +228,7 @@ button:hover{background:#fff;color:#000}
   .linea b{font-size:11.2vw}
   .linea p,.linea:nth-child(even) p{font-size:17px;width:auto;margin:14px 9vw 0 0}
 }
-/* ---- fine LINEE ---- */
+
 
 .eroe .fisso::before{background:linear-gradient(to top,rgba(0,0,0,.94) 0%,rgba(0,0,0,.72) 24%,rgba(0,0,0,0) 50%)}
 .venue .fisso::before{background:linear-gradient(to right,rgba(0,0,0,.95) 0%,rgba(0,0,0,.8) 34%,rgba(0,0,0,0) 62%)}
@@ -327,10 +327,11 @@ button[data-shock]:hover{background:#fff;border-color:#fff}
   .giudice p{margin-top:12px;font-size:15.5px;max-width:31ch}
   .g0,.g1,.g5{grid-row:1/6}.g2,.g3,.g4{grid-row:7/13;align-self:end}
 }
-@media (max-width:820px){/*t3*/
+@media (max-width:820px){
   .eroe .titolo,.venue .blocco{align-self:stretch}
 }
 @media (max-width:820px){.testata:not(.piena):not(.chiara){background:linear-gradient(#000 60%,#0000)}.testata{font-size:min(14px,3.6vw);gap:8px;white-space:nowrap}.linee .pista{height:auto;align-items:flex-start;padding:0 0 2vh;scroll-padding:0;scroll-snap-type:x mandatory}.linee .pista .linea,.linee .pista .linea:nth-child(even){flex:0 0 100%;width:100%;min-width:0;margin:0;padding:0 var(--m);scroll-snap-align:start;scroll-snap-stop:always}.linee .pista .linea:nth-child(even){text-align:right}.linee .pista .linea p{width:auto!important;margin-right:0!important;margin-left:0!important;padding-right:0;text-wrap:pretty}.corsa{gap:calc(2*var(--m))}.corsa .carta.carta{flex-basis:100%;scroll-snap-stop:always}.giostra{scale:1.2 1.2 1.2}.palco{-webkit-mask-image:linear-gradient(90deg,#0000,#000 13%,#000 87%,#0000);mask-image:linear-gradient(90deg,#0000,#000 13%,#000 87%,#0000)}}@media (max-width:820px) and (prefers-reduced-motion:no-preference){.riga{translate:clamp(-14px,calc((1 - var(--o,1))*var(--dx,0px)*.4),14px) 0}}@media (max-width:389px){.f.grande{font-size:11.3vw}}@media (max-width:820px){.linee:not(.confronto) .linea b{font-size:min(15vw,calc((100vw - 2*var(--m) - 4px)/var(--k)))}.linee:not(.confronto) .linea:nth-child(1) b{--k:3.78}.linee:not(.confronto) .linea:nth-child(2) b{--k:3.77}.linee:not(.confronto) .linea:nth-child(3) b{--k:4.22}.linee:not(.confronto) .linea:nth-child(4) b{--k:2.6}.linee:not(.confronto) .linea:nth-child(5) b{--k:6.74}.linee:not(.confronto) .linea:nth-child(6) b{--k:9.28}.linee:not(.confronto) .linea:nth-child(7) b{--k:5.76}.linee:not(.confronto) .linea:nth-child(8) b{--k:3.76}.linee:not(.confronto) .linea:nth-child(9) b{--k:6.16}}
+.atti{height:620vh;position:relative;overflow-x:clip;background:#000}.atti .fisso{opacity:1;padding-top:calc(var(--m) + 34px);isolation:isolate}.atti .fisso::before{display:none}.atti canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-2;display:block}.atti .velo{position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(to bottom,rgba(0,0,0,.72),rgba(0,0,0,0) 40%,rgba(0,0,0,0) 58%,rgba(0,0,0,.8))}.atti [data-atto]{opacity:0;will-change:transform,opacity}.atti h2{font-size:clamp(48px,8vw,158px);line-height:.88;letter-spacing:-.036em}.atti p{margin-top:20px;max-width:36ch;color:#fff;font-weight:560;text-wrap:pretty}.atti .limite{font-size:14px!important;font-weight:450;color:#c3cbdc;max-width:52ch;margin-top:12px}.atti .as{grid-column:1/12;grid-row:1/7}.atti .ad{grid-column:2/13;grid-row:1/7;justify-self:end;text-align:right}.atti .bs{grid-column:1/12;grid-row:6/13;align-self:end}.atti .bd{grid-column:2/13;grid-row:6/13;align-self:end;justify-self:end;text-align:right}.atti .ad p,.atti .bd p{margin-left:auto}.atti .forte h2{color:var(--ask)}.atti .cifra h2{font-size:clamp(110px,19vw,370px);font-stretch:68%;font-weight:880;line-height:.8;color:var(--bid)}@media (max-width:820px){.atti{height:540vh}.atti .fisso{display:grid;padding-top:calc(72px + env(safe-area-inset-top,0px))}.atti [data-atto]{grid-column:1/13}.atti h2{font-size:11.6vw}.atti .cifra h2{font-size:36vw}.atti p{margin-top:12px;font-size:15.5px;max-width:34ch}.atti .limite{font-size:11.5px!important;line-height:1.35;margin-top:8px;max-width:none}}
 </style>
 </head>
 <body>
@@ -441,7 +442,7 @@ button[data-shock]:hover{background:#fff;border-color:#fff}
     <div class="linea"><b>Risk</b><p>A check before every order. Automatic stop on delay, loss or missing data. Orderly liquidation.</p></div>
     <div class="linea"><b>Order<br>accounting</b><p>The full life of an order. One fill, one entry, also after a restart.</p></div>
     <div class="linea"><b>Reconstruction</b><p>The same day replayed event by event, down to the first that moves a balance out of line.</p></div>
-    <div class="linea"><b>Research</b><p>Simulation, observation, suspension and reassessment before a strategy can ask for capital.</p></div>
+    <div class="linea"><b>Research</b><p>It writes, examines and rejects on its own, day and night. Two separate counts before a strategy can ask for capital.</p></div>
     <div class="linea"><b>Audit<br>ledger</b><p>A history that can be checked again, replicated across validators on a test network.</p></div>
     <div class="linea"><b>Desks and<br>interfaces</b><p>Operator studio, owner and client portal, FIX 4.4, JSON-RPC, streaming data.</p></div>
   </div>
@@ -454,12 +455,23 @@ button[data-shock]:hover{background:#fff;border-color:#fff}
 
 <section class="giudice" id="giudice" aria-label="How LIQUIDOR judges a strategy">
   <div class="fisso">
-    <div data-atto data-lato="sx" class="g0"><h2><span data-f="giudizio.regoleTesto"></span><br>rules tried.</h2><p>Counted one by one, as of 22 December 2026. Each grain is 100 rules.</p></div>
-    <div data-atto data-lato="dx" class="g1"><h2>104 ideas.</h2><p>Every idea meets a fixed examination, set in advance.</p></div>
-    <div data-atto data-lato="sx" class="g2"><h2>83 rejected.</h2><p>Each one with its reason, in writing.</p></div>
-    <div data-atto data-lato="dx" class="g3"><h2>19 watched.<br>No money.</h2><p>True on paper is not yet proof.</p></div>
-    <div data-atto data-lato="sx" class="g4"><h2>2 on live trial.</h2><p>Live prices, no money at stake. The examination is fixed, and was set in advance. First verdict: 12 April 2027.</p></div>
+    <div data-atto data-lato="sx" class="g0"><h2><span data-f="giudizio.regoleTesto"></span><br>rules tried.</h2><p>30,381,929, counted by the machine on the evening of 23 December 2026. Each grain is 7,000 rules.</p></div>
+    <div data-atto data-lato="dx" class="g1"><h2>150 ideas.</h2><p>Every idea meets a fixed examination, set in advance. Counted on 23 December 2026, in the afternoon.</p></div>
+    <div data-atto data-lato="sx" class="g2"><h2>115 rejected.</h2><p>Each one with its reason, in writing.</p></div>
+    <div data-atto data-lato="dx" class="g3"><h2>32 watched.<br>No money.</h2><p>Good, or nearly good, on paper is not yet proof.</p></div>
+    <div data-atto data-lato="sx" class="g4"><h2>3 on live trial.</h2><p>Live prices, no money at stake. No verdict yet. Each entry is written down before its outcome is known.</p></div>
     <div data-atto data-lato="dx" class="g5"><h2>0 admitted.</h2><p>LIQUIDOR Research is built to say no. The capital plate is empty, and no return is promised.</p></div>
+  </div>
+</section>
+
+<section class="atti" id="giudici" aria-label="How the examination itself is tested">
+  <div class="fisso">
+    <canvas aria-hidden="true"></canvas><div class="velo"></div>
+    <div data-atto data-lato="sx" class="as"><h2>Who judges<br>the judge?</h2><p>LIQUIDOR Research sits its own examination, with strategies made up on purpose.</p></div>
+    <div data-atto data-lato="dx" class="ad forte"><h2>300 invented.<br>None passed.</h2><p>Written at random, with nothing behind them. The examination turned them all down.</p></div>
+    <div data-atto data-lato="sx" class="bs"><h2>10 planted.<br>10 found.</h2><p>An edge hidden on purpose ten times, large enough to be seen. A smaller one can be missed.</p></div>
+    <div data-atto data-lato="dx" class="ad"><h2>One count is<br>never enough.</h2><p>Before a strategy moves on, a second program, written apart from the first, does all of it again. 39 drawn by lot from a pool mostly rejected: the same verdict on all 39. If the two differ, it stops.</p></div>
+    <div data-atto data-lato="sx" class="bs"><h2>It learns where<br>to look.</h2><p>In one test on past data, 48 of the 100 strategies it picked showed an effect before costs. Of 100 drawn blind, 12.</p><p class="limite">23 December 2026. Such an effect often costs as much as it returns, and none has been admitted to capital. The movement is an illustration.</p></div>
   </div>
 </section>
 
@@ -482,7 +494,7 @@ button[data-shock]:hover{background:#fff;border-color:#fff}
   <p class="f dx">LIQUIDOR replaces matching, quoting, pre-trade risk, order management and reconstruction with one house. The system in use can stay beside it.</p>
   <p class="f sx">For heads of electronic trading, chief technology officers of a venue and chief operating officers of a fund. The head of risk holds a veto.</p>
   <p class="f centro forte">As of today, no strategy has been admitted to capital, and no return is promised.</p>
-  <p class="f dx">More than 420,000 rule configurations examined, none admitted. Admission to capital stays closed until one passes a fixed examination, set in advance.</p>
+  <p class="f dx">More than 30 million rule configurations examined, none admitted. Admission to capital stays closed until one passes a fixed examination, set in advance.</p>
   <p class="f sx grande">Read this as an engineering report, not a prospectus.</p>
   <p class="firma">Longarini Loris, founder</p>
 </section>
@@ -501,8 +513,9 @@ button[data-shock]:hover{background:#fff;border-color:#fff}
 <a href="/privacy" style="color:inherit;font-size:14px;margin-left:1em">Privacy</a></footer>
 <div id="annuncio" class="sr" aria-live="polite"></div>
 
-<script type="application/json" id="fatti">{"meta": {"title": "LIQUIDOR. The complete trading house", "description": "Venue, market maker and capital under one rulebook, with risk, order accounting, reconstruction, research and an audit ledger. Private software, no live orders.", "theme": "#000000"}, "plate": {"name": "LIQUIDOR", "contact_line": "admin@lorislongarini.it"}, "machine": {"falling": "A recorded crash. Sellers hit every bid.", "cut": "In fast markets the maker withdraws its quotes.", "back": "The maker is quoting again.", "queued": "Your order is in the queue at {p}. {n} orders ahead, {q} lots.", "filled": "Filled at {p}. Every order ahead of yours went first.", "far": "Your order rests at {p}. The market has moved away from it.", "held": "Held. The book is frozen."}, "lab": {"title": "Measured in the laboratory", "note": "These numbers come from the laboratory, not from this page. Each one carries its condition and its limit.", "rows": [{"n": "4.3", "u": "billion decisions checked on one chip, zero wrong", "c": "130 million decisions per second. 21 December 2026.", "l": "Arty A7-35T. The decision logic, on one board. Operations generated on the chip. Network excluded. Not every part of that logic was included. 11 injected faults, 11 found."}, {"n": "6.30–6.48", "u": "million inserts per second", "c": "Order book with 50,000 resting orders. Two runs on one Mac, 20 December 2026.", "l": "Short runs in memory, one thread. First insert, allocation, final checks, files and network excluded. Not a sustained rate."}, {"n": "65 ns", "u": "median risk check, 101 ns p99", "c": "The control that runs before every order.", "l": "Risk check alone. Network excluded."}, {"n": "2.263 µs", "u": "median, from FIX decision to record", "c": "From the decision to its record.", "l": "Local bench. No exchange was connected."}, {"n": "42,000,000", "u": "conforming responses on FPGA, 180 ns median", "c": "Every response compared with the original library. 18 December 2026.", "l": "Two Arty A7-35T boards on one cable, 100 Mbit/s. The decision on the wire, not a complete network service."}, {"n": "0", "u": "strategies admitted to capital", "c": "More than 420,000 rule configurations examined, as of 22 December 2026.", "l": "Admission stays closed until one passes a fixed examination, set in advance."}]}, "links": [{"name": "LONGARINI", "href": "/"}, {"name": "LIQUIDOR", "here": true, "href": "/liquidor"}, {"name": "PARITAS", "href": "/paritas"}, {"name": "POTESTAS", "href": "/potestas"}, {"name": "EXECUTION AUTHORITY", "href": "/execution-authority"}, {"name": "FUSOR", "href": "/fusor"}, {"name": "CERTAMEN", "href": "/certamen"}, {"name": "CONCORDGRID", "href": "/concordgrid"}], "giudizio": {"regole": 420630, "regoleTesto": "420,630", "grano": 100, "idee": 104, "scartate": 83, "osservate": 19, "in_prova": 2, "ammesse": 0}}</script>
+<script type="application/json" id="fatti">{"meta": {"title": "LIQUIDOR. The complete trading house", "description": "Venue, market maker and capital under one rulebook, with risk, order accounting, reconstruction, research and an audit ledger. Private software, no live orders.", "theme": "#000000"}, "plate": {"name": "LIQUIDOR", "contact_line": "admin@lorislongarini.it"}, "machine": {"falling": "A recorded crash. Sellers hit every bid.", "cut": "In fast markets the maker withdraws its quotes.", "back": "The maker is quoting again.", "queued": "Your order is in the queue at {p}. {n} orders ahead, {q} lots.", "filled": "Filled at {p}. Every order ahead of yours went first.", "far": "Your order rests at {p}. The market has moved away from it.", "held": "Held. The book is frozen."}, "lab": {"title": "Measured in the laboratory", "note": "These numbers come from the laboratory, not from this page. Each one carries its condition and its limit.", "rows": [{"n": "4.3", "u": "billion decisions checked on one chip, zero wrong", "c": "130 million decisions per second. 21 December 2026.", "l": "Arty A7-35T. The decision logic, on one board. Operations generated on the chip. Network excluded. Not every part of that logic was included. 11 injected faults, 11 found."}, {"n": "6.30–6.48", "u": "million inserts per second", "c": "Order book with 50,000 resting orders. Two runs on one Mac, 20 December 2026.", "l": "Short runs in memory, one thread. First insert, allocation, final checks, files and network excluded. Not a sustained rate."}, {"n": "65 ns", "u": "median risk check, 101 ns p99", "c": "The control that runs before every order.", "l": "Risk check alone. Network excluded."}, {"n": "2.263 µs", "u": "median, from FIX decision to record", "c": "From the decision to its record.", "l": "Local bench. No exchange was connected."}, {"n": "42,000,000", "u": "conforming responses on FPGA, 180 ns median", "c": "Every response compared with the original library. 18 December 2026.", "l": "Two Arty A7-35T boards on one cable, 100 Mbit/s. The decision on the wire, not a complete network service."}, {"n": "0", "u": "strategies admitted to capital", "c": "More than 30 million rule configurations examined, as of 23 December 2026. Each dot is 70 of them.", "l": "Admission stays closed until one passes a fixed examination, set in advance."}]}, "links": [{"name": "LONGARINI", "href": "/"}, {"name": "LIQUIDOR", "here": true, "href": "/liquidor"}, {"name": "PARITAS", "href": "/paritas"}, {"name": "POTESTAS", "href": "/potestas"}, {"name": "EXECUTION AUTHORITY", "href": "/execution-authority"}, {"name": "FUSOR", "href": "/fusor"}, {"name": "CERTAMEN", "href": "/certamen"}, {"name": "CONCORDGRID", "href": "/concordgrid"}], "giudizio": {"regole": 30381929, "regoleTesto": "30 million", "grano": 7000, "idee": 150, "scartate": 115, "osservate": 32, "in_prova": 3, "ammesse": 0}}</script>
 <script>var PIATTAFORME={"longarini": {"name": "LONGARINI", "fn": "Proprietary infrastructure for markets, artificial intelligence and evidence.", "title": "LONGARINI. Proprietary infrastructure for markets, artificial intelligence and evidence", "desc": "Seven platforms, 65 proprietary technologies and one method of validation, from the code to the silicon."}, "paritas": {"name": "PARITAS", "fn": "The settlement control house for the T+1 era.", "title": "PARITAS. The settlement control house for the T+1 era", "desc": "Sources, two daily controls, exceptions by money at risk, second approval, roles, the European clock and a signed close that can be verified."}, "potestas": {"name": "POTESTAS", "fn": "Authority and access for every AI agent in the institution.", "title": "POTESTAS. Authority and access for every AI agent", "desc": "Mandates, limits, budgets, delegation, human approval, revocation and isolation, with a receipt for every yes and every no."}, "execution-authority": {"name": "EXECUTION AUTHORITY", "fn": "Governance for artificial intelligence that acts.", "title": "EXECUTION AUTHORITY. Governance for artificial intelligence that acts", "desc": "Identity, authorisation, a single effect, deadlines, revocation, a durable record and a signed receipt for every action of an agent, a program or a person."}, "fusor": {"name": "FUSOR", "fn": "Accountable models: training that can be repeated, bit for bit.", "title": "FUSOR. Accountable models", "desc": "Data, training, seal, verification and repetition kept as one signed body of evidence, from the first step to the finished model."}, "certamen": {"name": "CERTAMEN", "fn": "The laboratory where performance claims are settled.", "title": "CERTAMEN. The laboratory where performance claims are settled", "desc": "Raw data and claim deposited together, examined from zero, answered with a signed certificate or a signed refusal."}, "liquidor": {"name": "LIQUIDOR", "fn": "The complete trading house: venue, market maker and capital under one rulebook.", "title": "LIQUIDOR. The complete trading house", "desc": "Venue, market maker and capital under one rulebook, with risk, order accounting, reconstruction, research and an audit ledger. Private software, no live orders."}, "concordgrid": {"name": "CONCORDGRID", "fn": "The command of autonomous work, from the goal to the bill.", "title": "CONCORDGRID. The command of autonomous work", "desc": "Goals and plans, assignment to models, programs and people, separate control, continuity, budgets, permissions and a record that can be replayed."}};</script>
-<script src="/liquidor-1-1cb05594.js"></script>
+<script src="/liquidor-1-aa748a48.js"></script>
+<script defer src="/liquidor-2-7c2e194d.js"></script>
 <script defer src="/m.js"></script></body>
 </html>
