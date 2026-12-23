@@ -1,0 +1,596 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' blob:; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' data: blob: https://yandolpnovvjiqfacqfq.supabase.co/functions/v1/telemetria/; worker-src blob:; form-action 'none'; base-uri 'none'; object-src 'none'"><meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>LONGARINI. Proprietary infrastructure for markets, artificial intelligence and evidence</title><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27/%3E%3Cpath d=%27M8 6h6v15h11v5H8z%27 fill=%27%23f5b800%27/%3E%3C/svg%3E"><meta property="og:title" content="LONGARINI. Proprietary infrastructure for markets, artificial intelligence and evidence"><meta property="og:description" content="Seven platforms, 65 proprietary technologies and one method of validation, from the code to the silicon."><meta property="og:type" content="website"><meta property="og:url" content="https://longarinisystems.it/"><meta property="og:image" content="https://longarinisystems.it/og-longarini-23.jpg"><meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="https://longarinisystems.it/">
+<meta name="description" content="Seven platforms, 65 proprietary technologies and one method of validation, from the code to the silicon.">
+<meta name="theme-color" content="#000000">
+<style>@font-face{font-family:Arc;src:url(/archivo-258a93fe.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:block}
+:root{--bid:#2f6bff;--ask:#ff5a1f;--carta:#f4f5f7;--ink:#07090d;--steel:#98a2b8;--m:max(clamp(20px,4vw,72px),env(safe-area-inset-left,0px),env(safe-area-inset-right,0px))}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:#000}
+body{background:#000;color:#f4f5f7;font-family:Arc,system-ui,sans-serif;font-weight:420;line-height:1.45;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+button,output{font:inherit;color:inherit}
+a{color:inherit}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.salta{position:fixed;left:-999px;top:0;z-index:30;background:#fff;color:#000;padding:10px 14px}
+.salta:focus{left:12px;top:12px}
+h1,h2{font-stretch:114%;font-weight:830;letter-spacing:-.028em;line-height:.94;text-wrap:balance}
+h1{font-size:clamp(40px,6.3vw,118px)}
+h2{font-size:clamp(36px,5.2vw,96px)}
+output{display:block;font-variant-numeric:tabular-nums;font-stretch:68%;font-weight:880;line-height:.82;letter-spacing:-.02em}
+
+.testata{position:fixed;inset:0 0 auto 0;z-index:20;display:flex;justify-content:space-between;gap:16px;padding:calc(18px + env(safe-area-inset-top,0px)) var(--m) 18px;font-size:14px;color:#fff;pointer-events:none;transition:background-color .2s,color .2s}
+.testata.piena{background:#000}
+.testata.chiara{background:var(--carta);color:var(--ink)}
+.testata.chiara a{border-color:rgba(7,9,13,.4)}
+.testata a{pointer-events:auto;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.5)}
+.marca b{font-stretch:125%;font-weight:900;margin-right:.35em}
+
+.parole{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.parole span{position:absolute;left:var(--m);top:9vh;white-space:nowrap;font-stretch:125%;font-weight:900;line-height:.8;letter-spacing:-.035em;color:#fff;opacity:0;will-change:transform,opacity}
+.parole span:nth-child(2){color:var(--bid)}
+.parole span:nth-child(3){color:var(--ask)}
+.parole span:nth-child(4){color:#fff}
+#scena3d{position:fixed;inset:0;width:100vw;height:100vh;height:100lvh;z-index:1;pointer-events:none;display:block}
+
+main{position:relative;z-index:2}
+.scena{height:170vh;position:relative}
+.scena:first-child{height:135vh}
+.fisso button,.fisso select,.fisso input{text-shadow:none}
+.fisso{text-shadow:0 0 16px rgba(0,0,0,.92),0 0 5px rgba(0,0,0,.85);position:sticky;top:0;height:100vh;height:100svh;padding:var(--m);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:repeat(12,minmax(0,1fr));column-gap:16px;opacity:var(--o,1)}
+.fisso::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1}
+.fisso>*{text-shadow:0 0 24px rgba(0,0,0,.95),0 0 6px rgba(0,0,0,.8)}
+.fisso p{font-size:clamp(16px,1.45vw,23px);color:#c9d1e2}
+
+button{background:transparent;border:1.5px solid rgba(255,255,255,.55);padding:13px 22px;cursor:pointer;font-weight:700;font-stretch:108%;font-size:15px;border-radius:0;transition:background .18s,color .18s}
+button:hover{background:#fff;color:#000}
+
+
+
+
+
+.prove{background:var(--carta);color:var(--ink);padding:14vh 0 8vh;position:relative;overflow:hidden}
+.prove-testa{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;padding:0 var(--m);margin-bottom:6vh;flex-wrap:wrap}
+.prove-testa h2{font-size:clamp(48px,9vw,176px)}
+.prove-testa p{max-width:30ch;text-align:right;margin-left:auto;font-size:18px;color:#4b5366}
+.corsa{display:flex;gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px var(--m) 30px;scrollbar-width:none;cursor:grab}
+.corsa::-webkit-scrollbar{display:none}
+.carta{flex:0 0 min(1180px,84vw);height:min(700px,76vh);min-height:480px;scroll-snap-align:center;position:relative;overflow:hidden;background:#05070c;color:#fff;transition:transform .5s cubic-bezier(.2,.7,.2,1),filter .5s}
+.carta:not(.attiva){transform:scale(.93);filter:saturate(.55) brightness(.8)}
+.carta canvas{position:absolute;inset:0;width:100%;height:100%}
+.carta .n{position:absolute;font-stretch:66%;font-weight:890;font-variant-numeric:tabular-nums;line-height:.82;letter-spacing:-.02em;white-space:nowrap}
+.carta .u{position:absolute;font-weight:780;font-stretch:110%;font-size:clamp(20px,2.4vw,40px);line-height:1.08;text-wrap:balance}
+.carta .cl{position:absolute;font-size:13.5px;line-height:1.45;max-width:40ch;opacity:.82}
+.carta .cl b{display:block;font-weight:700;margin-bottom:4px;opacity:1}
+.carta.t0 .n{left:36px;top:30px;font-size:clamp(130px,23vw,360px)}
+.carta.t0 .u{right:36px;top:38px;text-align:right;max-width:13ch}
+.carta.t0 .cl{right:36px;top:clamp(190px,13vw,230px);text-align:right;max-width:34ch}
+.carta.t1{background:var(--bid)}
+.carta.t1 .n{right:30px;top:30px;font-size:clamp(96px,17vw,270px)}
+.carta.t1 .u{left:36px;top:clamp(150px,20vw,310px);max-width:14ch}
+.carta.t1 .cl{left:36px;top:36px;max-width:30ch}
+.carta.t2 .n{left:0;right:0;text-align:center;top:40px;font-size:clamp(130px,22vw,340px)}
+.carta.t2 .u{left:36px;bottom:30px;max-width:16ch}
+.carta.t2 .cl{right:36px;bottom:30px;text-align:right}
+.carta.t3{background:var(--ask);color:#0b0300}
+.carta.t3 .n{left:30px;bottom:26px;font-size:clamp(100px,18vw,290px)}
+.carta.t3 .u{right:36px;top:36px;text-align:right;max-width:14ch}
+.carta.t3 .cl{left:36px;top:36px}
+.carta.t4 .n{left:0;right:0;bottom:120px;text-align:center;font-size:clamp(76px,14vw,230px)}
+.carta.t4 .u{left:36px;top:34px;max-width:18ch}
+.carta.t4 .cl{right:36px;top:36px;text-align:right}
+.carta.t5{background:#fff;color:var(--ink)}
+.carta.t5 .n{left:0;right:0;top:50%;transform:translateY(-58%);text-align:center;font-size:clamp(300px,min(52vw,82vh),760px);color:var(--ask);mix-blend-mode:multiply}
+.carta.t5 .u{left:36px;top:34px;max-width:14ch}
+.carta.t5 .cl{right:36px;bottom:28px;text-align:right;background:rgba(255,255,255,.88);padding:8px 0 8px 12px}
+.comandi-corsa{display:flex;gap:10px;align-items:center;justify-content:flex-end;padding:0 var(--m)}
+.comandi-corsa button{border-color:rgba(7,9,13,.35);color:var(--ink);padding:10px 16px}
+.comandi-corsa button:hover{background:var(--ink);color:#fff}
+.punti{display:flex;gap:8px;margin-right:auto;order:-1}
+.punti i{display:block;width:34px;height:5px;background:rgba(7,9,13,.16);overflow:hidden;cursor:pointer}
+.punti i.on{width:96px}
+.punti i.on::after{content:"";display:block;height:100%;width:calc(var(--p,0)*100%);background:var(--ink)}
+
+.tuo{background:#000;min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:10vh var(--m);text-align:center;overflow:hidden}
+.tuo .su{font-size:clamp(20px,2.6vw,42px);font-weight:760;font-stretch:112%}
+.tuo output{font-size:clamp(150px,38vw,700px);background:linear-gradient(100deg,var(--bid) 0%,#dfe8ff 45%,#ffd9c7 55%,var(--ask) 100%);-webkit-background-clip:text;background-clip:text;color:transparent;margin:2vh 0}
+.tuo .unita{font-size:clamp(18px,2vw,32px);color:#c9d1e2}
+.tuo .due{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-top:7vh;color:var(--steel);text-align:left}
+.tuo .due p:last-child{text-align:right;margin-left:auto}
+.tuo .due b{display:block;font-size:clamp(28px,3.6vw,60px);color:#fff;font-stretch:76%;font-weight:850;font-variant-numeric:tabular-nums}
+
+.frasi{background:#000;padding:12vh var(--m) 16vh;display:flex;flex-direction:column;gap:16vh;position:relative;overflow:hidden}
+.f{font-size:clamp(28px,3.9vw,68px);font-weight:700;line-height:1.08;letter-spacing:-.018em;max-width:19em;text-wrap:balance}
+.f.sx{align-self:flex-start;text-align:left}
+.f.dx{align-self:flex-end;text-align:right}
+.f.centro{align-self:center;text-align:center}
+.f.grande{font-size:clamp(44px,8.2vw,156px);font-stretch:118%;font-weight:860;line-height:.95;max-width:11em}
+.f.forte{font-size:clamp(40px,6.4vw,118px);font-weight:860;line-height:.98;max-width:14em}
+.f span{opacity:.13;transition:opacity .35s}
+.f span.si{opacity:1}
+.f.forte span.si{color:var(--ask)}
+.firma{align-self:flex-end;font-size:20px;color:var(--steel)}
+
+.anello{padding:10vh 0 8vh;overflow:hidden;text-align:center;background:radial-gradient(60% 50% at 50% 62%,#0d1630 0%,#000 70%)}
+.anello h2{font-size:clamp(40px,6.6vw,128px);padding:0 var(--m)}
+.palco{height:min(620px,70vh);min-height:420px;perspective:2300px;position:relative;cursor:grab;touch-action:pan-y;margin-top:5vh;-webkit-user-select:none;user-select:none}
+.giostra{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d}
+.anta{position:absolute;width:var(--w);height:var(--h);left:calc(var(--w)/-2);top:calc(var(--h)/-2);display:flex;flex-direction:column;justify-content:space-between;padding:26px;text-align:left;text-decoration:none;background:linear-gradient(165deg,#131926,#05070b 70%);border-top:6px solid var(--c);backface-visibility:hidden;-webkit-user-drag:none}
+.anta{overflow:hidden}
+.anta,.anta *{-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.anta b{position:relative;font-stretch:118%;font-weight:890;font-size:clamp(28px,3.3vw,54px);line-height:.94;letter-spacing:-.02em;color:var(--c)}
+.anta span{position:relative;font-size:clamp(18px,1.6vw,26px);line-height:1.25;font-weight:600;text-shadow:0 0 14px #05070b}
+.anta i{position:absolute;right:-6%;top:12%;font-style:normal;font-weight:900;font-stretch:125%;font-size:calc(var(--w)*.98);line-height:.9;color:transparent;-webkit-text-stroke:2px var(--c);opacity:.55}
+.istr{color:var(--steel);font-size:14px;margin-top:2vh}
+
+.piede{background:#000;position:relative;z-index:2;padding:12vh var(--m) calc(8vh + env(safe-area-inset-bottom,0px));border-top:1px solid rgba(255,255,255,.14)}
+.pec{display:block;width:max-content;max-width:100%;margin-top:2.4vh;text-decoration:none;white-space:nowrap;font-weight:700;font-size:clamp(16px,3.2vw,46px);letter-spacing:-.02em;line-height:1.1}.pec b{color:var(--steel);font-weight:600;margin-right:.6em}.pec:hover{color:var(--bid)}
+.posta{display:block;white-space:nowrap;text-decoration:none;font-weight:880;font-stretch:100%;letter-spacing:-.035em;line-height:1;width:max-content;max-width:none}
+.posta:hover{color:var(--bid)}
+.piede p{margin-top:5vh;color:var(--steel);max-width:74ch;margin-left:auto;text-align:right;font-size:14px}
+
+.niente3d #scena3d{display:none}
+
+@media (max-width:820px){
+  .scena{height:160vh}
+  .fisso{display:flex;flex-direction:column;justify-content:space-between;padding:calc(64px + env(safe-area-inset-top,0px)) var(--m) max(24px,env(safe-area-inset-bottom,0px))}
+  .fisso p{font-size:15.5px}
+  h1{font-size:clamp(38px,11.4vw,76px)}
+  h2{font-size:clamp(34px,10vw,70px)}
+  button{padding:10px 14px;font-size:13.5px}
+  .prove-testa p{text-align:left;margin:0}
+  .carta{flex-basis:88vw;height:74vh;min-height:520px}
+  .carta .u{font-size:21px}
+  .carta .cl{font-size:12px;max-width:34ch}
+  .carta.t0 .n{left:18px;top:20px;font-size:42vw}
+  .carta.t0 .u{left:18px;right:auto;top:calc(42vw + 30px);text-align:left}
+  .carta.t0 .cl{left:18px;right:18px;top:auto;bottom:18px;text-align:left;max-width:none}
+  .carta.t1 .n{left:18px;right:auto;top:20px;font-size:25vw}
+  .carta.t1 .u{left:18px;top:calc(25vw + 30px)}
+  .carta.t1 .cl{left:18px;right:18px;top:auto;bottom:18px}
+  .carta.t2 .n{top:20px;font-size:40vw}
+  .carta.t2 .u{left:18px;top:calc(40vw + 34px);bottom:auto}
+  .carta.t2 .cl{left:18px;right:18px;bottom:18px;text-align:left}
+  .carta.t3 .n{left:16px;bottom:150px;font-size:26vw}
+  .carta.t3 .u{left:18px;right:auto;top:22px;text-align:left}
+  .carta.t3 .cl{left:18px;right:18px;top:auto;bottom:18px}
+  .carta.t4 .n{bottom:150px;font-size:20vw}
+  .carta.t4 .u{left:18px;top:20px}
+  .carta.t4 .cl{left:18px;right:18px;top:auto;bottom:18px;text-align:left}
+  .carta.t5 .n{font-size:96vw}
+  .carta.t5 .u{left:18px;top:20px}
+  .carta.t5 .cl{left:18px;right:18px;bottom:18px;text-align:left}
+  .punti i{width:14px}
+  .punti i.on{width:40px}
+  .comandi-corsa [data-play]{display:none}
+  .palco{height:440px;min-height:440px}
+  .piede p{text-align:left;margin-left:0}
+}
+
+/* ---- signature ---- */
+.scena{overflow-x:clip}
+.riga{display:block;translate:calc((1 - var(--o,1)) * var(--dx,0px)) 0}
+.scena:first-child .riga{animation:riga-entra 1.5s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--n) * .13s + .25s)}
+@keyframes riga-entra{from{opacity:0;transform:translate3d(calc(var(--dx) * 2),0,0)}}
+#parole{animation:parole-entra 2s cubic-bezier(.16,1,.3,1) both}
+@keyframes parole-entra{from{opacity:0;scale:1.18}}
+.carta,.carta:not(.attiva){transform:perspective(1600px) rotateY(var(--ry,0deg)) scale(var(--s,1));transition:transform .2s linear,filter .5s}
+@media (max-width:820px){.riga{translate:calc((1 - var(--o,1)) * var(--dx,0px) * .4) 0}}
+@media (prefers-reduced-motion:reduce){.riga{translate:none;animation:none!important}#parole{animation:none}}
+
+/* ---- carousel cards: text and drawing never share space on narrow screens ---- */
+.quadro{position:absolute;inset:0}
+@media (max-width:820px){
+  .carta{height:auto;min-height:max(540px,74vh)}
+  .corsa .carta.carta{display:flex;flex-direction:column;gap:12px;padding:20px 18px 18px}
+  .corsa .carta.carta .n,.corsa .carta.carta .u,.corsa .carta.carta .cl{position:static;inset:auto;transform:none;margin:0;max-width:none;flex:none}
+  .corsa .carta.carta .n{order:1;align-self:flex-start;line-height:.86;padding-bottom:.11em;text-align:left}
+  .corsa .carta.carta .u{order:2;align-self:stretch;text-align:left}
+  .corsa .carta.carta .quadro{position:relative;inset:auto;order:3;flex:1 0 200px;min-height:200px;margin:0 -18px}
+  .corsa .carta.carta .cl{order:4;align-self:stretch;text-align:left}
+  .corsa .carta.carta:nth-child(even) .n{align-self:flex-end;text-align:right}
+  .corsa .carta.carta:nth-child(even) .u{text-align:right}
+  .corsa .carta.carta.t5 .n{font-size:58vw}
+}
+
+:root{--bid:#ffc20a;--ask:#f4f5f7}
+.f.forte span.si{color:var(--bid)}
+button.pieno{background:var(--bid);border-color:var(--bid);color:#000}
+button.pieno:hover{background:#fff;border-color:#fff}
+button[aria-pressed=true]{background:var(--bid);border-color:var(--bid);color:#000}
+.scena .fisso>*{pointer-events:auto}
+
+.eroe .fisso::before{background:linear-gradient(to top,rgba(0,0,0,.85),rgba(0,0,0,0) 44%)}
+.eroe .fisso>*{pointer-events:auto}
+.eroe .titolo{grid-column:1/8;grid-row:5/10;align-self:end}
+.eroe .titolo h1{font-size:clamp(40px,4.55vw,88px)}
+.eroe .titolo p{margin-top:20px;max-width:40ch}
+.eroe .lettura{grid-column:1/7;grid-row:10/13;align-self:end;display:grid;grid-template-columns:auto 1fr;column-gap:22px;align-items:end}
+.lettura output{font-size:clamp(90px,10vw,190px);color:var(--bid)}
+.eroe .fisso .lettura [data-voce]{font-size:clamp(13px,1.05vw,17px);max-width:34ch}
+.tasti{display:flex;gap:10px;margin-top:16px;grid-column:1/3}
+select{font:inherit;font-size:15px;font-weight:650;color:#fff;background:#000;border:1.5px solid rgba(255,255,255,.55);padding:12px 10px;border-radius:0;max-width:230px}
+
+.velocita .fisso::before{background:linear-gradient(to left,rgba(0,0,0,.93) 0%,rgba(0,0,0,.7) 28%,rgba(0,0,0,0) 52%),linear-gradient(to top,rgba(0,0,0,.85),rgba(0,0,0,0) 22%)}
+.velocita .blocco{grid-column:8/13;grid-row:2/7;justify-self:end;text-align:right;align-self:center}
+.velocita .blocco h2{font-size:clamp(44px,6.6vw,128px)}
+.velocita .blocco p{margin:22px 0 0 auto;max-width:34ch}
+.velocita .punta{grid-column:7/13;grid-row:8/13;justify-self:end;align-self:end;text-align:right}
+.punta output{font-size:clamp(130px,21vw,400px);color:var(--bid)}
+.punta p{font-weight:700;color:#fff!important}
+.velocita .limite{grid-column:1/6;grid-row:12/13;align-self:end;border-top:2px solid var(--bid);padding-top:12px;color:#fff}
+
+.stato .fisso::before{background:linear-gradient(to bottom,rgba(0,0,0,.8),rgba(0,0,0,0) 30%)}
+.stato h2{grid-column:1/8;grid-row:2/5;align-self:start;margin-top:2vh}
+.stato .detto{grid-column:9/13;grid-row:2/5;justify-self:end;text-align:right;max-width:30ch;margin-top:2vh}
+
+.varchi .testa{grid-column:1/13;grid-row:2/5;text-align:center;justify-self:center}
+.varchi .testa h2{font-size:clamp(46px,8vw,156px)}
+.varchi .testa p{margin:10px auto 0;max-width:62ch;font-size:clamp(14px,1.2vw,19px)}
+.varchi .scelta{grid-column:1/13;grid-row:11/13;align-self:end;text-align:center}
+.varchi .scelta p{min-height:2.9em;max-width:74ch;margin:0 auto 12px;color:#fff;font-size:clamp(14px,1.25vw,20px)}
+#etichette>.lettera{width:52px;padding:10px 0;font-size:20px;font-weight:880;pointer-events:auto;background:#000}
+#etichette>.lettera:hover{background:#fff}
+#etichette>.lettera[aria-pressed=true]{background:var(--bid)}
+
+.sei .fisso::before{background:linear-gradient(135deg,rgba(0,0,0,.85),rgba(0,0,0,0) 34%),linear-gradient(315deg,rgba(0,0,0,.9),rgba(0,0,0,0) 38%)}
+.sei h2{grid-column:1/5;grid-row:2/5;font-size:clamp(44px,6.4vw,124px);align-self:start}
+.sei .esito{grid-column:9/13;grid-row:10/13;align-self:end;justify-self:end;text-align:right}
+.sei .esito .grande{font-size:clamp(20px,2.1vw,38px);font-weight:800;color:#fff;line-height:1.08;font-stretch:108%;text-wrap:balance}
+.sei .esito p+p{margin:12px 0 0 auto;font-size:13.5px;max-width:42ch}
+.sei .fisso>*,.cielo .fisso>*{pointer-events:none}
+
+.cielo h2{grid-column:4/10;grid-row:10/13;align-self:end;text-align:center;font-size:clamp(40px,4.7vw,92px)}
+.cielo .detto{grid-column:4/10;grid-row:2/4;text-align:center;justify-self:center;max-width:46ch}
+
+#etichette{position:fixed;inset:0;z-index:3;pointer-events:none;overflow:hidden}
+#etichette>*{position:absolute;left:0;top:0;opacity:0;visibility:hidden;text-align:center;text-shadow:0 0 12px #000,0 0 4px #000}
+.etic{display:block;text-decoration:none;pointer-events:auto;width:300px;padding:4px}
+.etic b{display:inline-block;font-weight:890;font-stretch:112%;font-size:clamp(17px,1.7vw,30px);line-height:1;color:var(--c);border-bottom:3px solid var(--c);padding-bottom:4px}
+.etic span{display:block;font-size:13px;line-height:1.35;color:#c9d1e2;margin-top:5px}
+.etic .fn{display:none;font-size:14px}
+#etichette.cielo .etic .fn{display:block}
+#etichette.cielo .etic .q{display:none}
+.etic:hover b{background:var(--c);color:#000}
+.conto{width:240px}
+.conto b{display:block;font-weight:890;font-stretch:70%;font-size:clamp(56px,7vw,132px);line-height:.85;color:var(--bid);font-variant-numeric:tabular-nums}
+.conto span{display:block;font-weight:700;font-size:15px}
+.conto.none{width:120px}
+body.fuori #etichette{display:none}
+.niente3d #etichette{display:none}
+
+#ricevuta{position:fixed;z-index:25;top:0;right:0;bottom:0;width:min(520px,44vw);display:flex;flex-direction:column;background:#0a0b0f;border-left:6px solid var(--bid)}
+#ricevuta[hidden]{display:none}
+.barra{flex:none;display:flex;gap:8px;padding:18px 30px 14px}
+#corpo{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:0 30px 40px}
+.barra button{padding:9px 14px;font-size:13.5px}
+.barra [data-r-chiudi]{margin-left:auto}
+#corpo .num{font-stretch:66%;font-weight:890;font-size:128px;line-height:.82;color:var(--bid)}
+#corpo h2{font-size:clamp(26px,3vw,46px);margin:8px 0 6px;overflow-wrap:anywhere}
+#corpo .val{font-size:22px;font-weight:760;color:#fff}
+#corpo .esito{margin:14px 0 10px;font-weight:750;color:var(--bid)}
+#corpo .esito.no{color:#ff6b5e}
+#corpo .cambio{margin-top:10px;font-size:14px;color:#ff6b5e}
+#corpo .riga{margin-top:16px;font-size:14.5px;color:#c9d1e2;line-height:1.5}
+#corpo .riga b{color:#fff;font-weight:800;margin-right:.3em}
+#corpo .hash{font-size:12.5px;color:var(--steel);overflow-wrap:anywhere}
+body.aperta .fisso,body.aperta .parole{visibility:hidden}
+body.aperta .testata a{visibility:hidden}
+#corpo .dado{display:block;width:100%;max-width:340px;height:auto;margin:0 auto}
+#corpo.foglio .num,#corpo.foglio h2,#corpo.foglio .val{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+.prove-testa h2{font-size:clamp(48px,8vw,156px)}
+.carta.t0 .cl{max-width:38ch}
+.carta.t1{background:var(--bid);color:#000}
+.carta.t1 .n{font-size:clamp(96px,15vw,240px)}
+.carta.t1 .u{top:clamp(150px,13vw,200px)}
+.carta.t1 .cl{max-width:34ch}
+.carta.t2 .n{font-size:clamp(130px,19vw,300px)}
+.carta.t3{background:var(--ask);color:#07090d}
+.carta.t3 .n{font-size:clamp(90px,13vw,210px)}
+.carta.t4 .n{left:36px;right:auto;bottom:30px;text-align:left;font-size:clamp(110px,15vw,240px);color:var(--bid)}
+.carta.t4 .u{max-width:12ch;font-size:clamp(24px,3vw,50px)}
+.carta.t4 .cl{left:36px;right:auto;top:clamp(170px,15vw,240px);text-align:left;max-width:34ch}
+.carta.t5 .n{top:44%;font-size:clamp(180px,31vw,480px);color:var(--bid)}
+.carta.t5 .cl{top:34px;bottom:auto;max-width:32ch}
+.tuo output{background:linear-gradient(100deg,#ffc20a 0%,#fff0bd 55%,#fff 100%);-webkit-background-clip:text;background-clip:text}
+.anello{background:radial-gradient(60% 50% at 50% 62%,#241c04 0%,#000 70%)}
+.posta:hover{color:var(--bid)}
+
+@media (max-width:820px){
+  .eroe .fisso::before{background:linear-gradient(to top,rgba(0,0,0,.96) 0%,rgba(0,0,0,.88) 38%,rgba(0,0,0,0) 54%)}
+  .eroe .titolo{order:2;align-self:flex-start}
+  .eroe .titolo p{display:none}
+  .eroe .titolo h1{font-size:9.4vw}
+  .eroe .lettura{order:1;margin-top:auto;margin-bottom:10px;column-gap:14px;width:100%}
+  .eroe .lettura output{font-size:19vw}
+  .eroe .fisso .lettura [data-voce]{font-size:12px;line-height:1.35}
+  .eroe .lettura .tasti{margin-top:8px;gap:6px}
+  .eroe .lettura .tasti select{flex:1;min-width:0;padding:9px 6px;font-size:13px}
+  .eroe .lettura .tasti button{padding:9px 10px;font-size:12.5px}
+  .eroe .titolo+.lettura{margin-top:auto}
+  .eroe .fisso{justify-content:flex-end}
+  .eroe .titolo::after{content:"Tap a die to open its receipt.";display:block;margin-top:12px;font-size:13px;color:var(--steel)}
+  .velocita .fisso::before{background:linear-gradient(to bottom,rgba(0,0,0,.93) 0%,rgba(0,0,0,.7) 30%,rgba(0,0,0,0) 46%,rgba(0,0,0,0) 72%,rgba(0,0,0,.9) 100%)}
+  .velocita .blocco{align-self:flex-end}
+  .velocita .blocco p{font-size:13.5px}
+  .velocita .punta{align-self:flex-end;margin-top:auto}
+  .punta output{font-size:30vw}
+  .velocita .limite{font-size:12px!important;margin-top:8px;align-self:stretch}
+  .stato .detto{align-self:flex-start;text-align:left;margin-top:auto}
+  .stato h2{margin-top:0}
+  .conto{width:150px}
+  .conto b{font-size:40px}
+  .conto span{font-size:11.5px}
+  .conto.none{width:80px}
+  .varchi .testa h2{font-size:13vw}
+  .varchi .testa p{font-size:13px}
+  .varchi .scelta p{font-size:13px}
+  #etichette>.lettera{width:40px;padding:7px 0;font-size:15px}
+  .sei h2{font-size:12vw}
+  .sei .esito{align-self:flex-end}
+  .sei .esito .grande{font-size:17px}
+  .sei .esito p+p{font-size:11.5px!important}
+  .cielo .detto{order:2;align-self:center;font-size:13px!important}
+  .cielo h2{order:1;align-self:center;font-size:10.5vw}
+  .etic{width:120px}
+  .etic b{font-size:13.5px;border-bottom-width:2px}
+  .etic[href*="execution"] b{font-size:12px}
+  .etic span{font-size:10px;margin-top:3px}
+  #etichette.cielo .etic .fn{display:none}
+  #ricevuta{left:0;width:100%;border-left:0;border-top:6px solid var(--bid)}
+  .barra{padding:10px 20px}
+  #corpo{padding:0 20px calc(30px + env(safe-area-inset-bottom,0px))}
+  #corpo .num{font-size:64px}
+  .carta.t0 .n{font-size:38vw}
+  .carta.t0 .u{top:calc(38vw + 30px)}
+  .carta.t1 .n{font-size:24vw}
+  .carta.t1 .u{top:calc(24vw + 34px)}
+  .carta.t2 .n{font-size:28vw}
+  .carta.t2 .u{top:calc(28vw + 34px)}
+  .carta.t3 .n{font-size:22vw;bottom:110px}
+  .carta.t4 .n{left:18px;bottom:130px;font-size:24vw}
+  .carta.t4 .u{font-size:22px;max-width:16ch}
+  .carta.t4 .cl{left:18px;right:18px;top:auto;bottom:16px;max-width:none}
+  .carta.t5 .n{font-size:44vw;top:46%}
+  .carta.t5 .u{top:20px;max-width:16ch}
+  .carta.t5 .cl{top:auto;bottom:16px}
+}
+
+@media (min-width:761px) and (max-height:700px){
+  .eroe .titolo p{display:none}
+  .eroe .titolo{grid-row:4/9}
+  .eroe .titolo h1{font-size:min(4.4vw,8.4vh)}
+  .eroe .lettura{grid-row:9/13}
+  .eroe .lettura output{font-size:min(10vw,17vh)}
+  .eroe .lettura .tasti button,.eroe .lettura .tasti select{padding-top:8px;padding-bottom:8px;white-space:nowrap}
+}
+/* ---- LINEE: product lines, a second sideways track (kit/linee.js). The home takes this block as it is ---- */
+.linee{background:#000;color:#f4f5f7;position:relative;z-index:2;padding:17vh 0 11vh;overflow:hidden}
+.linee-testa{padding:0 var(--m);margin-bottom:9vh}
+.linee-testa h2{font-size:clamp(46px,7.6vw,146px)}
+.linee-testa p{font-size:clamp(19px,2vw,33px);line-height:1.24;font-weight:620;letter-spacing:-.012em;max-width:27em;margin:5vh 0 0 auto;text-align:right}
+.pista{display:flex;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding-left:var(--m);padding:0 var(--m) 2vh;scrollbar-width:none;cursor:grab;height:clamp(560px,66vh,680px)}
+.pista::-webkit-scrollbar{display:none}
+.pista.presa{scroll-snap-type:none;cursor:grabbing;-webkit-user-select:none;user-select:none}
+.linea{flex:0 0 auto;width:max-content;display:flex;flex-direction:column;justify-content:flex-start;scroll-snap-align:start}
+.linea+.linea{margin-left:-7vw}
+.linea:nth-child(even){justify-content:flex-end}
+.linea b{font-stretch:122%;font-weight:900;letter-spacing:-.04em;line-height:.86;font-size:clamp(46px,6.1vw,118px);white-space:nowrap}
+.linea p{font-size:clamp(17px,1.45vw,23px);line-height:1.3;font-weight:520;color:#d6dcea;width:19em;margin-top:20px}
+.linea:nth-child(even) p{margin-left:7vw}
+.linea:nth-child(3n+1) b{color:var(--bid)}
+.linea:nth-child(3n) b{color:transparent;-webkit-text-stroke:2px var(--ask);line-height:.96}
+.barra-linee{display:flex;gap:10px;align-items:center;padding:0 var(--m);margin-top:3vh}
+.barra-linee span{position:relative;flex:1;height:3px;background:rgba(255,255,255,.18);margin-right:18px}
+.barra-linee i{position:absolute;top:0;height:3px;background:var(--bid)}
+.barra-linee button{padding:10px 16px}
+@media (max-width:820px){
+  .linee{padding:12vh 0 9vh}
+  .linee-testa{margin-bottom:6vh}
+  .linee-testa h2{font-size:11.4vw}
+  .linee-testa p{font-size:18px;text-align:left;margin:22px 0 0}
+  .pista{height:auto;align-items:flex-start}
+  .linea,.linea:nth-child(even){width:80vw;justify-content:flex-start}
+  .linea+.linea{margin-left:0}
+  .linea:nth-child(even){padding-top:104px}
+  .linea b{font-size:11.2vw}
+  .linea p,.linea:nth-child(even) p{font-size:17px;width:auto;margin:14px 9vw 0 0}
+}
+.linee .linea a{text-decoration:none}.linee .linea a b{color:var(--c);-webkit-text-stroke:0}.linee .linea .voci{color:#98a2b8;margin-top:12px}.sei .esito{grid-column:9/13;grid-row:2/5;align-self:start;margin-top:0}.sei .esito p+p{font-size:12.5px;margin-top:8px}.corsa .carta.t5 .n{font-size:clamp(180px,27vw,376px)}.etic{background:radial-gradient(ellipse closest-side,#000 62%,#0000)}@media (min-width:821px){.eroe.eroe .titolo h1{font-size:clamp(32px,3.5vw,70px)}}.sei .esito .grande{font-size:clamp(16px,1.5vw,29px);max-width:17em;margin-left:auto}.sei h2{font-size:clamp(40px,5.6vw,108px)}.stato .detto small{display:block;margin-top:14px;font-size:13px;line-height:1.45;color:#98a2b8}.pista{height:clamp(620px,74vh,760px)}.eroe .titolo h1{font-size:clamp(34px,3.75vw,74px)}.velocita .blocco h2{font-size:clamp(40px,5.8vw,112px)}.cielo h2{font-size:clamp(34px,3.9vw,76px)}@media (max-width:820px){.corsa .carta.carta.t5 .n{font-size:44vw}.sei .esito{margin-top:auto}.eroe .titolo h1{font-size:7.7vw}.velocita .blocco h2,.cielo h2{font-size:10vw}.pista{height:auto}}
+/* ---- fine LINEE ---- */</style>
+</head>
+<body>
+<a class="salta" href="#prove">Skip to the measurements</a>
+<header class="testata">
+  <span class="marca"><b>LONGARINI</b> by Longarini Loris</span>
+  <a data-mail href="mailto:">contact</a>
+</header>
+
+<div class="parole" id="parole" aria-hidden="true">
+  <span>LONGARINI</span><span>SPEED</span><span>STATUS</span><span>GATES</span><span>SEVEN</span><span>PROOF</span>
+</div>
+<canvas id="scena3d" aria-hidden="true"></canvas>
+
+<main>
+<div id="storia">
+  <section class="scena eroe" data-shot="0">
+    <div class="fisso">
+      <div class="titolo">
+        <h1>Proprietary<br>infrastructure<br>for markets,<br>artificial intelligence<br>and evidence.</h1>
+        <p>Seven platforms, 65 proprietary technologies and one method of validation, from the code to the silicon.</p>
+      </div>
+      <div class="lettura">
+        <output data-giusti>0</output>
+        <p data-voce></p>
+        <div class="tasti">
+          <label class="sr" for="scegli">Choose a technology</label>
+          <select id="scegli"></select>
+          <button type="button" class="pieno" data-apri>Open its receipt</button>
+          <button type="button" data-rileggi>Read again</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="scena velocita" data-shot="1">
+    <div class="fisso">
+      <div class="blocco">
+        <h2>From code<br>to silicon.</h2>
+        <p>Each tower is the highest error-free clock speed of one decision core on a Digilent Arty A7-35T board, 17 December 2026. A flat die has no core on the board: its number, if it has one, comes from another bench.</p>
+      </div>
+      <div class="punta">
+        <output data-max>300</output>
+        <p>MHz, the fastest core</p>
+      </div>
+      <p class="limite">The FPGA measures the decision core, not the whole technology.</p>
+    </div>
+  </section>
+
+  <section class="scena stato" data-shot="2">
+    <div class="fisso">
+      <h2>65 of 65<br>validated.</h2>
+      <p class="detto">The checks are internal and the evidence is kept.<small>63 in the campaign closed on 18 December 2026. Number 64 on the oscilloscope, 17 and 18 December. Number 65 between two computers, 23 December.</small></p>
+    </div>
+  </section>
+
+  <section class="scena varchi" data-shot="3">
+    <div class="fisso">
+      <div class="testa">
+        <h2>Eight gates.</h2>
+        <p data-f="gates.text"></p>
+      </div>
+      <div class="scelta">
+        <p id="gvoce" aria-live="polite">Choose a gate. Solid tiles passed.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="scena sei" data-shot="4">
+    <div class="fisso">
+      <h2>Seven<br>platforms.</h2>
+      <div class="esito">
+        <p class="grande" data-f="plate.rated.2"></p>
+        <p>21 and 23 December 2026. Each platform ran its own decision logic, not the whole product. The slowest decision, across six platforms, took under 200 ns. Network excluded. Operations generated on the chip. Not every part of that logic was included.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="scena cielo" data-shot="5">
+    <div class="fisso">
+      <p class="detto" data-f="six.text"></p>
+      <h2>One standard<br>of proof.</h2>
+    </div>
+  </section>
+</div>
+
+<section class="linee" aria-label="The seven platforms and their product lines">
+  <div class="linee-testa">
+    <h2>Markets,<br>artificial intelligence,<br>evidence.</h2>
+    <p>LONGARINI builds infrastructure for institutions whose decisions must be shown: who authorised them, what followed, and whether the result can be obtained again. Each platform is complete in itself, and an institution can adopt one while the rest of its systems stay where they are.</p>
+  </div>
+  <div class="pista" tabindex="0" role="group" aria-label="The seven platforms and their product lines, scroll sideways">
+    <div class="linea"><a href="/execution-authority" style="--c:#ff3b3b"><b>EXECUTION<br>AUTHORITY</b></a><p>Governance for artificial intelligence that acts.</p><p class="voci">Identity &middot; Rules &middot; Human approval &middot; Ceilings &middot; Single effect &middot; Deadlines &middot; Revocation &middot; Owner’s stop &middot; Durable record &middot; Signed receipt &middot; Continuity &middot; Independent verification &middot; MCP and HTTP &middot; Attack bench</p></div>
+    <div class="linea"><a href="/potestas" style="--c:#d9a200"><b>POTESTAS</b></a><p>Authority and access for every AI agent in the institution.</p><p class="voci">Mandates &middot; Limits &middot; Budgets &middot; Delegation &middot; Human approval &middot; Revocation &middot; Isolation &middot; Credentials &middot; Receipts &middot; Connections</p></div>
+    <div class="linea"><a href="/concordgrid" style="--c:#b673ff"><b>CONCORDGRID</b></a><p>The command of autonomous work, from the goal to the bill.</p><p class="voci">Goals and plans &middot; Assignment &middot; Learning &middot; Separate control &middot; Continuity &middot; Budgets &middot; Permissions and approvals &middot; Record and replay &middot; Console and interfaces</p></div>
+    <div class="linea"><a href="/liquidor" style="--c:#4d84ff"><b>LIQUIDOR</b></a><p>The complete trading house: venue, market maker and capital under one rulebook.</p><p class="voci">Venue &middot; Maker &middot; Capital &middot; Risk &middot; Order accounting &middot; Reconstruction &middot; Research &middot; Audit ledger &middot; Desks and interfaces</p></div>
+    <div class="linea"><a href="/paritas" style="--c:#62b089"><b>PARITAS</b></a><p>The settlement control house for the T+1 era.</p><p class="voci">Sources &middot; Two controls &middot; Every line &middot; Exceptions &middot; Resolution &middot; Second approval &middot; Roles and access &middot; European clock &middot; Signed close &middot; Independent verifier</p></div>
+    <div class="linea"><a href="/fusor" style="--c:#e2703e"><b>FUSOR</b></a><p>Accountable models: training that can be repeated, bit for bit.</p><p class="voci">Data &middot; Training &middot; Stop and resume &middot; Seal and signature &middot; Verification &middot; Repetition &middot; Portability &middot; Reference comparison</p></div>
+    <div class="linea"><a href="/certamen" style="--c:#f3efe6"><b>CERTAMEN</b></a><p>The laboratory where performance claims are settled.</p><p class="voci">Deposit &middot; Examination &middot; Oscilloscope &middot; FPGA bench &middot; Comparison &middot; Certificate or refusal &middot; Offline check &middot; Repetition</p></div>
+  </div>
+  <div class="barra-linee">
+    <span><i></i></span>
+    <button type="button" data-lp aria-label="Previous">&#8592;</button>
+    <button type="button" data-ln aria-label="Next">&#8594;</button>
+  </div>
+</section>
+
+<section class="prove" id="prove" data-chiara>
+  <div class="prove-testa">
+    <h2>Checked,<br>then checked<br>again.</h2>
+    <p>Every figure comes with the condition it was taken in, and with its limit.</p>
+  </div>
+  <div class="corsa" id="corsa" tabindex="0" aria-label="Laboratory measurements, scroll sideways"></div>
+  <div class="comandi-corsa">
+    <button type="button" data-prev aria-label="Previous measurement">&#8592;</button>
+    <div class="punti" id="punti"></div>
+    <button type="button" data-play aria-pressed="false">Pause</button>
+    <button type="button" data-next aria-label="Next measurement">&#8594;</button>
+  </div>
+</section>
+
+<section class="tuo" id="tuo">
+  <p class="su">Right now, on your device</p>
+  <output data-ms>...</output>
+  <p class="unita">milliseconds to recompute the fingerprint of all 65 published receipts</p>
+  <div class="due">
+    <p><b data-match>...</b> full receipts match the fingerprint on their die, checked before publication</p>
+    <p><b data-dec>...</b> decisions recorded in the receipts, <span data-err>0</span> errors</p>
+  </div>
+</section>
+
+<section class="frasi" aria-label="What LONGARINI is">
+  <p class="f sx grande">Nothing is rounded up.</p>
+  <p class="f dx">Every figure was measured against a written specification, and its evidence is attached.</p>
+  <p class="f sx">For trading venues and funds, for payments and settlement, for those who answer for artificial intelligence and its models, and for whoever must settle a claim of performance.</p>
+  <p class="f centro forte">The FPGA measures the decision core, not the whole technology.</p>
+  <p class="f dx">All seven are tested in the laboratory, with internal checks. No client runs them in production today.</p>
+  <p class="f sx grande">Every number can be traced to its evidence.</p>
+  <p class="firma">Longarini Loris, founder</p>
+</section>
+
+<section class="anello" aria-label="The seven LONGARINI platforms">
+  <h2>Seven platforms.<br>One standard of proof.</h2>
+  <div class="palco" id="palco"><div class="giostra" id="giostra"></div></div>
+  <p class="istr">Drag to turn. Tap a panel to open it.</p>
+</section>
+</main>
+
+<div id="etichette"></div>
+<aside id="ricevuta" role="dialog" aria-modal="false" aria-labelledby="rtitolo" hidden>
+  <div class="barra">
+    <button type="button" data-r-prec data-f="receipt.previous"></button>
+    <button type="button" data-r-succ data-f="receipt.next"></button>
+    <button type="button" data-r-chiudi data-f="receipt.close"></button>
+  </div>
+  <div id="corpo"></div>
+</aside>
+
+<footer class="piede">
+  <a class="posta" data-mail data-posta href="mailto:"></a>
+  <a class="pec" href="mailto:research@pec.lorislongarini.it"><b>PEC</b>research@pec.lorislongarini.it</a>
+  <p>Longarini Loris, founder. LONGARINI is a private portfolio and its platforms are private software. None is in production at a client today. The FPGA campaign is not a certification. 65 of 65 validated on physical hardware. No gate entry is left under review. The re-check of 21 December 2026 is internal, not an independent audit.</p>
+<a href="/privacy" style="color:inherit;font-size:14px;margin-left:1em">Privacy</a></footer>
+<div id="annuncio" class="sr" aria-live="polite"></div>
+
+<script type="application/json" id="fatti">{"meta": {"title": "LONGARINI. Proprietary infrastructure for markets, artificial intelligence and evidence", "description": "Seven platforms, 65 proprietary technologies and one method of validation, from the code to the silicon.", "theme": "#ffc20a"}, "plate": {"name": "LONGARINI", "maker": "", "function": "65 proprietary technologies. Seven platforms for markets, autonomous work and evidence.", "rated": ["18,119,393,280 decisions checked against an independent specification, zero errors.", "The decision logic of 55 technologies, up to 300 MHz.", "The seven platforms on the FPGA bench: 7 of 7 passed, 22.6 billion decisions checked, zero wrong.", "65 of 65 validated on physical hardware."], "tested": ["17 Dec 2026, Digilent Arty A7-35T FPGA board.", "21 Dec 2026, internal re-check: 190 tests of 190.", "21 Dec 2026, FPGA board: each platform ran its own decision logic, not the whole product."], "limits": ["The FPGA measures the decision core, not the whole technology.", "No gate entry is left under review."], "status": ["Private portfolio.", "Every status is on the wafer above."], "contact": "Longarini Loris, founder", "contact_line": "admin@lorislongarini.it"}, "machine": {"line": "Seven platforms, 65 proprietary technologies, one method of validation.", "reading": "Reading the receipts. {n} of 65.", "ready": "{n} of 65 full receipts match the fingerprint etched on their die. Tap a die to open it.", "decisions": "Decisions, 54 cores", "errors": "Errors", "whole": "Whole wafer", "alt": "Wafer with 65 dies, one for each technology. The same receipts are listed below the plates."}, "device": {"title": "On your device, now", "unit": "ms"}, "legend": [{"k": "ok", "t": "validated on physical hardware"}, {"k": "none", "t": "validated on physical hardware"}], "receipt": {"previous": "Previous", "next": "Next", "close": "Close", "core": "Decides", "bench": "Bench", "mhz": "Clock", "mhzText": "{v} MHz, fastest without errors", "ns": "a decision", "answers": "Answers", "answersText": "{c} checked, {d} different", "long": "Long run", "longText": "{d} decisions, {e} errors", "next1": "Next step", "outside": "Not measured", "shared": "Shared core", "final": "Final code", "why": "Reason", "where": "Test bench", "scope": "Scope", "gate": "Gate {g}", "match": "Recomputed on your device: it matches the die.", "broken": "Recomputed on your device: IT DOES NOT MATCH the die.", "public": "SHA-256 of this receipt", "private": "SHA-256 of the private receipt file. Ask for the file and check it.", "matchFull": "Checked on the full receipt before publication: it matches the die. Reserved fields are not published.", "publicFull": "SHA-256 of the full receipt", "reserved": "Reserved.", "reservedOutside": "Everything beyond the decision core. The list is reserved."}, "six": {"title": "Seven platforms", "text": "Each covers a whole field of work, with its own desks, rules, limits, record and evidence."}, "index": {"title": "The 65", "text": "The number is the fastest clock without errors of the decision core on the FPGA. Where no core fits on the board, the number comes from another bench.", "open": "Open the list of 65"}, "gates": {"title": "Eight gates", "text": "A gate is a contract with a limit, set before the test. The FPGA measurement closes none of them.", "h": ["Gate", "What it asks", "Passed", "Under review"], "list": [["A", "Time inside the FPGA between packet arrival and departure"], ["D", "Time of the native path on the processor"], ["H", "TLS with mutual authentication, session open"], ["K", "Decision time around the fingerprint, on the processor"], ["N", "Time on the wire, from request to answer"], ["R", "Durable write on persistent memory, then read back"], ["S", "The complete original service, identical state"], ["V", "Volatile path of the service on the processor"]]}, "lab": {"title": "Checked again", "tests": "190/190", "testsText": "Internal re-check, 21 December 2026. 190 tests run, 190 passed.", "compare": [["Better median", 18, 18], ["Better p99", 17, 18], ["Better maximum", 12, 18]], "compareText": "18 comparisons with reference engines, same day. Each square is one comparison. Black is better than the reference.", "limits": ["The FPGA campaign covers 55 technologies because only their decision fits on the board. It is not a certification.", "466 oscilloscope acquisitions, all of technology 64. Widths at half height. The instrument has no calibration certificate.", "Gate N ran on two FPGA boards at 100 Mbit/s in place of two servers. Gate R was run without a power-loss test.", "The re-check is internal. It is not an independent audit.", "23 older gate entries were reconciled on 22 December 2026 with receipts already on file. The last 8, all on gate D, were measured and passed the same day."]}, "links": [{"name": "LONGARINI", "here": true, "href": "/"}, {"name": "LIQUIDOR", "href": "/liquidor"}, {"name": "PARITAS", "href": "/paritas"}, {"name": "POTESTAS", "href": "/potestas"}, {"name": "EXECUTION AUTHORITY", "href": "/execution-authority"}, {"name": "FUSOR", "href": "/fusor"}, {"name": "CERTAMEN", "href": "/certamen"}, {"name": "CONCORDGRID", "href": "/concordgrid"}], "receipts": [{"n": 1, "name": "A.X.I.O.M.", "bench": "Arty A7-35T, XC7A35T-1, 17 Dec 2026", "mhz": 250.001, "ns": 4, "checked": 32, "different": 0, "decisions": 335544320, "errors": 0, "final": "The final version takes the same decisions on the bench cases.", "gates": [["D", "passed", "register of 9 Dec 2026", "Median 15.719–15.968 ns, p99.99 25.948–28.693 ns."], ["N", "passed", "18 Dec 2026", "Six series of 1,000,000 frames: 180 ns median (limit 300), 200 ns maximum. Run on two Arty boards at 100 Mbit/s in place of two servers."]], "value": ["250", "MHz"], "private": "e0588355ce2c9db4668089a4c6bfc5723235ea8acf47000b0e68974fc9b37876"}, {"n": 2, "name": "C.E.R.B.E.R.U.S.", "core": "decision on memory", "bench": "Arty A7-35T, XC7A35T-1, 17 Dec 2026", "mhz": 125.001, "ns": 8, "checked": 600, "different": 0, "decisions": 335544320, "errors": 0, "next": "150 MHz: first errors of the core", "outside": "nothing: the whole decision function was measured", "final": "The final version takes the same decisions on the bench cases.", "gates": [["D", "passed", "register of 9 Dec 2026", "Median 10.978–13.972 ns, p99.99 12.974–25.699 ns."], ["S", "passed", "register of 9 Dec 2026", "3,004,096 reference vectors."]], "value": ["125", "MHz"], "private": "e29646d63a3c7d99bc4e9c5f45dbb42e8624a1915836f91a8b0436d10709ad6d"}, {"n": 3, "name": "C.Y.C.L.O.P.S.", "bench": "Arty A7-35T, XC7A35T-1, 17 Dec 2026", "mhz": 250.001, "ns": 4, "checked": 1600, "different": 0, "decisions": 335544320, "errors": 0, "next": "300 MHz: first errors of the core", "final": "The final version takes the same decisions on the bench cases.", "gates": [["D", "review required", null, "Last signed test not passed. Separate measurement: 14 ns median, 25 ns p99.99. Public register: review required."], ["S", "review required", null, "No qualified receipt in the final package. Public register: review required."]], "value": ["250", "MHz"], "private": "def5168d035d84d099fb952dfcafb8aa55e31421519b6088ebaa5dbdb10b5937"}, {"n": 4, "name": "H.I.D.R.A.", "bench": "Arty A7-35T, XC7A35T-1, 17 Dec 2026", "mhz": 166.667, "ns": 6, "checked": 1285, "different": 0, "decisions": 335544320, "errors": 0, "next": "200 MHz: first errors of the core", "final": "The final version takes the same decisions on the bench cases.", "gates": [["D", "passed", "register of 9 Dec 2026", "Median 18.962 ns, p99.99 45.659–46.158 ns."], ["N", "passed", "18 Dec 2026", "Six series of 1,000,000 frames: 180 ns median (limit 300), 200 ns maximum. Run on two Arty boards at 100 Mbit/s in place of two servers."]], "value": ["166.7", "MHz"], "private": "b515f81c214f9c7248a8c4054fc2a4fa5155f1231a13236722cf2f0629d97c81"}, {"n": 5, "name": "K.R.Y.P.T.O.S.", "bench": "Arty A7-35T, XC7A35T-1, 17 Dec 2026", "mhz": 200.001, "ns": 5, "checked": 750, "different": 0, "decisions": 335544320, "errors": 0, "next": "240 MHz: first errors of the core", "final": "The final version takes the same decisions on the bench cases.", "gates": [["K", "passed", "register of 9 Dec 2026", "Decision median 10.978 ns, SHA-256 median 591.325–592.573 ns, samples: 1,000,000."], ["N", "passed", "18 Dec 2026", "Six series of 1,000,000 frames: 180 ns median (limit 300), 200 ns maximum. Run on two Arty boards at 100 Mbit/s in place of two servers."]], "value": ["200", "MHz"], "private": "eb2de154d1e170b6384c0103663d296ca19da51d3df63e0f4c12f21f501fe2e1"}, {"n": 6, "name": "LOGVERITY", "bench": "Arty A7-35T, XC7A35T-1, 17 Dec 2026", "mhz": 75.001, "ns": 13.333, "checked": 648, "different": 0, "decisions": 335544320, "errors": 0, "next": "83.3 MHz: first errors of the core", "final": "The file measured is the final one.", "gates": [["V", "passed", "register of 9 Dec 2026", "Median 26 ns, p99 29–35 ns, p99.99 41–53 ns."], ["R", "passed", "11 Dec 2026", "Median 1.29–1.36 µs (limit 5 µs), p99 1.75–1.86 µs (limit 15 µs)."]], "value": ["75", "MHz"], "private": "0e0dbded27726543eb5ade0d5cf16c3958915710545a88bb3e3b21516d04adeb"}, {"n": 7, "name": "N.E.M.E.S.I.S.", "bench": "Arty A7-35T, XC7A35T-1, 17 Dec 2026", "mhz": 166.667, "ns": 6, "checked": 1000, "different": 0, "decisions": 335544320, "errors": 0, "next": "200 MHz: first errors of the core", "final": "The final version takes the same decisions on the bench cases.", "gates": [["D", "review required", null, "Last signed test not passed. Separate measurement: 19.46 ns median, 48.15 ns p99.99, within the limits. Public register: review required."], ["S", "review required", null, "No qualified receipt in the final package. Public register: review required."]], "value": ["166.7", "MHz"], "private": "9607c0b854e34f795e4fb8e3eff66d5f1d6c6725ea04f9608da5bcfddd40443d"}, {"n": 8, "name": "S.Y.N.A.P.S.", "bench": "Arty A7-35T, XC7A35T-1, 17 Dec 2026", "mhz": 200.001, "ns": 5, "checked": 1200, "different": 0, "decisions": 335544320, "errors": 0, "next": "240 MHz: first errors of the core", "final": "The final version takes the same decisions on the bench cases.", "gates": [["D", "passed", "register of 9 Dec 2026", "Recorded in the register."], ["N", "passed", "18 Dec 2026", "Six series of 1,000,000 frames: 180 ns median (limit 300), 200 ns maximum. Run on two Arty boards at 100 Mbit/s in place of two servers."]], "value": ["200", "MHz"], "private": "b828dd61e949cc0c2150648b0c4420cfd86bcbe142036ce2567964b4b9750f9a"}, {"n": 9, "name": "T.A.R.T.A.R.U.S.", "bench": "Arty A7-35T, XC7A35T-1, 17 Dec 2026", "mhz": 166.667, "ns": 6, "checked": 1470, "different": 0, "decisions": 335544320, "errors": 0, "next": "200 MHz: first errors of the core", "final": "The final version takes the same decisions on the bench cases.", "gates": [["D", "review required", null, "Separate measurement: 46 ns median, over the limit of 20. Public register: review required."], ["S", "review required", null, "No qualified receipt in the final package. Public register: review required."], ["V", "passed", "register of 9 Dec 2026", "Median 89.82–180.389 ns."]], "value": ["166.7", "MHz"], "private": "9ef3615e6b2a372443e023285e2861c9298c0f3d71484e98288c33f3277e067a"}, {"n": 10, "name": "T.E.S.S.E.R.A.C.T.", "bench": "Arty A7-35T, XC7A35T-1, 17 Dec 2026", "mhz": 200.001, "ns": 5, "checked": 1284, "different": 0, "decisions": 335544320, "errors": 0, "next": "240 MHz: first errors of the core", "final": "The final version takes the same decisions on the bench cases.", "gates": [["D", "passed", "register of 9 Dec 2026", "Recorded in the register."], ["N", "passed", "18 Dec 2026", "Six series of 1,000,000 frames: 180 ns median (limit 300), 200 ns maximum. Run on two Arty boards at 100 Mbit/s in place of two servers."]], "value": ["200", "MHz"], "private": "af1acbfb01ab11686aba35c80d71b706985cd7d7c7e3e0a4624cd3772f6ba784"}, {"n": 11, "name": "T.H.O.R.A.N.", "bench": "Arty A7-35T, XC7A35T-1, 17 Dec 2026", "mhz": 240.001, "ns": 4.167, "checked": 1666, "different": 0, "decisions": 335544320, "errors": 0, "next": "250 MHz: first errors of the core", "shared": "Same source as STATESEAL INVARIANTSTORE. One core for two technologies.", "final": "The file measured is the final one.", "gates": [["V", "passed", "register of 9 Dec 2026", "Median 20 ns, p99.99 22 ns."], ["R", "passed", "11 Dec 2026", "Median 285–286 ns (limit 5 µs), p99 2.08–2.13 µs (limit 15 µs)."]], "value": ["240", "MHz"], "private": "a8c61b27be04dd228600db958bc9498fe846726e67b12bf91bdc241d991d7786"}, {"n": 12, "name": "U.B.I.Q.U.E.", "bench": "Arty A7-35T, XC7A35T-1, 17 Dec 2026", "mhz": 200.001, "ns": 5, "checked": 1200, "different": 0, "decisions": 335544320, "errors": 0, "next": "240 MHz: first errors of the core", "final": "The final version takes the same decisions on the bench cases.", "gates": [["D", "passed", "register of 9 Dec 2026", "Recorded in the register."], ["N", "passed", "18 Dec 2026", "Six series of 1,000,000 frames: 180 ns median (limit 300), 200 ns maximum. Run on two Arty boards at 100 Mbit/s in place of two servers."]], "value": ["200", "MHz"], "private": "e39026a07b9c1b843c9eab4956624191323b661423d1f92b3243576d84396cbf"}, {"n": 13, "name": "V.O.R.T.E.X.", "bench": "Arty A7-35T, XC7A35T-1, 17 Dec 2026", "mhz": 300.001, "ns": 3.333, "checked": 63, "different": 0, "decisions": 335544320, "errors": 0, "final": "The final version takes the same decisions on the bench cases.", "gates": [["D", "passed", "register of 9 Dec 2026", "Recorded in the register."], ["N", "passed", "18 Dec 2026", "Six series of 1,000,000 frames: 180 ns median (limit 300), 200 ns maximum. Run on two Arty boards at 100 Mbit/s in place of two servers."]], "value": ["300", "MHz"], "private": "34d1b4811c34bdceba5103fb1eb99745fa35e134c8c49b3c55ed9a5b223dae79"}, {"n": 14, "name": "FF-01", "where": "a dedicated Linux machine", "gates": [["S", "review required", null, "No qualified receipt in the final package. Public register: review required."]], "value": ["no", "bench"], "private": "87f1f39b3012e4567f9fe755aed4bba5d85e6e41df3a2098b2caeeadccc6a2c3"}, {"n": 15, "name": "FF-02", "bench": "Arty A7-35T, XC7A35T-1, 17 Dec 2026", "mhz": 250.001, "ns": 4, "checked": 1648, "different": 0, "decisions": 335544320, "errors": 0, "next": "300 MHz: first errors of the core", "final": "The file measured is the final one.", "gates": [["S", "passed", "register of 9 Dec 2026", "Complete service, archived functional register."]], "value": ["250", "MHz"], "private": "1d0f5b2c58721662569dbb722d1100cc780e484e705fafc32c5329b1e9544c81"}, {"n": 16, "name": "FF-03", "bench": "Arty A7-35T, XC7A35T-1, 17 Dec 2026", "mhz": 166.667, "ns": 6, "checked": 1135, "different": 0, "decisions": 335544320, "errors": 0, "next": "200 MHz: first errors of the core", "final": "The file measured is the final one.", "gates": [["H", "passed", "register of 9 Dec 2026", "Median 27169–32914 ns, p99 41477–48925 ns, p99.9 58903–70909 ns, max 66395–80820 ns, samples: 8,192."]], "value": ["166.7", "MHz"], "private": "de7e56414f2d091586e7ccb5b0d3a8fd2e1b4560d96e859c36e96823481b3603"}, {"n": 17, "name": "FF-04", "bench": "Arty A7-35T, XC7A35T-1, 17 Dec 2026", "mhz": 166.667, "ns": 6, "checked": 1000, "different": 0, "decisions": 335544320, "errors": 0, "next": "200 MHz: first errors of the core", "final": "The final version takes the same decisions on the bench cases.", "gates": [["V", "passed", "register of 9 Dec 2026", "Median 39 ns, p99 41 ns, p99.99 83–109 ns."], ["R", "passed", "12 Dec 2026", "Median 4.95–5.13 µs (limit 5 µs), p99 7.77–11.44 µs (limit 15 µs), within the 5% tolerance."]], "value": ["166.7", "MHz"], "private": "ffb4da4079447932822d9698ddaf2801866381a228c31cf8819626c8663d22f2"}, {"n": 18, "name": "FZ-01", "bench": "Arty A7-35T, XC7A35T-1, 17 Dec 2026", "mhz": 75.001, "ns": 13.333, "checked": 600, "different": 0, "decisions": 335544320, "errors": 0, "next": "83.3 MHz: first errors of the core", "final": "The final version takes the same decisions on the bench cases.", "gates": [["D", "review required", null, "Functional tests only. Public register: review required."], ["S", "review required", null, "No qualified receipt in the final package. Public register: review required."]], "value": ["75", "MHz"], "private": "35771d252752d90dbb29ddf17b22bcb0401713c96aba17fd60e03b5076bf69bb"}, {"n": 19, "name": "FZ-02", "bench": "Arty A7-35T, XC7A35T-1, 17 Dec 2026", "mhz": 300.001, "ns": 3.333, "checked": 2682, "different": 0, "decisions": 335544320, "errors": 0, "final": "The final version takes the same decisions on the bench cases.", "gates": [["D", "review required", null, "Functional tests only. Public register: review required."], ["S", "review required", null, "No qualified receipt in the final package. Public register: review required."]], "value": ["300", "MHz"], "private": "eb44806b60764b907ba42fd4e4b6f76077ab4221789c1993f14d035efd98537f"}, {"n": 20, "name": "FZ-03", "bench": "Arty A7-35T, XC7A35T-1, 17 Dec 2026", "mhz": 300.001, "ns": 3.333, "checked": 1800, "different": 0, "decisions": 335544320, "errors": 0, "next": "400 MHz: the bench stops, not the core", "final": "The file measured is the final one.", "gates": [["S", "passed", "register of 9 Dec 2026", "Complete service, archived functional register."]], "value": ["300", "MHz"], "private": "b16c795609945b0043c9733ab770db8d25d09c8b100f3dd8ab6d59bd918de505"}, {"n": 21, "name": "FZ-04", "gates": [["V", "passed", "register of 9 Dec 2026", "Median 25–26 ns, p99 79–85 ns, p99.99 343–402 ns."], ["R", "passed", "11 Dec 2026", "Median 3.53–3.55 µs (limit 5 µs), p99 5.17–5.26 µs (limit 15 µs)."]], "value": ["3.53", "µs"], "private": "aa3716112bf30bf529b138b70b3064b50563587aecc69b413bb5d20717631570"}, {"n": 22, "name": "FZ-05", "gates": [["V", "passed", "register of 9 Dec 2026", "Median 31 ns, p99 87–93 ns, p99.99 396–440 ns."], ["R", "passed", "17 Dec 2026", "Median 3.76–3.92 µs (limit 5 µs), p99 4.26–4.40 µs (limit 15 µs)."]], "value": ["3.76", "µs"], "private": "a33109aee35c32db3308fd177f3492a4a0094edd8036e1d429eb5d43a1146936"}, {"n": 23, "name": "FZ-06", "bench": "Arty A7-35T, XC7A35T-1, 17 Dec 2026", "mhz": 75.001, "ns": 13.333, "checked": 300, "different": 0, "decisions": 335544320, "errors": 0, "next": "83.3 MHz: first errors of the core", "final": "The final version takes the same decisions on the bench cases.", "gates": [["S", "review required", null, "No qualified receipt in the final package. Public register: review required."]], "value": ["75", "MHz"], "private": "1a6a5303aca8a29030ad36290cc89ebf14a1665e31f26afbcf83b66cc959a97e"}, {"n": 24, "name": "FZ-07", "gates": [["V", "passed", "register of 9 Dec 2026", "Median 25–26 ns, p99 45–85 ns, p99.99 134–406 ns."], ["R", "passed", "11 Dec 2026", "Median 2.34–2.49 µs (limit 5 µs), p99 3.73–3.80 µs (limit 15 µs)."]], "value": ["2.34", "µs"], "private": "0af6f26138725f8c82cfbe00d0d64eaba5a5f28d5f52e44d000ade134aafb3b1"}, {"n": 25, "name": "FZ-08", "bench": "Arty A7-35T, XC7A35T-1, 17 Dec 2026", "mhz": 150.001, "ns": 6.667, "checked": 800, "different": 0, "decisions": 335544320, "errors": 0, "next": "166.7 MHz: first errors of the core", "final": "The final version takes the same decisions on the bench cases.", "gates": [["V", "passed", "register of 9 Dec 2026", "Median 14 ns, p99.99 24 ns."], ["R", "passed", "11 Dec 2026", "Median 1.56–1.69 µs (limit 5 µs), p99 2.00–2.14 µs (limit 15 µs)."]], "value": ["150", "MHz"], "private": "ea8e6410ddb460de57dc7812fd26f02ea082553b3fb4643efbfe39a10e2ddaab"}, {"n": 26, "name": "FZ-09", "bench": "Arty A7-35T, XC7A35T-1, 17 Dec 2026", "mhz": 120, "ns": 8.333, "checked": 700, "different": 0, "decisions": 335544320, "errors": 0, "next": "142.9 MHz: first errors of the core", "final": "The final version takes the same decisions on the bench cases.", "gates": [["S", "passed", "register of 9 Dec 2026", "Complete service, archived functional register."]], "value": ["120", "MHz"], "private": "386e94947eb883f50347cd41cc13ac321266edd2289d47e6505433db815069c7"}, {"n": 27, "name": "N5-01", "bench": "Arty A7-35T, XC7A35T-1, 17 Dec 2026", "mhz": 200.001, "ns": 5, "checked": 234, "different": 0, "decisions": 335544320, "errors": 0, "next": "240 MHz: first errors of the core", "final": "The final version takes the same decisions on the bench cases.", "gates": [["D", "review required", null, "Functional tests only. Public register: review required."], ["S", "review required", null, "No qualified receipt in the final package. Public register: review required."]], "value": ["200", "MHz"], "private": "abd5840689e17c1e266ab19e161aeeac92d6dea10c2e15aa54682a4dc1334c0b"}, {"n": 28, "name": "N5-02", "bench": "Arty A7-35T, XC7A35T-1, 17 Dec 2026", "mhz": 300.001, "ns": 3.333, "checked": 540, "different": 0, "decisions": 335544320, "errors": 0, "next": "400 MHz: the bench stops, not the core", "final": "The file measured is the final one.", "gates": [["D", "passed", "register of 9 Dec 2026", "Median 13–15 ns, p99 15–18 ns, p99.99 18–25 ns, max 14622–17560 ns, samples: 1,000,000."], ["S", "passed", "register of 9 Dec 2026", "Signed log. No directly comparable latency."]], "value": ["300", "MHz"], "private": "f1ee805807a5ef06749e8f06533a5f38da3a606851906d8a7ba4e59021489843"}, {"n": 29, "name": "N5-03", "bench": "Arty A7-35T, XC7A35T-1, 17 Dec 2026", "mhz": 240.001, "ns": 4.167, "checked": 315, "different": 0, "decisions": 335544320, "errors": 0, "next": "250 MHz: first errors of the core", "final": "The final version takes the same decisions on the bench cases.", "gates": [["D", "review required", null, "Local measurement: 19.16 ns median, 20.93 ns p99.99, within the limits, without a complete receipt. Public register: review required."], ["S", "passed", "register of 9 Dec 2026", "Recorded in the register."]], "value": ["240", "MHz"], "private": "9b51d7da3ea9ad3fa856af4f9f074f775c68f16aa7b874bc2eca0bc5ac2fabf4"}, {"n": 30, "name": "N5-04", "bench": "Arty A7-35T, XC7A35T-1, 17 Dec 2026", "mhz": 200.001, "ns": 5, "checked": 300, "different": 0, "decisions": 335544320, "errors": 0, "next": "240 MHz: first errors of the core", "final": "The final version takes the same decisions on the bench cases.", "gates": [["D", "review required", null, "Functional tests only. Public register: review required."], ["S", "review required", null, "No qualified receipt in the final package. Public register: review required."]], "value": ["200", "MHz"], "private": "c0567633fac3f2b436d3fd6764710d5bffb6cdaaefe08e17d44a853097305d06"}, {"n": 31, "name": "N5-05", "bench": "Arty A7-35T, XC7A35T-1, 17 Dec 2026", "mhz": 200.001, "ns": 5, "checked": 798, "different": 0, "decisions": 335544320, "errors": 0, "next": "240 MHz: first errors of the core", "final": "The final version takes the same decisions on the bench cases.", "gates": [["D", "passed", "register of 9 Dec 2026", "Recorded in the register."], ["S", "review required", null, "No qualified receipt in the final package. Public register: review required."]], "value": ["200", "MHz"], "private": "0e2d3f018c57194a0fdf86d479d20b27c4cc58099ce7f2ffbbd14048038826d7"}, {"n": 32, "name": "AEGIS", "bench": "Arty A7-35T, XC7A35T-1, 17 Dec 2026", "mhz": 125.001, "ns": 8, "checked": 600, "different": 0, "decisions": 335544320, "errors": 0, "next": "150 MHz: first errors of the core", "final": "The final version takes the same decisions on the bench cases.", "gates": [["S", "passed", "register of 9 Dec 2026", "Complete service, archived functional register."]], "value": ["125", "MHz"], "private": "61d95cdd31e16fba85e35715aa209024de6381c95e39c7fcfa61933e851f1f1d"}, {"n": 33, "name": "ATOM", "bench": "Arty A7-35T, XC7A35T-1, 17 Dec 2026", "mhz": 166.667, "ns": 6, "checked": 550, "different": 0, "decisions": 335544320, "errors": 0, "next": "200 MHz: first errors of the core", "final": "The final version takes the same decisions on the bench cases.", "gates": [["S", "passed", "register of 9 Dec 2026", "Complete service, archived functional register."]], "value": ["166.7", "MHz"], "private": "ee806781e4c592b2679bd6eda5fad9b54bf20463fd73ef2369a2182c853a5fc6"}, {"n": 34, "name": "BIOFORGE GUARD", "bench": "Arty A7-35T, XC7A35T-1, 17 Dec 2026", "mhz": 200.001, "ns": 5, "checked": 1200, "different": 0, "decisions": 335544320, "errors": 0, "next": "240 MHz: first errors of the core", "final": "The final version takes the same decisions on the bench cases.", "gates": [["S", "review required", null, "No qualified receipt in the final package. Public register: review required."]], "value": ["200", "MHz"], "private": "1fb2fbbdcc700c47b4f58d44f8504cc9422184d2119d6bbad01286034db4f38d"}, {"n": 35, "name": "CAUSALITY", "bench": "Arty A7-35T, XC7A35T-1, 17 Dec 2026", "mhz": 150.001, "ns": 6.667, "checked": 500, "different": 0, "decisions": 335544320, "errors": 0, "next": "166.7 MHz: first errors of the core", "final": "The final version takes the same decisions on the bench cases.", "gates": [["S", "passed", "register of 9 Dec 2026", "Complete service, archived functional register."]], "value": ["150", "MHz"], "private": "1952c20dd86a8ae2cb6e603c03a801fd68d36832a8b20f942b0636563de79c31"}, {"n": 36, "name": "CHRONOS", "bench": "Arty A7-35T, XC7A35T-1, 17 Dec 2026", "mhz": 100.001, "ns": 10, "checked": 400, "different": 0, "decisions": 335544320, "errors": 0, "next": "125 MHz: first errors of the core", "final": "The final version takes the same decisions on the bench cases.", "gates": [["S", "passed", "register of 9 Dec 2026", "Complete service, archived functional register."]], "value": ["100", "MHz"], "private": "2c15eacaa5f5c8827f4bda5eb8c0be61da7fc17dc2d00adba5c7a2e3ccedb2bf"}, {"n": 37, "name": "COMMITLINE", "bench": "Arty A7-35T, XC7A35T-1, 17 Dec 2026", "mhz": 200.001, "ns": 5, "checked": 600, "different": 0, "decisions": 335544320, "errors": 0, "next": "240 MHz: first errors of the core", "final": "The final version takes the same decisions on the bench cases.", "gates": [["V", "passed", "register of 9 Dec 2026", "Median 29 ns, p99 50 ns, p99.99 1542–1572 ns."], ["R", "passed", "11 Dec 2026", "Median 4.78–4.79 µs (limit 5 µs), p99 5.91–6.02 µs (limit 15 µs)."]], "value": ["200", "MHz"], "private": "1f5bd8028c5c714d6eb8d45d92d7c8b6056216f1efa09aa318d17be50ec28773"}, {"n": 38, "name": "CONCORDGRID AGENT FACTORY", "bench": "Arty A7-35T, XC7A35T-1, 17 Dec 2026", "mhz": 150.001, "ns": 6.667, "checked": 800, "different": 0, "decisions": 335544320, "errors": 0, "next": "166.7 MHz: first errors of the core", "final": "The file measured is the final one.", "gates": [["V", "passed", "register of 9 Dec 2026", "Median 27 ns, p99 34 ns, p99.99 20815–20877 ns."], ["R", "passed", "11 Dec 2026", "Median 2.58–3.92 µs (limit 5 µs), p99 3.01–4.59 µs (limit 15 µs)."]], "value": ["150", "MHz"], "private": "c39c32bf622ff1ee66b5aa45d73cbfbf59c2eb4094b52c82f1ee0e1437b018c9"}, {"n": 39, "name": "DARKPROOF", "bench": "Arty A7-35T, XC7A35T-1, 17 Dec 2026", "mhz": 250.001, "ns": 4, "checked": 1640, "different": 0, "decisions": 335544320, "errors": 0, "next": "300 MHz: first errors of the core", "final": "Compared with the core used in the endurance campaign. The final file is known by fingerprint only.", "gates": [["S", "passed", "register of 9 Dec 2026", "Complete service, archived functional register."]], "value": ["250", "MHz"], "private": "74dfef9dab36ae06e5a6766dac69acb548133942353c9d0dd2cc426ca47e1a68"}, {"n": 40, "name": "DDF", "gates": [["A", "passed", "15 Dec 2026", "12 series of 12, median 180 ns (limit 200 ns), from 160 to 200 ns."]], "value": ["180", "ns"], "private": "40ddde7a4ce72e6872986d26ea4f77a350c59b57c81f6a3bea2285c969acc3e4"}, {"n": 41, "name": "FACTORY V5", "why": "Sub-components measured in October, not the whole technology.", "gates": [["D", "review required", null, "Functional tests only. Public register: review required."], ["S", "review required", null, "No qualified receipt in the final package. Public register: review required."]], "value": ["parts", "only"], "private": "1c6543b16d2f9dc6e02db5faf14f463778454b88538a5537f89472f7f08ed30d"}, {"n": 42, "name": "FENCEGATE", "bench": "Arty A7-35T, XC7A35T-1, 17 Dec 2026", "mhz": 240.001, "ns": 4.167, "checked": 700, "different": 0, "decisions": 335544320, "errors": 0, "next": "250 MHz: first errors of the core", "final": "The final version takes the same decisions on the bench cases.", "gates": [["S", "passed", "register of 9 Dec 2026", "Complete service, archived functional register."]], "value": ["240", "MHz"], "private": "946d4d674f4f6d1c7e036900e726cea24a3115a162d4d6f40cf0a10af2c96787"}, {"n": 43, "name": "FORKSHIELD", "bench": "Arty A7-35T, XC7A35T-1, 17 Dec 2026", "mhz": 166.667, "ns": 6, "checked": 500, "different": 0, "decisions": 335544320, "errors": 0, "next": "200 MHz: first errors of the core", "final": "The final version takes the same decisions on the bench cases.", "gates": [["S", "passed", "register of 9 Dec 2026", "Complete service, archived functional register."]], "value": ["166.7", "MHz"], "private": "c1cc8656df71616c28cbbc2f439de010ea4bee3c9768e6660c03dbada05024d4"}, {"n": 44, "name": "FRONTIER ATTESTED HANDOFF", "bench": "Arty A7-35T, XC7A35T-1, 17 Dec 2026", "mhz": 125.001, "ns": 8, "checked": 600, "different": 0, "decisions": 335544320, "errors": 0, "next": "150 MHz: first errors of the core", "final": "The file measured is the final one.", "gates": [["S", "review required", null, "No qualified receipt in the final package. Public register: review required."]], "value": ["125", "MHz"], "private": "d6163422c0a9a5c425c362e3fb1a05d110497e017c042a31ea68bf004331e020"}, {"n": 45, "name": "GENESIS", "where": "no physical bench; the test on the complete service stands", "gates": [["S", "passed", "register of 9 Dec 2026", "Complete service, archived functional register."]], "value": ["no", "bench"], "private": "06402e6117f104fe9c11fdbef1f4d476fcd36a9ab63a74e7298495c17b0e6c12"}, {"n": 46, "name": "GENOMA CORE", "bench": "Arty A7-35T, XC7A35T-1, 17 Dec 2026", "mhz": 62.501, "ns": 16, "checked": 400, "different": 0, "decisions": 335544320, "errors": 0, "next": "75 MHz: first errors of the core", "final": "The file measured is the final one.", "gates": [["S", "passed", "register of 9 Dec 2026", "Complete service, archived functional register."]], "value": ["62.5", "MHz"], "private": "b067240383973b96fc1e2a4e20021970ef7c8a281bc1fef1d7dbce946984af2e"}, {"n": 47, "name": "GRIDMIND", "bench": "Arty A7-35T, XC7A35T-1, 17 Dec 2026", "mhz": 50.001, "ns": 20, "checked": 1000, "different": 0, "decisions": 335544320, "errors": 0, "next": "58.8 MHz: first errors of the core", "final": "Compared with the core used in the endurance campaign. The final file is known by fingerprint only.", "gates": [["D", "review required", null, "Measured about 32.7 ns median, over the limit of 20. Public register: review required."], ["S", "review required", null, "No qualified receipt in the final package. Public register: review required."]], "value": ["50", "MHz"], "private": "8eda5180b272d9d3125d550dbbdccd5d5c77f1d82932d34870b43ec4cf6de468"}, {"n": 48, "name": "HELIOS", "bench": "Arty A7-35T, XC7A35T-1, 17 Dec 2026", "mhz": 33.334, "ns": 29.999, "checked": 600, "different": 0, "decisions": 335544320, "errors": 0, "next": "40 MHz: first errors of the core", "final": "The final version takes the same decisions on the bench cases.", "gates": [["S", "passed", "register of 9 Dec 2026", "Complete service, archived functional register."]], "value": ["33.3", "MHz"], "private": "d20aa1bc548c2828b17f8438e529a451ba7fcc68d9ca9fe8535bc8c6cb9e62ea"}, {"n": 49, "name": "INVARIANT AI", "bench": "Arty A7-35T, XC7A35T-1, 17 Dec 2026", "mhz": 100.001, "ns": 10, "checked": 424, "different": 0, "decisions": 335544320, "errors": 0, "next": "125 MHz: first errors of the core", "final": "The final version takes the same decisions on the bench cases.", "gates": [["S", "passed", "register of 9 Dec 2026", "Complete service, archived functional register."]], "value": ["100", "MHz"], "private": "c138c4037df51d3173a08742acf2516d4439ef2936f3b9f6583892e7eaa12eb4"}, {"n": 50, "name": "METAGENOME", "bench": "Arty A7-35T, XC7A35T-1, 17 Dec 2026", "mhz": 100.001, "ns": 10, "checked": 1000, "different": 0, "decisions": 335544320, "errors": 0, "next": "111.1 MHz: first errors of the core", "final": "The final version takes the same decisions on the bench cases.", "gates": [["S", "passed", "register of 9 Dec 2026", "Complete service, archived functional register."]], "value": ["100", "MHz"], "private": "011788cd484c79bb52a512d5d8958e4180b41a3a1f0f0e8f2dc716aa96516295"}, {"n": 51, "name": "NOMAD", "bench": "Arty A7-35T, XC7A35T-1, 17 Dec 2026", "mhz": 150.001, "ns": 6.667, "checked": 800, "different": 0, "decisions": 335544320, "errors": 0, "next": "166.7 MHz: first errors of the core", "final": "The final version takes the same decisions on the bench cases.", "gates": [["S", "passed", "register of 9 Dec 2026", "Complete service, archived functional register."]], "value": ["150", "MHz"], "private": "9c54c2f7be04dc559342fdc318eebaab8a693bdc5b3cefe18aeca154cca5d5f0"}, {"n": 52, "name": "NOMOS OMEGA", "bench": "Arty A7-35T, XC7A35T-1, 17 Dec 2026", "mhz": 166.667, "ns": 6, "checked": 1735, "different": 0, "decisions": 335544320, "errors": 0, "next": "200 MHz: first errors of the core", "final": "The file measured is the final one.", "gates": [["S", "passed", "register of 9 Dec 2026", "Complete service, archived functional register."]], "value": ["166.7", "MHz"], "private": "5a3e6ca33c8a6f4c1634ba615e3337c1855072f9a28c50334043d0796d6e3feb"}, {"n": 53, "name": "NOMOS SIGMA", "bench": "Arty A7-35T, XC7A35T-1, 17 Dec 2026", "mhz": 250.001, "ns": 4, "checked": 1600, "different": 0, "decisions": 335544320, "errors": 0, "next": "300 MHz: first errors of the core", "final": "The final version takes the same decisions on the bench cases.", "gates": [["S", "review required", null, "No qualified receipt in the final package. Public register: review required."]], "value": ["250", "MHz"], "private": "029e116bf85141e5bae2c43bf7657dcc123dbdf502a4adf773497d5456c48a45"}, {"n": 54, "name": "ORBITAL AUTONOMY", "bench": "Arty A7-35T, XC7A35T-1, 17 Dec 2026", "mhz": 150.001, "ns": 6.667, "checked": 800, "different": 0, "decisions": 335544320, "errors": 0, "next": "166.7 MHz: first errors of the core", "final": "The final version takes the same decisions on the bench cases.", "gates": [["S", "passed", "register of 9 Dec 2026", "Complete service, archived functional register."]], "value": ["150", "MHz"], "private": "dc40c59d8f7646dbbbbf9f575633a555232da9dd7dbb8d70da636c7202cee3f7"}, {"n": 55, "name": "PHANTOM", "bench": "Arty A7-35T, XC7A35T-1, 17 Dec 2026", "mhz": 125.001, "ns": 8, "checked": 600, "different": 0, "decisions": 335544320, "errors": 0, "next": "150 MHz: first errors of the core", "final": "The final version takes the same decisions on the bench cases.", "gates": [["D", "review required", null, "Measured 20.46 ns median, over the limit of 20; 25.95 ns p99.99. Public register: review required."], ["S", "review required", null, "No qualified receipt in the final package. Public register: review required."]], "value": ["125", "MHz"], "private": "02b7fd81912a772f6f7e451fb51b17e4f744b6cf268c860549cf12144661ccce"}, {"n": 56, "name": "REALITY", "bench": "Arty A7-35T, XC7A35T-1, 17 Dec 2026", "mhz": 75.001, "ns": 13.333, "checked": 600, "different": 0, "decisions": 335544320, "errors": 0, "next": "83.3 MHz: first errors of the core", "final": "The final version takes the same decisions on the bench cases.", "gates": [["S", "passed", "register of 9 Dec 2026", "Complete service, archived functional register."]], "value": ["75", "MHz"], "private": "561610f5e2b2a654c146c0673bf9dcd3caf40e3003a500a8033b5f29e4e3f32f"}, {"n": 57, "name": "SILICON SOVEREIGN", "bench": "Arty A7-35T, XC7A35T-1, 17 Dec 2026", "mhz": 166.667, "ns": 6, "checked": 1000, "different": 0, "decisions": 335544320, "errors": 0, "next": "200 MHz: first errors of the core", "final": "The final version takes the same decisions on the bench cases.", "gates": [["A", "passed", "15 Dec 2026", "12 series of 12, median 180 ns (limit 200 ns), from 160 to 200 ns."]], "value": ["166.7", "MHz"], "private": "bbcb48b638b45715f0377367b583121dcba8a825036057d2a749382c58f9564b"}, {"n": 58, "name": "STATESEAL INVARIANTSTORE", "bench": "Arty A7-35T, XC7A35T-1, 17 Dec 2026", "mhz": 240.001, "ns": 4.167, "checked": 1666, "different": 0, "decisions": 335544320, "errors": 0, "next": "250 MHz: first errors of the core", "final": "The file measured is the final one.", "gates": [["S", "review required", null, "No qualified receipt in the final package. Public register: review required."]], "value": ["240", "MHz"], "private": "d34d2a616e270e64ac500c905f0d3b5a874d87211064d2869f85dbc4b62fae00"}, {"n": 59, "name": "SUBSTRATE ZERO", "bench": "Arty A7-35T, XC7A35T-1, 17 Dec 2026", "mhz": 62.501, "ns": 16, "checked": 400, "different": 0, "decisions": 335544320, "errors": 0, "next": "75 MHz: first errors of the core", "final": "The final version takes the same decisions on the bench cases.", "gates": [["S", "review required", null, "No qualified receipt in the final package. Public register: review required."]], "value": ["62.5", "MHz"], "private": "953484ba555fae17013894d93faa379bb3c15c7f29ce0d8d27351935a1e50d60"}, {"n": 60, "name": "SWARM", "bench": "Arty A7-35T, XC7A35T-1, 17 Dec 2026", "mhz": 166.667, "ns": 6, "checked": 1030, "different": 0, "decisions": 335544320, "errors": 0, "next": "200 MHz: first errors of the core", "final": "The final version takes the same decisions on the bench cases.", "gates": [["S", "passed", "register of 9 Dec 2026", "Complete service, archived functional register."]], "value": ["166.7", "MHz"], "private": "8da313ce19a918d8d41e5f0e693b6b2aaac914b288209fe3bdf73d76c08e99c3"}, {"n": 61, "name": "UNCLONABLE", "bench": "Arty A7-35T, XC7A35T-1, 17 Dec 2026", "mhz": 200.001, "ns": 5, "checked": 750, "different": 0, "decisions": 335544320, "errors": 0, "next": "240 MHz: first errors of the core", "final": "The final version takes the same decisions on the bench cases.", "gates": [["S", "passed", "register of 9 Dec 2026", "Complete service, archived functional register."]], "value": ["200", "MHz"], "private": "685c862f9e1651979c82e8a202c1bca19c47d70fa57777eef7777e1f5fd2149c"}, {"n": 62, "name": "ZERO", "bench": "Arty A7-35T, XC7A35T-1, 17 Dec 2026", "mhz": 166.667, "ns": 6, "checked": 1000, "different": 0, "decisions": 335544320, "errors": 0, "next": "200 MHz: first errors of the core", "final": "The final version takes the same decisions on the bench cases.", "gates": [["D", "review required", null, "Functional tests only. Public register: review required."], ["S", "review required", null, "No qualified receipt in the final package. Public register: review required."]], "value": ["166.7", "MHz"], "private": "72b39fa4c2cf6fce66c4b03e0a754aba91cf1f66359d04bc2c1fcd7ecae0304b"}, {"n": 63, "name": "EXECUTION AUTHORITY", "gates": [["R", "passed", "17 Dec 2026", "Residual median 381–440 ns (limit 500 ns), 54 limits of 54."]], "value": ["22.8", "µs"], "private": "3ba2548b58fc406e931dd44c018e6a09b249bd269e4e32fd64d416f3f524c615"}, {"n": 64, "name": "SILICON CORRELATOR 64", "core": "pulses, delays and clock", "bench": "Rigol DS1102E oscilloscope, Tiny Tapeout v3 board, 17 and 18 Dec 2026", "pulse": [9.6, 58], "outside": "No calibration certificate for the instrument. The pulse circuit is a public design by another author, Apache 2.0.", "scope": "466 acquisitions, widths at half height, 16 combinations", "value": ["9.6–58.0", "ns"], "private": "5f9365e3441d06c7b6ce3a262cb5eb74fe844e935d34712f7030ca9a89949e83"}, {"n": 65, "name": "ONE BIT", "where": "two servers on different networks", "value": ["no", "bench"], "private": "2fc7ad7302de966efa759b74d3ec0063f182d352190b50406fc36ea04c13cbd2"}], "etched": ["cad278dee19689611137e7b4b8ad255714e6320ab7a0ed1983067fa5b014d7ce", "8c750df898e842397c10e20db29562a6da3100aaa9da15583d99be9aac54bdbd", "8aebd9fbb3d72a07bfcc78ff7dfeb61ae54ae1773214938d1a8ed37158a096ed", "ac7c4bce091f745ed70461741f3ad044fd6a2389077574e2d8c664dfc090cb81", "ee80b718518904567f4c753cf98b39e4edbec0737c9dd817404866f5e311b78e", "34b3779ec699ebead93ccae408a4a97c5220a66bcb405a06eee1062104163fb9", "aa8f3b2f2674208aac3ab769cd8026c54cc6f219b5c77ec4e2779f72069c85fe", "301f30e64932478dd06ef817df9f1cd7192c84577795bbd898c49717d6091efa", "4b2882cf1f3209082b92ae232b8630a21ec1406dc0537417551849548d184c19", "80558857c18cd6bcb9abe3040b1bb7e8b9d358e801bd7d4991a7a137af437aa8", "4f860a22cdfe63beb57edfdacb6b104cee2e0fc1497650e74b29c119757bd391", "53d6b6cea3d8f235719fabffd214ef0449ec2df202ba1b23f96993f3cd36acfd", "8dc59084a433f470e32bdf94bbebb25cd428cf426ab3f6435b186bab849a0c49", "2e34bb47450b4f713aadfd2b218523e9b9c7b702d88dda231e444ad297b53e46", "f07500a493f92d0c164203c8283db922584a5b54c57fee418f367ceadfb549c1", "bd5255bc827cca87bbaf822b11bb3ece853c4b07668d86f7787d1a3ac9877d16", "c94a88071aadd2c977bf52b683b4d152fde4da2dd0a0bbd9bb1311fcb7344574", "9fdb3327de29a7d34064bd9359eb9e4205922f522001fa0e5afa3ca6bd360497", "b1da3ad01df156f8de3c56c0b828b7f2a1b3f4803614fc6245744b572c8725f6", "10374666e536e6c23c7f47423bebda5be60de4c7fc996d7d36b4066f498a143a", "ab63e503649c26d4e41b423fffafe0c31b2a83ab3f086f7e578bf5692513556d", "ac9752c4b46479f308199fc0bbb45d77a377c2914f2e866836b5bfd9e40c4b86", "5d0563554fc9e2109c448772bd31ac3cb03e075e7baed35a89ffa7484ab2a852", "36448821d0e560f633c7b7a181638f5811cec82e8ac27fb1641c2d2a44c3b125", "fb3d49d90f5730bf2f6a0b6fb20ff661aa931511e21b9c62dc9913c164e57a8b", "937ab94ed5c70c2fe00c04fc7e14d8260662044cfe4dd9c935dbbbe39928dfe0", "4a3fc8507480e8eb53d8dbaa71a3c1982586d05d375eec6768c8b33a8e7f8de1", "e1006aee0dbdf891c8f557c979b9675d59cac3c7b753e8dc7f6fc24579ff6897", "407e0f67a4b56d05abc1d67fe3e5280f85a81a040762009f38bb073cf0528439", "61e26c658081a96fefda1d029a6a2f046928e8dbcb90869d42bde3404be8f391", "02f4fb6168d10c84b9e106a1812d72a527f4b4bcfbf2ed499e7ba766c4f7f56b", "db56d3b8d8b5ebc16d80501dce6357cfce62f2636c6e6691273071b32fee9bf6", "2d664b12005233dbaebe97387c1c918ff7a2f05833c3b9dab96a520b0910c9fd", "76846fd6b5c76529aa23e503a6995c28134acdfe83591e4539621d5490ea3dbf", "10657612667ce6bb5d3dc2a3dc92cd9326cf3613150de7c88a2b37d41250ff21", "f1d108935c7166fbc32c05b1feeffd9a4af110075ad86ae0e7ef9739e088c427", "a7ab3bab641e44eecc541c7e9fe1b3d8f295dbc0498384dcc4392c7e5b69f77e", "f32185d032485d08387787d27dba22025c40aaafce8c7bbeee6671dac00e6260", "bbbed1eaca2fdeadea4693a0ecec79408ddbf8a27687645893e60b1892c62475", "f53f2b1b067aaed091abe25579b071dbbda18b73d675c81b80ce96c788a5880c", "1823a95dcb943a9b85b23745067878c283f7372f3338294cd058fcdff3fdd4b6", "37f5131f490e9cb8c410bf77b68a8124e9541f0f644ecb188b9a7f26887bbdee", "bc607ce1c426c7b9a1c3e8ce945c0664ca64bc26b33f6426c45967d9108409f0", "64d9b81266498243924ff49736ea90a3c5bf300cef5c2dfc6b141e562dd772e3", "07efd1853c4758be4b208610ace9c8e7ac4d837317225c3f5fc338c7e05b649f", "e224054780cfc972f5cfc7147b669d6f3a2b6bd7e20650db1b05b0d27f9c7c5c", "634376c6b32f5d16dd1516ce9608cae7bbeb48157e97144361cae1653bd75b38", "938fb55b0eb2f16fda140704754468fa7ba9720497aa3bf7b2a39f73d14d6935", "0e7de1da204c56b23f88013b5768cdf8fabb072e9a2df8772ceb625414bf33e7", "661ef80411a10be33777f1ff700f32863a72f7fac646e778e8e603d330fc1ec5", "576ee11fd26a473c0166d9b373a08caae14062275442bd026f74899f1ce22683", "05e51e3ec8c2ad336e8719e48e4888edd5d3de984b5f1928d9d1c0a5b348b6fd", "b7af82f92bd6a6173a36bc1fc410292895f96674e08fd7d35f798158b57f40a7", "b653e9fde5d0e9000daa7d2383d5c4cbe8b2a668e6328d3d11f6d112527de529", "76608a6e660db2f597bfab0874b474115bbfaede42f0ef6912d2a4387f37891c", "2c38878a25e448114465d7d3c212b386ebc1043a65c9dc70c6963d8016d0d41a", "a7a615e81882b6a51e518fca5e4313fc46a468578c897edc76a4c6e1df51b38f", "09db7c929626ee56086ed31dae1205714dc6d3d8a255da30255f9d0eac02a41d", "05679be79b2ff26ddf22e84358ba16e4d84e5c10643a2f4c7af7d22d33dd6da5", "dac45b9c5de080744a2f775fdcfb07ff8d31224be5533fb8e5dc33f464c98cb1", "f5edf34f71d7fb3a3fd675a731a3e2ca1519f983cdd5bff8261751bce6f732f3", "04da446d283ae9fd57193bb9f35abc873c892803fdb935bd26fee748a388ec42", "d9ca57184a2f6d10ab9012ac96f8fc82b0d97f6d4abc39002c7673bb32766905", "b94e2527e8a0dad4de6d2fcafe483be35159d6e0040d021c4b52abb089cf02c3", "64d45f68391aecdafe5f9a3b8862c3060b495a104036b239633c9b7d40c0843d"], "plates": [{"name": "LIQUIDOR", "function": "The complete trading house: venue, market maker and capital under one rulebook.", "rate": 130.0}, {"name": "PARITAS", "function": "The settlement control house for the T+1 era.", "rate": 113.0}, {"name": "POTESTAS", "function": "Authority and access for every AI agent in the institution.", "rate": 117.0}, {"name": "EXECUTION AUTHORITY", "function": "Governance for artificial intelligence that acts.", "rate": 120.0}, {"name": "FUSOR", "function": "Accountable models: training that can be repeated, bit for bit.", "rate": 107.0}, {"name": "CERTAMEN", "function": "The laboratory where performance claims are settled.", "rate": 156.0}, {"name": "CONCORDGRID", "function": "The command of autonomous work, from the goal to the bill.", "bench": "1,024,000 decisions, none different"}], "checked": [true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true], "reserved": [["core", "outside"], null, ["core", "outside"], ["core", "outside"], ["core", "outside"], ["core", "outside"], ["core", "outside"], ["core", "outside"], ["core", "outside"], ["core", "outside"], ["core", "outside"], ["core", "outside"], ["core", "outside"], ["why"], ["core", "outside"], ["core", "outside"], ["core", "outside"], ["core", "outside"], ["core", "outside"], ["core", "outside"], null, null, ["core", "outside"], null, ["core", "outside"], ["core", "outside"], ["core", "outside"], ["core", "outside"], ["core", "outside"], ["core", "outside"], ["core", "outside"], ["core", "outside"], ["core", "outside"], ["core", "outside"], ["core", "outside"], ["core", "outside"], ["core", "outside"], ["core", "outside"], ["core", "outside"], null, null, ["core", "outside"], ["core", "outside"], ["core", "outside"], ["why"], ["core", "outside"], ["core", "outside"], ["core", "outside"], ["core", "outside"], ["core", "outside"], ["core", "outside"], ["core", "outside"], ["core", "outside"], ["core", "outside"], ["core", "outside"], ["core", "outside"], ["core", "outside"], ["core", "outside"], ["core", "outside"], ["core", "outside"], ["core", "outside"], ["core", "outside"], null, null, ["why"]], "reconciledLabel": "Gate {g}, reconciled 22 December 2026", "reconciled": {"3": {"D": "Passed. 11.9–13.7 ns median, 30.0–36.6 ns p99.99 (limits 20 and 50), 27 November 2026. Cost per decision, averaged over batches of 4,096.", "S": "Passed. Six physical runs of the documented functional test on two bare-metal servers, 4–8 December 2026: equivalence verified, zero divergences."}, "7": {"D": "Passed. Nine signed runs of 1,000,000 decisions, 29 November 2026: 18.5–19.5 ns median, 29.2–48.2 ns p99.99 (limits 20 and 50).", "S": "Passed. Six physical runs of the documented functional test on two bare-metal servers, 4–8 December 2026: equivalence verified, zero divergences."}, "9": {"S": "Passed. Six physical runs of the documented functional test on two bare-metal servers, 4–8 December 2026: equivalence verified, zero divergences.", "D": "Passed. 2.2 ns median, 8.5–10.5 ns p99.99 (limits 20 and 50 ns, 5% tolerance), 22 December 2026. Cost per decision, averaged over batches of 4,096. The decision only. Details withheld."}, "14": {"S": "Passed. Six physical runs of the documented functional test on two bare-metal servers, 4–8 December 2026: equivalence verified, zero divergences."}, "18": {"S": "Passed. Six physical runs of the documented functional test on two bare-metal servers, 4–8 December 2026: equivalence verified, zero divergences.", "D": "Passed. 10.2–19.1 ns median, 16.2–37.0 ns p99.99 (limits 20 and 50 ns, 5% tolerance), 22 December 2026. Cost per decision, averaged over batches of 4,096. On the sizes declared in the private receipt. Slowest case measured: 24.1–32.3 ns median, over the limit. Details withheld."}, "19": {"S": "Passed. Six physical runs of the documented functional test on two bare-metal servers, 4–8 December 2026: equivalence verified, zero divergences.", "D": "Passed. 9.6–9.9 ns median, 24.2–30.0 ns p99.99 (limits 20 and 50 ns, 5% tolerance), 22 December 2026. Cost per decision, averaged over batches of 4,096. The decision only. Details withheld."}, "23": {"S": "Passed. Six physical runs of the documented functional test on two bare-metal servers, 4–8 December 2026: equivalence verified, zero divergences."}, "27": {"S": "Passed. Six physical runs of the documented functional test on two bare-metal servers, 4–8 December 2026: equivalence verified, zero divergences.", "D": "Passed. 6.9 ns median, 16.7–23.3 ns p99.99 (limits 20 and 50 ns, 5% tolerance), 22 December 2026. Cost per decision, averaged over batches of 4,096. The decision only. Input preparation is not included. Details withheld."}, "29": {"D": "Passed. Signed numeric pass, 24 November 2026. Zero heap use shown by static analysis; the instrumented check was not run."}, "30": {"S": "Passed. Six physical runs of the documented functional test on two bare-metal servers, 4–8 December 2026: equivalence verified, zero divergences.", "D": "Passed. 16.0–17.1 ns median, 37.9–47.2 ns p99.99 (limits 20 and 50 ns, 5% tolerance), 22 December 2026. Cost per decision, averaged over batches of 4,096. The decision only. Input preparation is not included. Slowest case measured: 22.2–22.4 ns median, over the limit. Details withheld."}, "31": {"S": "Passed. Six physical runs of the documented functional test on two bare-metal servers, 4–8 December 2026: equivalence verified, zero divergences."}, "34": {"S": "Passed. Six physical runs of the documented functional test on two bare-metal servers, 4–8 December 2026: equivalence verified, zero divergences."}, "41": {"S": "Passed. Six physical runs of the documented functional test on two bare-metal servers, 4–8 December 2026: equivalence verified, zero divergences.", "D": "Passed. 8.9–9.2 ns median, 17.8–30.6 ns p99.99 (limits 20 and 50 ns, 5% tolerance), 22 December 2026. Cost per decision, averaged over batches of 4,096. From market message to order. Details withheld."}, "44": {"S": "Passed. Six physical runs of the documented functional test on two bare-metal servers, 4–8 December 2026: equivalence verified, zero divergences."}, "47": {"S": "Passed. Six physical runs of the documented functional test on two bare-metal servers, 4–8 December 2026: equivalence verified, zero divergences.", "D": "Passed. 15.9–16.2 ns median, 31.5–32.7 ns p99.99 (limits 20 and 50 ns, 5% tolerance), 22 December 2026. Cost per decision, averaged over batches of 4,096. The complete decision. Slowest case measured: 25.3–25.5 ns median, over the limit. Details withheld."}, "53": {"S": "Passed. Six physical runs of the documented functional test on two bare-metal servers, 4–8 December 2026: equivalence verified, zero divergences."}, "55": {"D": "Passed, 29 November 2026. Six signed series of 1,000,000 decisions: 20.46 ns median in all six, 25.2–25.9 ns p99.99 (limits 20 and 50 ns, 5% tolerance). Each call timed on its own. Measured on the domain declared in the private receipt. Details withheld.", "S": "Passed. Six physical runs of the documented functional test on two bare-metal servers, 4–8 December 2026: equivalence verified, zero divergences."}, "58": {"S": "Passed. Six physical runs of the documented functional test on two bare-metal servers, 4–8 December 2026: equivalence verified, zero divergences."}, "59": {"S": "Passed. Six physical runs of the documented functional test on two bare-metal servers, 4–8 December 2026: equivalence verified, zero divergences."}, "62": {"S": "Passed. Six physical runs of the documented functional test on two bare-metal servers, 4–8 December 2026: equivalence verified, zero divergences.", "D": "Passed. 6.2–6.3 ns median, 18.6–27.5 ns p99.99 (limits 20 and 50 ns, 5% tolerance), 22 December 2026. Cost per decision, averaged over batches of 4,096. The decision only. Input preparation is not included. Details withheld."}}, "measured": [9, 18, 19, 27, 30, 41, 47, 62], "measuredLabel": "Gate {g}, measured 22 December 2026", "added": {"65": [["Added on 23 December 2026, outside the fingerprint", "Two computers over the real Internet. 4,320 batches, all identical to the reference, none lost. One batch takes 136.4 ms on this line. The original receipt, where this field reads “no bench”, and its fingerprint are unchanged."]], "14": [["4–8 December 2026, outside the fingerprint", "Complete functional test on two physical servers, 78 hours each: 2 of stress, 4 of torture, 72 of endurance. Closing Record of the physical campaign, 18 December 2026, pages 3 and 6. The original receipt, where this field reads “no bench”, and its fingerprint are unchanged."]], "41": [["4–8 December 2026, outside the fingerprint", "Complete functional test on two physical servers, 78 hours each: 2 of stress, 4 of torture, 72 of endurance. Closing Record of the physical campaign, 18 December 2026, pages 3 and 6. The original receipt, where this field reads “parts only”, and its fingerprint are unchanged."]], "45": [["4–8 December 2026, outside the fingerprint", "Complete functional test on two physical servers, 78 hours each: 2 of stress, 4 of torture, 72 of endurance. Closing Record of the physical campaign, 18 December 2026, pages 3 and 6. The original receipt, where this field reads “no bench”, and its fingerprint are unchanged."]]}, "face": {"65": ["136.4", "ms"], "14": ["78", "h"], "41": ["78", "h"], "45": ["78", "h"]}, "edition": ["Edition", "Public edition of 23 December 2026, passages withheld. The originals are unchanged."], "neutral": {"14": "Works on a whole machine: no decision can be separated and put on an FPGA. Details withheld.", "45": "Certifies the origin of files and policies. Details withheld.", "65": "Works between two computers. Details withheld."}}</script>
+<script>var PIATTAFORME={"longarini": {"name": "LONGARINI", "fn": "Proprietary infrastructure for markets, artificial intelligence and evidence.", "title": "LONGARINI. Proprietary infrastructure for markets, artificial intelligence and evidence", "desc": "Seven platforms, 65 proprietary technologies and one method of validation, from the code to the silicon."}, "paritas": {"name": "PARITAS", "fn": "The settlement control house for the T+1 era.", "title": "PARITAS. The settlement control house for the T+1 era", "desc": "Sources, two daily controls, exceptions by money at risk, second approval, roles, the European clock and a signed close that can be verified."}, "potestas": {"name": "POTESTAS", "fn": "Authority and access for every AI agent in the institution.", "title": "POTESTAS. Authority and access for every AI agent", "desc": "Mandates, limits, budgets, delegation, human approval, revocation and isolation, with a receipt for every yes and every no."}, "execution-authority": {"name": "EXECUTION AUTHORITY", "fn": "Governance for artificial intelligence that acts.", "title": "EXECUTION AUTHORITY. Governance for artificial intelligence that acts", "desc": "Identity, authorisation, a single effect, deadlines, revocation, a durable record and a signed receipt for every action of an agent, a program or a person."}, "fusor": {"name": "FUSOR", "fn": "Accountable models: training that can be repeated, bit for bit.", "title": "FUSOR. Accountable models", "desc": "Data, training, seal, verification and repetition kept as one signed body of evidence, from the first step to the finished model."}, "certamen": {"name": "CERTAMEN", "fn": "The laboratory where performance claims are settled.", "title": "CERTAMEN. The laboratory where performance claims are settled", "desc": "Raw data and claim deposited together, examined from zero, answered with a signed certificate or a signed refusal."}, "liquidor": {"name": "LIQUIDOR", "fn": "The complete trading house: venue, market maker and capital under one rulebook.", "title": "LIQUIDOR. The complete trading house", "desc": "Venue, market maker and capital under one rulebook, with risk, order accounting, reconstruction, research and an audit ledger. Private software, no live orders."}, "concordgrid": {"name": "CONCORDGRID", "fn": "The command of autonomous work, from the goal to the bill.", "title": "CONCORDGRID. The command of autonomous work", "desc": "Goals and plans, assignment to models, programs and people, separate control, continuity, budgets, permissions and a record that can be replayed."}};</script>
+
+<script src="/index-1-b89d8053.js"></script>
+<script>/*linee*/(() => {
+  const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  for (const s of document.querySelectorAll('.linee')) {
+    const p = s.querySelector('.pista'), voci = [...p.children], barra = s.querySelector('.barra-linee i');
+    let presa = null;
+    const passo = v => {
+      const x = p.scrollLeft, fine = p.scrollWidth - p.clientWidth, L = voci.map(e => Math.min(fine, e.offsetLeft - voci[0].offsetLeft));
+      const da = v > 0 ? L.find(l => l > x + 8) ?? fine : [...L].reverse().find(l => l < x - 8) ?? 0;
+      p.scrollTo({ left: da, behavior: calmo ? 'auto' : 'smooth' });
+    };
+    const segna = () => { const t = p.scrollWidth, q = p.clientWidth / t; barra.style.width = q * 100 + '%'; barra.style.left = p.scrollLeft / t * 100 + '%'; };
+    s.querySelector('[data-lp]').addEventListener('click', () => passo(-1));
+    s.querySelector('[data-ln]').addEventListener('click', () => passo(1));
+    p.addEventListener('scroll', segna, { passive: true }); addEventListener('resize', segna); document.fonts.ready.then(segna);
+    p.addEventListener('keydown', e => { const v = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (v) { e.preventDefault(); passo(v); } });
+    p.addEventListener('pointerdown', e => { if (e.pointerType === 'mouse' && !e.target.closest('a')) { presa = { x: e.clientX, l: p.scrollLeft }; p.classList.add('presa'); } });
+    addEventListener('pointermove', e => { if (presa) p.scrollLeft = presa.l - (e.clientX - presa.x); });
+    for (const n of ['pointerup', 'pointercancel']) addEventListener(n, () => { presa = null; p.classList.remove('presa'); });
+    segna();
+  }
+})();
+</script>
+<script defer src="/m.js"></script></body>
+</html>

@@ -1,0 +1,570 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' blob:; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' data: blob: https://yandolpnovvjiqfacqfq.supabase.co/functions/v1/telemetria/; worker-src blob:; form-action 'none'; base-uri 'none'; object-src 'none'"><meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CERTAMEN. The laboratory where performance claims are settled</title><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27/%3E%3Cpath d=%27M8 6h6v15h11v5H8z%27 fill=%27%23f5b800%27/%3E%3C/svg%3E"><meta property="og:title" content="CERTAMEN. The laboratory where performance claims are settled"><meta property="og:description" content="Raw data and claim deposited together, examined from zero, answered with a signed certificate or a signed refusal."><meta property="og:type" content="website"><meta property="og:url" content="https://longarinisystems.it/certamen"><meta property="og:image" content="https://longarinisystems.it/og-certamen-23.jpg"><meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="https://longarinisystems.it/certamen">
+<meta name="description" content="Raw data and claim deposited together, examined from zero, answered with a signed certificate or a signed refusal.">
+<meta name="theme-color" content="#000000">
+<style>@font-face{font-family:Arc;src:url(/archivo-258a93fe.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:block}
+:root{--bid:#2f6bff;--ask:#ff5a1f;--carta:#f4f5f7;--ink:#07090d;--steel:#98a2b8;--m:max(clamp(20px,4vw,72px),env(safe-area-inset-left,0px),env(safe-area-inset-right,0px))}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:#000}
+body{background:#000;color:#f4f5f7;font-family:Arc,system-ui,sans-serif;font-weight:420;line-height:1.45;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+button,output{font:inherit;color:inherit}
+a{color:inherit}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.salta{position:fixed;left:-999px;top:0;z-index:30;background:#fff;color:#000;padding:10px 14px}
+.salta:focus{left:12px;top:12px}
+h1,h2{font-stretch:114%;font-weight:830;letter-spacing:-.028em;line-height:.94;text-wrap:balance}
+h1{font-size:clamp(40px,6.3vw,118px)}
+h2{font-size:clamp(36px,5.2vw,96px)}
+output{display:block;font-variant-numeric:tabular-nums;font-stretch:68%;font-weight:880;line-height:.82;letter-spacing:-.02em}
+
+.testata{position:fixed;inset:0 0 auto 0;z-index:20;display:flex;justify-content:space-between;gap:16px;padding:calc(18px + env(safe-area-inset-top,0px)) var(--m) 18px;font-size:14px;color:#fff;pointer-events:none;transition:background-color .2s,color .2s}
+.testata.piena{background:#000}
+.testata.chiara{background:var(--carta);color:var(--ink)}
+.testata.chiara a{border-color:rgba(7,9,13,.4)}
+.testata a{pointer-events:auto;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.5)}
+.marca b{font-stretch:125%;font-weight:900;margin-right:.35em}
+
+.parole{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.parole span{position:absolute;left:var(--m);top:9vh;white-space:nowrap;font-stretch:125%;font-weight:900;line-height:.8;letter-spacing:-.035em;color:#fff;opacity:0;will-change:transform,opacity}
+.parole span:nth-child(2){color:var(--bid)}
+.parole span:nth-child(3){color:var(--ask)}
+.parole span:nth-child(4){color:#fff}
+#scena3d{position:fixed;inset:0;width:100vw;height:100vh;height:100lvh;z-index:1;pointer-events:none;display:block}
+
+main{position:relative;z-index:2}
+.scena{height:170vh;position:relative}
+.scena:first-child{height:135vh}
+.fisso button,.fisso select,.fisso input{text-shadow:none}
+.fisso{text-shadow:0 0 16px rgba(0,0,0,.92),0 0 5px rgba(0,0,0,.85);position:sticky;top:0;height:100vh;height:100svh;padding:var(--m);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:repeat(12,minmax(0,1fr));column-gap:16px;opacity:var(--o,1)}
+.fisso::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1}
+.fisso>*{text-shadow:0 0 24px rgba(0,0,0,.95),0 0 6px rgba(0,0,0,.8)}
+.fisso p{font-size:clamp(16px,1.45vw,23px);color:#c9d1e2}
+
+button{background:transparent;border:1.5px solid rgba(255,255,255,.55);padding:13px 22px;cursor:pointer;font-weight:700;font-stretch:108%;font-size:15px;border-radius:0;transition:background .18s,color .18s}
+button:hover{background:#fff;color:#000}
+
+
+
+
+
+.prove{background:var(--carta);color:var(--ink);padding:14vh 0 8vh;position:relative;overflow:hidden}
+.prove-testa{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;padding:0 var(--m);margin-bottom:6vh;flex-wrap:wrap}
+.prove-testa h2{font-size:clamp(48px,9vw,176px)}
+.prove-testa p{max-width:30ch;text-align:right;margin-left:auto;font-size:18px;color:#4b5366}
+.corsa{display:flex;gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px var(--m) 30px;scrollbar-width:none;cursor:grab}
+.corsa::-webkit-scrollbar{display:none}
+.carta{flex:0 0 min(1180px,84vw);height:min(700px,76vh);min-height:480px;scroll-snap-align:center;position:relative;overflow:hidden;background:#05070c;color:#fff;transition:transform .5s cubic-bezier(.2,.7,.2,1),filter .5s}
+.carta:not(.attiva){transform:scale(.93);filter:saturate(.55) brightness(.8)}
+.carta canvas{position:absolute;inset:0;width:100%;height:100%}
+.carta .n{position:absolute;font-stretch:66%;font-weight:890;font-variant-numeric:tabular-nums;line-height:.82;letter-spacing:-.02em;white-space:nowrap}
+.carta .u{position:absolute;font-weight:780;font-stretch:110%;font-size:clamp(20px,2.4vw,40px);line-height:1.08;text-wrap:balance}
+.carta .cl{position:absolute;font-size:13.5px;line-height:1.45;max-width:40ch;opacity:.82}
+.carta .cl b{display:block;font-weight:700;margin-bottom:4px;opacity:1}
+.carta.t0 .n{left:36px;top:30px;font-size:clamp(130px,23vw,360px)}
+.carta.t0 .u{right:36px;top:38px;text-align:right;max-width:13ch}
+.carta.t0 .cl{right:36px;top:clamp(190px,13vw,230px);text-align:right;max-width:34ch}
+.carta.t1{background:var(--bid)}
+.carta.t1 .n{right:30px;top:30px;font-size:clamp(96px,17vw,270px)}
+.carta.t1 .u{left:36px;top:clamp(150px,20vw,310px);max-width:14ch}
+.carta.t1 .cl{left:36px;top:36px;max-width:30ch}
+.carta.t2 .n{left:0;right:0;text-align:center;top:40px;font-size:clamp(130px,22vw,340px)}
+.carta.t2 .u{left:36px;bottom:30px;max-width:16ch}
+.carta.t2 .cl{right:36px;bottom:30px;text-align:right}
+.carta.t3{background:var(--ask);color:#0b0300}
+.carta.t3 .n{left:30px;bottom:26px;font-size:clamp(100px,18vw,290px)}
+.carta.t3 .u{right:36px;top:36px;text-align:right;max-width:14ch}
+.carta.t3 .cl{left:36px;top:36px}
+.carta.t4 .n{left:0;right:0;bottom:120px;text-align:center;font-size:clamp(76px,14vw,230px)}
+.carta.t4 .u{left:36px;top:34px;max-width:18ch}
+.carta.t4 .cl{right:36px;top:36px;text-align:right}
+.carta.t5{background:#fff;color:var(--ink)}
+.carta.t5 .n{left:0;right:0;top:50%;transform:translateY(-58%);text-align:center;font-size:clamp(300px,min(52vw,82vh),760px);color:var(--ask);mix-blend-mode:multiply}
+.carta.t5 .u{left:36px;top:34px;max-width:14ch}
+.carta.t5 .cl{right:36px;bottom:28px;text-align:right;background:rgba(255,255,255,.88);padding:8px 0 8px 12px}
+.comandi-corsa{display:flex;gap:10px;align-items:center;justify-content:flex-end;padding:0 var(--m)}
+.comandi-corsa button{border-color:rgba(7,9,13,.35);color:var(--ink);padding:10px 16px}
+.comandi-corsa button:hover{background:var(--ink);color:#fff}
+.punti{display:flex;gap:8px;margin-right:auto;order:-1}
+.punti i{display:block;width:34px;height:5px;background:rgba(7,9,13,.16);overflow:hidden;cursor:pointer}
+.punti i.on{width:96px}
+.punti i.on::after{content:"";display:block;height:100%;width:calc(var(--p,0)*100%);background:var(--ink)}
+
+.tuo{background:#000;min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:10vh var(--m);text-align:center;overflow:hidden}
+.tuo .su{font-size:clamp(20px,2.6vw,42px);font-weight:760;font-stretch:112%}
+.tuo output{font-size:clamp(150px,38vw,700px);background:linear-gradient(100deg,var(--bid) 0%,#dfe8ff 45%,#ffd9c7 55%,var(--ask) 100%);-webkit-background-clip:text;background-clip:text;color:transparent;margin:2vh 0}
+.tuo .unita{font-size:clamp(18px,2vw,32px);color:#c9d1e2}
+.tuo .due{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-top:7vh;color:var(--steel);text-align:left}
+.tuo .due p:last-child{text-align:right;margin-left:auto}
+.tuo .due b{display:block;font-size:clamp(28px,3.6vw,60px);color:#fff;font-stretch:76%;font-weight:850;font-variant-numeric:tabular-nums}
+
+.frasi{background:#000;padding:12vh var(--m) 16vh;display:flex;flex-direction:column;gap:16vh;position:relative;overflow:hidden}
+.f{font-size:clamp(28px,3.9vw,68px);font-weight:700;line-height:1.08;letter-spacing:-.018em;max-width:19em;text-wrap:balance}
+.f.sx{align-self:flex-start;text-align:left}
+.f.dx{align-self:flex-end;text-align:right}
+.f.centro{align-self:center;text-align:center}
+.f.grande{font-size:clamp(44px,8.2vw,156px);font-stretch:118%;font-weight:860;line-height:.95;max-width:11em}
+.f.forte{font-size:clamp(40px,6.4vw,118px);font-weight:860;line-height:.98;max-width:14em}
+.f span{opacity:.13;transition:opacity .35s}
+.f span.si{opacity:1}
+.f.forte span.si{color:var(--ask)}
+.firma{align-self:flex-end;font-size:20px;color:var(--steel)}
+
+.anello{padding:10vh 0 8vh;overflow:hidden;text-align:center;background:radial-gradient(60% 50% at 50% 62%,#0d1630 0%,#000 70%)}
+.anello h2{font-size:clamp(40px,6.6vw,128px);padding:0 var(--m)}
+.palco{height:min(620px,70vh);min-height:420px;perspective:2300px;position:relative;cursor:grab;touch-action:pan-y;margin-top:5vh;-webkit-user-select:none;user-select:none}
+.giostra{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d}
+.anta{position:absolute;width:var(--w);height:var(--h);left:calc(var(--w)/-2);top:calc(var(--h)/-2);display:flex;flex-direction:column;justify-content:space-between;padding:26px;text-align:left;text-decoration:none;background:linear-gradient(165deg,#131926,#05070b 70%);border-top:6px solid var(--c);backface-visibility:hidden;-webkit-user-drag:none}
+.anta{overflow:hidden}
+.anta,.anta *{-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.anta b{position:relative;font-stretch:118%;font-weight:890;font-size:clamp(28px,3.3vw,54px);line-height:.94;letter-spacing:-.02em;color:var(--c)}
+.anta span{position:relative;font-size:clamp(18px,1.6vw,26px);line-height:1.25;font-weight:600;text-shadow:0 0 14px #05070b}
+.anta i{position:absolute;right:-6%;top:12%;font-style:normal;font-weight:900;font-stretch:125%;font-size:calc(var(--w)*.98);line-height:.9;color:transparent;-webkit-text-stroke:2px var(--c);opacity:.55}
+.istr{color:var(--steel);font-size:14px;margin-top:2vh}
+
+.piede{background:#000;position:relative;z-index:2;padding:12vh var(--m) calc(8vh + env(safe-area-inset-bottom,0px));border-top:1px solid rgba(255,255,255,.14)}
+.pec{display:block;width:max-content;max-width:100%;margin-top:2.4vh;text-decoration:none;white-space:nowrap;font-weight:700;font-size:clamp(16px,3.2vw,46px);letter-spacing:-.02em;line-height:1.1}.pec b{color:var(--steel);font-weight:600;margin-right:.6em}.pec:hover{color:var(--bid)}
+.posta{display:block;white-space:nowrap;text-decoration:none;font-weight:880;font-stretch:100%;letter-spacing:-.035em;line-height:1;width:max-content;max-width:none}
+.posta:hover{color:var(--bid)}
+.piede p{margin-top:5vh;color:var(--steel);max-width:74ch;margin-left:auto;text-align:right;font-size:14px}
+
+.niente3d #scena3d{display:none}
+
+@media (max-width:820px){
+  .scena{height:160vh}
+  .fisso{display:flex;flex-direction:column;justify-content:space-between;padding:calc(64px + env(safe-area-inset-top,0px)) var(--m) max(24px,env(safe-area-inset-bottom,0px))}
+  .fisso p{font-size:15.5px}
+  h1{font-size:clamp(38px,11.4vw,76px)}
+  h2{font-size:clamp(34px,10vw,70px)}
+  button{padding:10px 14px;font-size:13.5px}
+  .prove-testa p{text-align:left;margin:0}
+  .carta{flex-basis:88vw;height:74vh;min-height:520px}
+  .carta .u{font-size:21px}
+  .carta .cl{font-size:12px;max-width:34ch}
+  .carta.t0 .n{left:18px;top:20px;font-size:42vw}
+  .carta.t0 .u{left:18px;right:auto;top:calc(42vw + 30px);text-align:left}
+  .carta.t0 .cl{left:18px;right:18px;top:auto;bottom:18px;text-align:left;max-width:none}
+  .carta.t1 .n{left:18px;right:auto;top:20px;font-size:25vw}
+  .carta.t1 .u{left:18px;top:calc(25vw + 30px)}
+  .carta.t1 .cl{left:18px;right:18px;top:auto;bottom:18px}
+  .carta.t2 .n{top:20px;font-size:40vw}
+  .carta.t2 .u{left:18px;top:calc(40vw + 34px);bottom:auto}
+  .carta.t2 .cl{left:18px;right:18px;bottom:18px;text-align:left}
+  .carta.t3 .n{left:16px;bottom:150px;font-size:26vw}
+  .carta.t3 .u{left:18px;right:auto;top:22px;text-align:left}
+  .carta.t3 .cl{left:18px;right:18px;top:auto;bottom:18px}
+  .carta.t4 .n{bottom:150px;font-size:20vw}
+  .carta.t4 .u{left:18px;top:20px}
+  .carta.t4 .cl{left:18px;right:18px;top:auto;bottom:18px;text-align:left}
+  .carta.t5 .n{font-size:96vw}
+  .carta.t5 .u{left:18px;top:20px}
+  .carta.t5 .cl{left:18px;right:18px;bottom:18px;text-align:left}
+  .punti i{width:14px}
+  .punti i.on{width:40px}
+  .comandi-corsa [data-play]{display:none}
+  .palco{height:440px;min-height:440px}
+  .piede p{text-align:left;margin-left:0}
+}
+
+/* ---- signature ---- */
+.scena{overflow-x:clip}
+.riga{display:block;translate:calc((1 - var(--o,1)) * var(--dx,0px)) 0}
+.scena:first-child .riga{animation:riga-entra 1.5s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--n) * .13s + .25s)}
+@keyframes riga-entra{from{opacity:0;transform:translate3d(calc(var(--dx) * 2),0,0)}}
+#parole{animation:parole-entra 2s cubic-bezier(.16,1,.3,1) both}
+@keyframes parole-entra{from{opacity:0;scale:1.18}}
+.carta,.carta:not(.attiva){transform:perspective(1600px) rotateY(var(--ry,0deg)) scale(var(--s,1));transition:transform .2s linear,filter .5s}
+@media (max-width:820px){.riga{translate:calc((1 - var(--o,1)) * var(--dx,0px) * .4) 0}}
+@media (prefers-reduced-motion:reduce){.riga{translate:none;animation:none!important}#parole{animation:none}}
+
+/* ---- carousel cards: text and drawing never share space on narrow screens ---- */
+.quadro{position:absolute;inset:0}
+@media (max-width:820px){
+  .carta{height:auto;min-height:max(540px,74vh)}
+  .corsa .carta.carta{display:flex;flex-direction:column;gap:12px;padding:20px 18px 18px}
+  .corsa .carta.carta .n,.corsa .carta.carta .u,.corsa .carta.carta .cl{position:static;inset:auto;transform:none;margin:0;max-width:none;flex:none}
+  .corsa .carta.carta .n{order:1;align-self:flex-start;line-height:.86;padding-bottom:.11em;text-align:left}
+  .corsa .carta.carta .u{order:2;align-self:stretch;text-align:left}
+  .corsa .carta.carta .quadro{position:relative;inset:auto;order:3;flex:1 0 200px;min-height:200px;margin:0 -18px}
+  .corsa .carta.carta .cl{order:4;align-self:stretch;text-align:left}
+  .corsa .carta.carta:nth-child(even) .n{align-self:flex-end;text-align:right}
+  .corsa .carta.carta:nth-child(even) .u{text-align:right}
+  .corsa .carta.carta.t5 .n{font-size:58vw}
+}
+
+/* ---- LINEE: product lines, a second sideways track (kit/linee.js). The home takes this block as it is ---- */
+.linee{background:#000;color:#f4f5f7;position:relative;z-index:2;padding:17vh 0 11vh;overflow:hidden}
+.linee-testa{padding:0 var(--m);margin-bottom:9vh}
+.linee-testa h2{font-size:clamp(46px,7.6vw,146px)}
+.linee-testa p{font-size:clamp(19px,2vw,33px);line-height:1.24;font-weight:620;letter-spacing:-.012em;max-width:27em;margin:5vh 0 0 auto;text-align:right}
+.pista{display:flex;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding-left:var(--m);padding:0 var(--m) 2vh;scrollbar-width:none;cursor:grab;height:clamp(560px,66vh,680px)}
+.pista::-webkit-scrollbar{display:none}
+.pista.presa{scroll-snap-type:none;cursor:grabbing;-webkit-user-select:none;user-select:none}
+.linea{flex:0 0 auto;width:max-content;display:flex;flex-direction:column;justify-content:flex-start;scroll-snap-align:start}
+.linea+.linea{margin-left:-7vw}
+.linea:nth-child(even){justify-content:flex-end}
+.linea b{font-stretch:122%;font-weight:900;letter-spacing:-.04em;line-height:.86;font-size:clamp(46px,6.1vw,118px);white-space:nowrap}
+.linea p{font-size:clamp(17px,1.45vw,23px);line-height:1.3;font-weight:520;color:#d6dcea;width:19em;margin-top:20px}
+.linea:nth-child(even) p{margin-left:7vw}
+.linea:nth-child(3n+1) b{color:var(--bid)}
+.linea:nth-child(3n) b{color:transparent;-webkit-text-stroke:2px var(--ask);line-height:.96}
+.barra-linee{display:flex;gap:10px;align-items:center;padding:0 var(--m);margin-top:3vh}
+.barra-linee span{position:relative;flex:1;height:3px;background:rgba(255,255,255,.18);margin-right:18px}
+.barra-linee i{position:absolute;top:0;height:3px;background:var(--bid)}
+.barra-linee button{padding:10px 16px}
+@media (max-width:820px){
+  .linee{padding:12vh 0 9vh}
+  .linee-testa{margin-bottom:6vh}
+  .linee-testa h2{font-size:11.4vw}
+  .linee-testa p{font-size:18px;text-align:left;margin:22px 0 0}
+  .pista{height:auto;align-items:flex-start}
+  .linea,.linea:nth-child(even){width:80vw;justify-content:flex-start}
+  .linea+.linea{margin-left:0}
+  .linea:nth-child(even){padding-top:104px}
+  .linea b{font-size:11.2vw}
+  .linea p,.linea:nth-child(even) p{font-size:17px;width:auto;margin:14px 9vw 0 0}
+}
+/* ---- fine LINEE ---- */
+
+/* CERTAMEN: paper for A, graph-paper blue for B */
+:root{--bid:#f3efe6;--ask:#2aa2e8;--carta:#f3efe6}
+.parole span:nth-child(3){color:#fff}
+.parole span:nth-child(5){color:var(--ask)}
+.eroe .fisso::before{background:linear-gradient(to top,rgba(0,0,0,.95) 0%,rgba(0,0,0,.7) 24%,rgba(0,0,0,0) 48%)}
+.campioni .fisso::before{background:linear-gradient(to right,rgba(0,0,0,.95) 0%,rgba(0,0,0,.78) 26%,rgba(0,0,0,0) 52%)}
+.meta .fisso::before{background:linear-gradient(to bottom,rgba(0,0,0,.92) 0%,rgba(0,0,0,.6) 22%,rgba(0,0,0,0) 40%)}
+.verdetto .fisso::before{background:linear-gradient(to bottom,rgba(0,0,0,.88) 0%,rgba(0,0,0,0) 30%),linear-gradient(to top,rgba(0,0,0,.94) 0%,rgba(0,0,0,.6) 22%,rgba(0,0,0,0) 40%)}
+.scala .fisso::before{background:linear-gradient(to bottom right,rgba(0,0,0,.92),rgba(0,0,0,0) 44%),linear-gradient(to top left,rgba(0,0,0,.92),rgba(0,0,0,0) 40%)}
+.silicio .fisso::before{background:linear-gradient(to top right,rgba(0,0,0,.9),rgba(0,0,0,0) 50%),linear-gradient(to left,rgba(0,0,0,.92),rgba(0,0,0,.55) 24%,rgba(0,0,0,0) 46%)}
+
+.eroe .titolo{grid-column:1/8;grid-row:7/13;align-self:end}
+.eroe .titolo p{margin-top:22px;max-width:40ch}
+.eroe .titolo .avviso{font-size:13px;color:var(--steel);margin-top:14px}
+.eroe .lettura{grid-column:9/13;grid-row:7/13;align-self:end;justify-self:end;text-align:right}
+.lettura output{font-size:clamp(66px,9vw,176px);color:var(--ask);white-space:nowrap}
+.eroe .lettura p{font-size:14px;color:var(--steel)}
+.eroe .lettura .ragione{max-width:30ch;margin-left:auto;color:#fff;font-size:17px;margin-top:8px}
+.lettura button{margin-top:16px;background:var(--bid);border-color:var(--bid);color:#07090d}
+.lettura button:hover{background:var(--ask);border-color:var(--ask)}
+
+.campioni .blocco{grid-column:1/6;grid-row:1/13;align-self:center}
+.campioni h2{font-size:clamp(48px,7.6vw,150px)}
+.campioni p{margin-top:22px;max-width:32ch}
+.campioni .forte{color:#fff;font-weight:800;font-stretch:110%;font-size:clamp(20px,2.2vw,36px)}
+.campioni .forte .a{color:var(--bid)}.campioni .forte .b{color:var(--ask)}
+.campioni .minore{font-size:13px;color:var(--steel);margin-top:4px}
+
+.meta .testo{grid-column:1/7;grid-row:1/6;align-self:start;padding-top:34px}
+.meta .testo p{margin-top:18px;max-width:40ch}
+.meta .misura{grid-column:8/13;grid-row:1/6;justify-self:end;text-align:right;align-self:start;padding-top:34px}
+.meta .misura output{font-size:clamp(70px,10vw,190px);color:#ff7a3c;white-space:nowrap}
+.meta .medie{display:flex;gap:26px;justify-content:flex-end;margin-top:10px}
+.medie b{font-variant-numeric:tabular-nums;color:inherit}
+.medie .a{color:var(--bid)}.medie .b{color:var(--ask)}
+.cur{position:absolute;left:0;top:0;width:46px;height:46px;border-radius:50%;padding:0;background:var(--bid);border:3px solid #07090d;color:#07090d;font-size:19px;font-weight:900;cursor:ew-resize;touch-action:none;text-shadow:none!important;visibility:hidden;z-index:3}
+.cur[data-cur="1"]{background:#ff7a3c}
+.cur:hover{background:#fff;color:#000}
+
+.verdetto .testa{grid-column:1/13;grid-row:1/4;text-align:center;justify-self:center;padding-top:30px}
+.verdetto h2{font-size:clamp(34px,4.3vw,80px)}
+.verdetto .testa p{margin:14px auto 0;max-width:62ch;font-size:17px}
+.verdetto .esito{grid-column:4/10;grid-row:9/13;align-self:end;text-align:center}
+.esito output{font-size:clamp(76px,11.5vw,220px);text-transform:uppercase;color:#ff7a3c}
+.esito.uguale output{color:var(--bid)}
+.verdetto .esito p{font-size:17px;color:#fff;max-width:44ch;margin:10px auto 0;min-height:2.9em}
+.man{display:block;align-self:end}
+.man.a{grid-column:1/4;grid-row:9/13}
+.man.b{grid-column:10/13;grid-row:9/13;text-align:right}
+.man>span{display:block;font-size:clamp(46px,5.4vw,104px);font-weight:900;font-stretch:125%;line-height:.9}
+.man b{display:block;font-size:clamp(20px,1.9vw,34px);font-stretch:80%}
+.man.a>span{color:var(--bid)}.man.b>span{color:var(--ask)}
+.man small{display:block;font-size:13px;color:#c9d1e2;font-variant-numeric:tabular-nums}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:transparent;cursor:pointer;touch-action:pan-y}
+input[type=range]::-webkit-slider-runnable-track{height:8px;background:repeating-linear-gradient(to right,rgba(255,255,255,.75) 0 2px,rgba(255,255,255,.14) 2px calc((100% - 2px)/15))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:38px;margin-top:-15px;background:var(--bid);border:0}
+.man.b input::-webkit-slider-thumb{background:var(--ask)}
+input[type=range]::-moz-range-track{height:8px;background:rgba(255,255,255,.25)}
+input[type=range]::-moz-range-thumb{width:22px;height:38px;border:0;border-radius:0;background:var(--bid)}
+.man.b input::-moz-range-thumb{background:var(--ask)}
+
+.scala .alto{grid-column:1/7;grid-row:1/6;align-self:start;padding-top:34px}
+.scala h2{font-size:clamp(36px,4.2vw,80px)}
+.scala .alto p{margin-top:18px;max-width:38ch}
+.scala .basso{grid-column:7/13;grid-row:9/13;align-self:end;justify-self:end;text-align:right}
+.scala .basso output{font-size:clamp(80px,9.6vw,190px);color:#ff7a3c;white-space:nowrap}
+.scala .basso p{margin-left:auto;max-width:36ch;font-size:17px;color:#fff;margin-top:10px}
+.scala .fisso{cursor:pointer}
+
+.silicio .sx{grid-column:1/7;grid-row:1/13;align-self:end}
+.silicio .sx output{font-size:clamp(140px,19vw,380px);color:var(--bid)}
+.silicio .sx p{max-width:30ch;font-size:clamp(20px,2.2vw,36px);color:#fff;font-weight:600;line-height:1.15;margin-top:12px}
+.silicio .dx{grid-column:9/13;grid-row:2/10;text-align:right;justify-self:end}
+.silicio .dx .grande{font-size:clamp(24px,2.8vw,52px);font-weight:780;font-stretch:108%;line-height:1.05;color:#fff;margin-bottom:28px;text-wrap:balance}
+.silicio .dx .limite{font-size:13.5px;max-width:38ch;margin-left:auto}
+
+/* paper sections */
+.prove,.nastro{background-color:var(--carta);background-image:linear-gradient(rgba(10,111,174,.16) 1px,transparent 1px),linear-gradient(90deg,rgba(10,111,174,.16) 1px,transparent 1px),linear-gradient(rgba(10,111,174,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(10,111,174,.07) 1px,transparent 1px);background-size:100px 100px,100px 100px,20px 20px,20px 20px;color:var(--ink)}
+.carta.t1{background:#f3efe6;color:var(--ink);box-shadow:inset 0 0 0 3px var(--ink)}
+.carta.t1 .n{color:var(--ink)}
+.carta.t3 .cl{max-width:34ch}
+.carta.t5 .n{color:#0a6fae;font-stretch:62%;left:36px;right:auto;top:auto;bottom:30px;transform:none;text-align:left;font-size:clamp(100px,14vw,230px)}
+.carta.t5 .u{max-width:14ch}
+.carta.t5 .cl{max-width:32ch;background:none}
+.tuo output{background:linear-gradient(100deg,#f3efe6 30%,#2aa2e8 75%);-webkit-background-clip:text;background-clip:text}
+.posta:hover{color:var(--ask)}
+
+.nastro{padding:10vh 0 7vh;overflow:hidden}
+.nastro-testa{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap;padding:0 var(--m);margin-bottom:5vh}
+.nastro h2{font-size:clamp(46px,6.6vw,128px)}
+.nastro-testa p{font-size:19px;color:#3c4a55;margin-left:auto;text-align:right;max-width:24ch}
+.rotolo{display:flex;overflow-x:auto;scrollbar-width:thin;cursor:grab;padding:0 var(--m) 20px}
+.rotolo figure{flex:0 0 min(760px,82vw);padding-right:56px}
+.rotolo canvas{display:block;width:100%;height:clamp(200px,28vh,310px)}
+.rotolo figcaption b{display:block;font-size:clamp(24px,2.6vw,46px);font-stretch:112%;font-weight:840;line-height:1.02;letter-spacing:-.02em;margin:18px 0 8px;text-wrap:balance}
+.rotolo figcaption span{display:block;max-width:44ch;font-size:16px;color:#2c3842}
+
+.niente3d .cur{display:none}
+
+@media (max-width:820px){
+  .campioni .fisso::before{background:linear-gradient(to top,rgba(0,0,0,.95) 0%,rgba(0,0,0,.75) 36%,rgba(0,0,0,0) 56%)}
+  .meta .fisso::before,.verdetto .fisso::before,.scala .fisso::before,.silicio .fisso::before{background:linear-gradient(to bottom,rgba(0,0,0,.9) 0%,rgba(0,0,0,0) 34%,rgba(0,0,0,0) 66%,rgba(0,0,0,.92) 100%)}
+  .eroe .fisso{justify-content:flex-end;gap:14px}
+  .eroe .titolo{order:2}
+  .eroe .titolo p{margin-top:8px;font-size:14px}
+  .eroe .titolo .avviso{display:none}
+  .eroe .lettura{order:1;align-self:flex-end}
+  .lettura output{font-size:15vw}
+  .eroe .lettura p{font-size:12px}
+  .eroe .lettura .ragione{display:none}
+  .lettura button{margin-top:8px}
+  .campioni .blocco{margin-top:auto}
+  .campioni h2{font-size:11vw}
+  .campioni p{margin-top:12px}
+  .campioni h2 br{display:none}
+  .campioni .forte{font-size:19px}
+  .campioni .minore{font-size:11.5px!important}
+  .meta .testo,.scala .alto{padding-top:0}
+  .meta .testo h2,.scala .alto h2,.verdetto h2{font-size:8.6vw}
+  .meta .testo p,.scala .alto p{font-size:14px;margin-top:10px}
+  .meta .misura{align-self:flex-end;padding-top:0}
+  .meta .misura output{font-size:17vw}
+  .meta .medie{font-size:14px}
+  .cur{position:absolute}
+  .verdetto .fisso{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto 1fr auto auto;column-gap:22px;padding-bottom:16px}
+  .verdetto .testa{grid-column:1/3;grid-row:1;padding-top:0}
+  .verdetto .testa p{font-size:13px;margin-top:8px}
+  .verdetto .esito{grid-column:1/3;grid-row:3}
+  .esito output{font-size:15vw}
+  .verdetto .esito p{font-size:13.5px;margin-top:4px}
+  .man.a{grid-column:1;grid-row:4}
+  .man.b{grid-column:2;grid-row:4}
+  .man>span{font-size:30px}
+  .man b{display:inline;font-size:17px;margin-left:6px}
+  .man small{font-size:11px}
+  .scala .basso{align-self:flex-end}
+  .scala .basso output{font-size:19vw}
+  .scala .basso p{font-size:13.5px}
+  .silicio .dx{order:1;align-self:flex-end}
+  .silicio .dx .grande{font-size:20px;margin-bottom:8px}
+  .silicio .dx .limite{font-size:11.5px!important}
+  .silicio .sx{order:2;margin-top:auto}
+  .silicio .sx output{font-size:36vw}
+  .nastro-testa p{text-align:left;margin:0}
+  .carta.t1 .u{top:calc(25vw + 34px)}
+  .carta.t5 .n{left:18px;right:18px;bottom:150px;font-size:25vw}
+  .carta.t5 .cl{font-size:11.5px;max-width:none}
+}
+.eroe h1{font-size:clamp(34px,4.5vw,90px);white-space:nowrap}
+@media (max-width:820px){/*t3*/
+  .eroe .titolo{align-self:stretch}/*t3b*/
+  .eroe h1{font-size:7.5vw}
+  .campioni .blocco{align-self:stretch}
+}
+</style>
+</head>
+<body>
+<a class="salta" href="#prove">Skip to the measurements</a>
+<header class="testata">
+  <span class="marca"><b>CERTAMEN</b> by Longarini Loris</span>
+  <a data-mail href="mailto:">contact</a>
+</header>
+
+<div class="parole" id="parole" aria-hidden="true">
+  <span>CERTAMEN</span><span>RAW DATA</span><span>EXAMINE</span><span>VERDICT</span><span>REPEAT</span><span>SILICON</span>
+</div>
+<canvas id="scena3d" aria-hidden="true"></canvas>
+
+<main>
+<div id="storia">
+  <section class="scena eroe" data-shot="0">
+    <div class="fisso">
+      <div class="titolo">
+        <h1>The laboratory<br>where performance<br>claims are settled.</h1>
+        <p>Raw data and claim are deposited together, examined again from zero and answered with a signed certificate or a signed refusal. In the scene, a recording of two real captures: every brick is one raw sample.</p>
+        <p class="avviso" data-f="plate.status.0"></p>
+      </div>
+      <div class="lettura">
+        <output data-delta></output>
+        <p data-chi></p>
+        <p class="ragione" data-ragione></p>
+        <button type="button" data-coppia>Pick another pair</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="scena campioni" data-shot="1">
+    <div class="fisso">
+      <div class="blocco">
+        <h2>Raw<br>samples,<br>kept.</h2>
+        <p>Each pulse has one sample per nanosecond. Nothing is smoothed, nothing is averaged.</p>
+        <p class="forte">16 pulses for <span class="a">A</span>. 16 for <span class="b">B</span>.</p>
+        <p class="minore" data-f="plate.tested.0"></p>
+        <p class="minore" data-f="plate.tested.1"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="scena meta" data-shot="2">
+    <div class="fisso">
+      <div class="testo">
+        <h2>Every width,<br>read again.</h2>
+        <p>Widths measured again from the raw samples. Drag cursors 1 and 2.</p>
+      </div>
+      <div class="misura">
+        <output data-cursori></output>
+        <p>between cursor 1 and cursor 2</p>
+        <p class="medie"><span class="a">A <b data-ma></b></span> <span class="b">B <b data-mb></b></span></p>
+      </div>
+      <button type="button" class="cur" data-cur="0" role="slider" aria-label="Cursor 1">1</button>
+      <button type="button" class="cur" data-cur="1" role="slider" aria-label="Cursor 2">2</button>
+    </div>
+  </section>
+
+  <section class="scena verdetto" data-shot="3">
+    <div class="fisso">
+      <div class="testa">
+        <h2>One comparison,<br>one verdict.</h2>
+        <p>The rule is fixed before the result. Each block is one pulse, built from its own samples.</p>
+      </div>
+      <label class="man a"><span>A <b data-sa></b></span><input type="range" min="0" max="15" step="1" data-set="0" aria-label="Setting of A"><small data-ra></small></label>
+      <div class="esito" role="status" aria-live="polite">
+        <output data-esito></output>
+        <p data-ragione></p>
+      </div>
+      <label class="man b"><span>B <b data-sb></b></span><input type="range" min="0" max="15" step="1" data-set="1" aria-label="Setting of B"><small data-rb></small></label>
+    </div>
+  </section>
+
+  <section class="scena scala" data-shot="4">
+    <div class="fisso">
+      <div class="alto">
+        <h2>Sixteen settings,<br>measured one by one.</h2>
+        <p>One pair of columns per setting, one bar per pulse, as tall as its width. Tap a column: the left one sets A, the right one sets B.</p>
+      </div>
+      <div class="basso">
+        <output data-passo></output>
+        <p data-passo-testo></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="scena silicio" data-shot="5">
+    <div class="fisso">
+      <div class="sx">
+        <output>156</output>
+        <p>million decisions per second on the FPGA bench.</p>
+      </div>
+      <div class="dx">
+        <p class="grande">The decision logic,<br>on one FPGA board.</p>
+        <p class="limite">One Arty A7-35T board, 21 Dec 2026. Its own decision logic, network excluded. Operations generated on the chip. Not every part of that logic was included. The pulses above come from another board: Tiny Tapeout v3.</p>
+      </div>
+    </div>
+  </section>
+</div>
+
+<section class="linee" aria-label="Product lines">
+  <div class="linee-testa">
+    <h2>From raw data<br>to a signed<br>verdict.</h2>
+    <p>CERTAMEN is a laboratory for claims about hardware and performance: a statement is deposited with its raw data and examined again from zero. It returns a signed certificate, or a signed refusal with its reason, and whoever receives it can check it offline.</p>
+  </div>
+  <div class="pista" tabindex="0" role="group" aria-label="Product lines, scroll sideways">
+    <div class="linea"><b>Deposit</b><p>Raw data and claim are filed together. Later changes are recognised.</p></div>
+    <div class="linea"><b>Examination</b><p>Every declared figure is computed again from the raw data.</p></div>
+    <div class="linea"><b>Oscilloscope</b><p>Widths and frequencies measured again, copied samples found.</p></div>
+    <div class="linea"><b>FPGA<br>bench</b><p>Expected answers recomputed, clock and response times checked.</p></div>
+    <div class="linea"><b>Comparison</b><p>A against B, under a rule fixed before the result is seen.</p></div>
+    <div class="linea"><b>Certificate<br>or refusal</b><p>Signed in both cases. A refusal carries its reason.</p></div>
+    <div class="linea"><b>Offline<br>check</b><p>Whoever receives a certificate verifies it alone, without a network.</p></div>
+    <div class="linea"><b>Repetition</b><p>The same examination, run again, gives the same result.</p></div>
+  </div>
+  <div class="barra-linee">
+    <span><i></i></span>
+    <button type="button" data-lp aria-label="Previous">&#8592;</button>
+    <button type="button" data-ln aria-label="Next">&#8594;</button>
+  </div>
+</section>
+
+<section class="prove" id="prove" data-chiara>
+  <div class="prove-testa">
+    <h2>Measured,<br>with its limits.</h2>
+    <p>Next to every number, the bench states what it does not cover.</p>
+  </div>
+  <div class="corsa" id="corsa" tabindex="0" aria-label="Laboratory measurements, scroll sideways"></div>
+  <div class="comandi-corsa">
+    <button type="button" data-prev aria-label="Previous measurement">&#8592;</button>
+    <div class="punti" id="punti"></div>
+    <button type="button" data-play aria-pressed="false">Pause</button>
+    <button type="button" data-next aria-label="Next measurement">&#8594;</button>
+  </div>
+</section>
+
+<section class="tuo" id="tuo">
+  <p class="su">Every pair, already decided</p>
+  <output data-ms>...</output>
+  <p class="unita">comparisons of A and B, from the captures of this page</p>
+  <div class="due">
+    <p><b data-letti></b> raw samples in 32 real captures</p>
+    <p><b data-coppie></b> <span>recorded results. The rule is fixed before the result.</span></p>
+  </div>
+</section>
+
+<section class="nastro" data-chiara aria-labelledby="nastro-t">
+  <div class="nastro-testa">
+    <h2 id="nastro-t" data-f="more.title"></h2>
+    <p data-f="more.text"></p>
+  </div>
+  <div class="rotolo" id="rotolo" tabindex="0" aria-label="Eight more captures, scroll sideways"></div>
+</section>
+
+<section class="frasi" aria-label="What CERTAMEN is">
+  <p class="f sx grande">Hardware and performance are bought on a statement.</p>
+  <p class="f dx">CERTAMEN replaces test reports that nobody can repeat. It works on the data of benches that already exist: oscilloscope captures and FPGA bench files.</p>
+  <p class="f sx">For technical procurement, heads of hardware and investors in due diligence. Suppliers can support a claim of their own in the same way.</p>
+  <p class="f centro forte">A refusal is signed as carefully as a certificate.</p>
+  <p class="f dx">The captures on this page come from one technology only, number 64, and say nothing about the rest.</p>
+  <p class="firma">Longarini Loris, founder</p>
+</section>
+
+<section class="anello" aria-label="The other LONGARINI platforms">
+  <h2>Seven platforms.<br>One standard of proof.</h2>
+  <div class="palco" id="palco"><div class="giostra" id="giostra"></div></div>
+  <p class="istr">Drag to turn. Tap a panel to open it.</p>
+</section>
+</main>
+
+<footer class="piede">
+  <a class="posta" data-mail data-posta href="mailto:"></a>
+  <a class="pec" href="mailto:research@pec.lorislongarini.it"><b>PEC</b>research@pec.lorislongarini.it</a>
+  <p>Longarini Loris, founder. CERTAMEN is private software, not in production, and its laboratory software is not in this page. The laboratory is not accredited and the oscilloscope is not calibrated. Data that are false yet consistent in every respect can be recognised only by being present at the test. The circuit under test is a public design by another author, Apache 2.0 license: CERTAMEN measures it, it does not claim it.</p>
+<a href="/privacy" style="color:inherit;font-size:14px;margin-left:1em">Privacy</a></footer>
+
+<script type="application/json" id="fatti">{"meta": {"title": "CERTAMEN. The laboratory where performance claims are settled", "description": "Raw data and claim deposited together, examined from zero, answered with a signed certificate or a signed refusal.", "theme": "#f3efe6"}, "plate": {"name": "CERTAMEN", "maker": "LONGARINI", "function": "The laboratory where performance claims are settled.", "rated": ["528 pulses measured on 16 captures.", "466 acquisitions on the full bench.", "On the FPGA bench: 156 million decisions per second."], "tested": ["17 Dec 2026, Rigol DS1102E at 1 GS/s.", "Tiny Tapeout v3 board.", "21 Dec 2026, FPGA bench: one Arty A7-35T board."], "limits": ["One technology only, number 64, Silicon Correlator.", "The instrument is not calibrated.", "Its own decision logic, network excluded. Operations generated on the chip. Not every part of that logic was included."], "status": ["Private software. Not in production."], "contact": "Longarini Loris, founder", "contact_line": "admin@lorislongarini.it"}, "machine": {"different": "Different", "same": "Same", "wider": "B is wider than A by {d} ns.", "narrower": "B is narrower than A by {d} ns.", "equal": "Medians {d} ns apart. No difference found.", "ruler": "setting", "cursors": "{d} ns apart", "slope": "16 settings, 16 captures. Each setting adds {s} ns."}, "more": {"title": "Eight more captures", "text": "Same bench, same day. Pull the paper sideways.", "items": [{"n": 17, "t": "Setting 00 through a 20 MHz filter", "d": "Peak 2.52 V instead of 3.48. 13.4 ns wide instead of 10.7. Filtered captures were not used for any result."}, {"n": 18, "t": "Setting 15 through the same filter", "d": "The width survives, the edges do not."}, {"n": 19, "t": "Setting 00 with its clock", "d": "One pulse after every edge of the clock."}, {"n": 20, "t": "Setting 15 with its clock", "d": "Same edges, longer pulse."}, {"n": 21, "t": "Reference", "d": "The clock alone, 1 MHz."}, {"n": 22, "t": "Two probes on one pin", "d": "The two channels disagree by 1.3 ns. Every delay is corrected for it."}, {"n": 23, "t": "Clock to OUT1", "d": "14.1 ns between the two edges. 12.8 ns after the correction, 16 edges."}, {"n": 24, "t": "Twenty-four seconds", "d": "Clock and output beat together: 1,001.05 ms. The extra millisecond is already in the clock."}]}, "lab": {"title": "What was measured", "rows": [["466", "acquisitions on the full bench. All of them belong to technology 64, Silicon Correlator. They say nothing about the other 64."], ["528", "pulses measured on 16 captures in the laboratory report. The page above uses 512 pulses from 32 captures of the same day."], ["Not calibrated", "The oscilloscope, a Rigol DS1102E, has no calibration certificate."], ["Not ours", "The circuit under test is a public design by another author, licence Apache 2.0, on a Tiny Tapeout board. CERTAMEN measures it. It does not claim it."]]}, "links": [{"name": "LONGARINI", "href": "/"}, {"name": "LIQUIDOR", "href": "/liquidor"}, {"name": "PARITAS", "href": "/paritas"}, {"name": "POTESTAS", "href": "/potestas"}, {"name": "EXECUTION AUTHORITY", "href": "/execution-authority"}, {"name": "FUSOR", "href": "/fusor"}, {"name": "CERTAMEN", "here": true, "href": "/certamen"}, {"name": "CONCORDGRID", "href": "/concordgrid"}], "alterati": {"n": "500", "u": "altered files and certificates, 500 rejected.", "b": "One bit changed in each: 200 in the data, 300 in the certificate.", "l": "Laboratory, 22 December 2026. The laboratory is not accredited.", "tot": 500}}</script>
+<script>var PIATTAFORME={"longarini": {"name": "LONGARINI", "fn": "Proprietary infrastructure for markets, artificial intelligence and evidence.", "title": "LONGARINI. Proprietary infrastructure for markets, artificial intelligence and evidence", "desc": "Seven platforms, 65 proprietary technologies and one method of validation, from the code to the silicon."}, "paritas": {"name": "PARITAS", "fn": "The settlement control house for the T+1 era.", "title": "PARITAS. The settlement control house for the T+1 era", "desc": "Sources, two daily controls, exceptions by money at risk, second approval, roles, the European clock and a signed close that can be verified."}, "potestas": {"name": "POTESTAS", "fn": "Authority and access for every AI agent in the institution.", "title": "POTESTAS. Authority and access for every AI agent", "desc": "Mandates, limits, budgets, delegation, human approval, revocation and isolation, with a receipt for every yes and every no."}, "execution-authority": {"name": "EXECUTION AUTHORITY", "fn": "Governance for artificial intelligence that acts.", "title": "EXECUTION AUTHORITY. Governance for artificial intelligence that acts", "desc": "Identity, authorisation, a single effect, deadlines, revocation, a durable record and a signed receipt for every action of an agent, a program or a person."}, "fusor": {"name": "FUSOR", "fn": "Accountable models: training that can be repeated, bit for bit.", "title": "FUSOR. Accountable models", "desc": "Data, training, seal, verification and repetition kept as one signed body of evidence, from the first step to the finished model."}, "certamen": {"name": "CERTAMEN", "fn": "The laboratory where performance claims are settled.", "title": "CERTAMEN. The laboratory where performance claims are settled", "desc": "Raw data and claim deposited together, examined from zero, answered with a signed certificate or a signed refusal."}, "liquidor": {"name": "LIQUIDOR", "fn": "The complete trading house: venue, market maker and capital under one rulebook.", "title": "LIQUIDOR. The complete trading house", "desc": "Venue, market maker and capital under one rulebook, with risk, order accounting, reconstruction, research and an audit ledger. Private software, no live orders."}, "concordgrid": {"name": "CONCORDGRID", "fn": "The command of autonomous work, from the goal to the bill.", "title": "CONCORDGRID. The command of autonomous work", "desc": "Goals and plans, assignment to models, programs and people, separate control, continuity, budgets, permissions and a record that can be replayed."}};</script>
+<script src="/certamen-1-491bdfd1.js"></script>
+<script src="/certamen-2-05ab79b2.js"></script>
+<script defer src="/m.js"></script></body>
+</html>

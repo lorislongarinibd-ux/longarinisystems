@@ -1,0 +1,507 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' blob:; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' data: blob: https://yandolpnovvjiqfacqfq.supabase.co/functions/v1/telemetria/; worker-src blob:; form-action 'none'; base-uri 'none'; object-src 'none'"><meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>LIQUIDOR. The complete trading house</title><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27/%3E%3Cpath d=%27M8 6h6v15h11v5H8z%27 fill=%27%23f5b800%27/%3E%3C/svg%3E"><meta property="og:title" content="LIQUIDOR. The complete trading house"><meta property="og:description" content="Venue, market maker and capital under one rulebook, with risk, order accounting, reconstruction, research and an audit ledger. Private software, no live orders."><meta property="og:type" content="website"><meta property="og:url" content="https://longarinisystems.it/liquidor"><meta property="og:image" content="https://longarinisystems.it/og-liquidor-23.jpg"><meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="https://longarinisystems.it/liquidor">
+<meta name="description" content="Venue, market maker and capital under one rulebook, with risk, order accounting, reconstruction, research and an audit ledger. Private software, no live orders.">
+<meta name="theme-color" content="#000000">
+<style>@font-face{font-family:Arc;src:url(/archivo-258a93fe.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:block}
+:root{--bid:#2f6bff;--ask:#ff5a1f;--carta:#f4f5f7;--ink:#07090d;--steel:#98a2b8;--m:max(clamp(20px,4vw,72px),env(safe-area-inset-left,0px),env(safe-area-inset-right,0px))}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:#000}
+body{background:#000;color:#f4f5f7;font-family:Arc,system-ui,sans-serif;font-weight:420;line-height:1.45;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+button,output{font:inherit;color:inherit}
+a{color:inherit}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.salta{position:fixed;left:-999px;top:0;z-index:30;background:#fff;color:#000;padding:10px 14px}
+.salta:focus{left:12px;top:12px}
+h1,h2{font-stretch:114%;font-weight:830;letter-spacing:-.028em;line-height:.94;text-wrap:balance}
+h1{font-size:clamp(40px,6.3vw,118px)}
+h2{font-size:clamp(36px,5.2vw,96px)}
+output{display:block;font-variant-numeric:tabular-nums;font-stretch:68%;font-weight:880;line-height:.82;letter-spacing:-.02em}
+
+.testata{position:fixed;inset:0 0 auto 0;z-index:20;display:flex;justify-content:space-between;gap:16px;padding:calc(18px + env(safe-area-inset-top,0px)) var(--m) 18px;font-size:14px;color:#fff;pointer-events:none;transition:background-color .2s,color .2s}
+.testata.piena{background:#000}
+.testata.chiara{background:var(--carta);color:var(--ink)}
+.testata.chiara a{border-color:rgba(7,9,13,.4)}
+.testata a{pointer-events:auto;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.5)}
+.marca b{font-stretch:125%;font-weight:900;margin-right:.35em}
+
+.parole{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.parole span{position:absolute;left:var(--m);top:9vh;white-space:nowrap;font-stretch:125%;font-weight:900;line-height:.8;letter-spacing:-.035em;color:#fff;opacity:0;will-change:transform,opacity}
+.parole span:nth-child(2){color:var(--bid)}
+.parole span:nth-child(3){color:var(--ask)}
+.parole span:nth-child(4){color:#fff}
+#scena3d{position:fixed;inset:0;width:100vw;height:100vh;height:100lvh;z-index:1;pointer-events:none;display:block}
+
+main{position:relative;z-index:2}
+.scena{height:170vh;position:relative}
+.scena:first-child{height:135vh}
+.fisso button,.fisso select,.fisso input{text-shadow:none}
+.fisso{text-shadow:0 0 16px rgba(0,0,0,.92),0 0 5px rgba(0,0,0,.85);position:sticky;top:0;height:100vh;height:100svh;padding:var(--m);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:repeat(12,minmax(0,1fr));column-gap:16px;opacity:var(--o,1)}
+.fisso::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1}
+.fisso>*{text-shadow:0 0 24px rgba(0,0,0,.95),0 0 6px rgba(0,0,0,.8)}
+.fisso p{font-size:clamp(16px,1.45vw,23px);color:#c9d1e2}
+
+button{background:transparent;border:1.5px solid rgba(255,255,255,.55);padding:13px 22px;cursor:pointer;font-weight:700;font-stretch:108%;font-size:15px;border-radius:0;transition:background .18s,color .18s}
+button:hover{background:#fff;color:#000}
+
+
+
+
+
+.prove{background:var(--carta);color:var(--ink);padding:14vh 0 8vh;position:relative;overflow:hidden}
+.prove-testa{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;padding:0 var(--m);margin-bottom:6vh;flex-wrap:wrap}
+.prove-testa h2{font-size:clamp(48px,9vw,176px)}
+.prove-testa p{max-width:30ch;text-align:right;margin-left:auto;font-size:18px;color:#4b5366}
+.corsa{display:flex;gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px var(--m) 30px;scrollbar-width:none;cursor:grab}
+.corsa::-webkit-scrollbar{display:none}
+.carta{flex:0 0 min(1180px,84vw);height:min(700px,76vh);min-height:480px;scroll-snap-align:center;position:relative;overflow:hidden;background:#05070c;color:#fff;transition:transform .5s cubic-bezier(.2,.7,.2,1),filter .5s}
+.carta:not(.attiva){transform:scale(.93);filter:saturate(.55) brightness(.8)}
+.carta canvas{position:absolute;inset:0;width:100%;height:100%}
+.carta .n{position:absolute;font-stretch:66%;font-weight:890;font-variant-numeric:tabular-nums;line-height:.82;letter-spacing:-.02em;white-space:nowrap}
+.carta .u{position:absolute;font-weight:780;font-stretch:110%;font-size:clamp(20px,2.4vw,40px);line-height:1.08;text-wrap:balance}
+.carta .cl{position:absolute;font-size:13.5px;line-height:1.45;max-width:40ch;opacity:.82}
+.carta .cl b{display:block;font-weight:700;margin-bottom:4px;opacity:1}
+.carta.t0 .n{left:36px;top:30px;font-size:clamp(130px,23vw,360px)}
+.carta.t0 .u{right:36px;top:38px;text-align:right;max-width:13ch}
+.carta.t0 .cl{right:36px;top:clamp(190px,13vw,230px);text-align:right;max-width:34ch}
+.carta.t1{background:var(--bid)}
+.carta.t1 .n{right:30px;top:30px;font-size:clamp(96px,17vw,270px)}
+.carta.t1 .u{left:36px;top:clamp(150px,20vw,310px);max-width:14ch}
+.carta.t1 .cl{left:36px;top:36px;max-width:30ch}
+.carta.t2 .n{left:0;right:0;text-align:center;top:40px;font-size:clamp(130px,22vw,340px)}
+.carta.t2 .u{left:36px;bottom:30px;max-width:16ch}
+.carta.t2 .cl{right:36px;bottom:30px;text-align:right}
+.carta.t3{background:var(--ask);color:#0b0300}
+.carta.t3 .n{left:30px;bottom:26px;font-size:clamp(100px,18vw,290px)}
+.carta.t3 .u{right:36px;top:36px;text-align:right;max-width:14ch}
+.carta.t3 .cl{left:36px;top:36px}
+.carta.t4 .n{left:0;right:0;bottom:120px;text-align:center;font-size:clamp(76px,14vw,230px)}
+.carta.t4 .u{left:36px;top:34px;max-width:18ch}
+.carta.t4 .cl{right:36px;top:36px;text-align:right}
+.carta.t5{background:#fff;color:var(--ink)}
+.carta.t5 .n{left:0;right:0;top:50%;transform:translateY(-58%);text-align:center;font-size:clamp(300px,min(52vw,82vh),760px);color:var(--ask);mix-blend-mode:multiply}
+.carta.t5 .u{left:36px;top:34px;max-width:14ch}
+.carta.t5 .cl{right:36px;bottom:28px;text-align:right;background:rgba(255,255,255,.88);padding:8px 0 8px 12px}
+.comandi-corsa{display:flex;gap:10px;align-items:center;justify-content:flex-end;padding:0 var(--m)}
+.comandi-corsa button{border-color:rgba(7,9,13,.35);color:var(--ink);padding:10px 16px}
+.comandi-corsa button:hover{background:var(--ink);color:#fff}
+.punti{display:flex;gap:8px;margin-right:auto;order:-1}
+.punti i{display:block;width:34px;height:5px;background:rgba(7,9,13,.16);overflow:hidden;cursor:pointer}
+.punti i.on{width:96px}
+.punti i.on::after{content:"";display:block;height:100%;width:calc(var(--p,0)*100%);background:var(--ink)}
+
+.tuo{background:#000;min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:10vh var(--m);text-align:center;overflow:hidden}
+.tuo .su{font-size:clamp(20px,2.6vw,42px);font-weight:760;font-stretch:112%}
+.tuo output{font-size:clamp(150px,38vw,700px);background:linear-gradient(100deg,var(--bid) 0%,#dfe8ff 45%,#ffd9c7 55%,var(--ask) 100%);-webkit-background-clip:text;background-clip:text;color:transparent;margin:2vh 0}
+.tuo .unita{font-size:clamp(18px,2vw,32px);color:#c9d1e2}
+.tuo .due{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-top:7vh;color:var(--steel);text-align:left}
+.tuo .due p:last-child{text-align:right;margin-left:auto}
+.tuo .due b{display:block;font-size:clamp(28px,3.6vw,60px);color:#fff;font-stretch:76%;font-weight:850;font-variant-numeric:tabular-nums}
+
+.frasi{background:#000;padding:12vh var(--m) 16vh;display:flex;flex-direction:column;gap:16vh;position:relative;overflow:hidden}
+.f{font-size:clamp(28px,3.9vw,68px);font-weight:700;line-height:1.08;letter-spacing:-.018em;max-width:19em;text-wrap:balance}
+.f.sx{align-self:flex-start;text-align:left}
+.f.dx{align-self:flex-end;text-align:right}
+.f.centro{align-self:center;text-align:center}
+.f.grande{font-size:clamp(44px,8.2vw,156px);font-stretch:118%;font-weight:860;line-height:.95;max-width:11em}
+.f.forte{font-size:clamp(40px,6.4vw,118px);font-weight:860;line-height:.98;max-width:14em}
+.f span{opacity:.13;transition:opacity .35s}
+.f span.si{opacity:1}
+.f.forte span.si{color:var(--ask)}
+.firma{align-self:flex-end;font-size:20px;color:var(--steel)}
+
+.anello{padding:10vh 0 8vh;overflow:hidden;text-align:center;background:radial-gradient(60% 50% at 50% 62%,#0d1630 0%,#000 70%)}
+.anello h2{font-size:clamp(40px,6.6vw,128px);padding:0 var(--m)}
+.palco{height:min(620px,70vh);min-height:420px;perspective:2300px;position:relative;cursor:grab;touch-action:pan-y;margin-top:5vh;-webkit-user-select:none;user-select:none}
+.giostra{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d}
+.anta{position:absolute;width:var(--w);height:var(--h);left:calc(var(--w)/-2);top:calc(var(--h)/-2);display:flex;flex-direction:column;justify-content:space-between;padding:26px;text-align:left;text-decoration:none;background:linear-gradient(165deg,#131926,#05070b 70%);border-top:6px solid var(--c);backface-visibility:hidden;-webkit-user-drag:none}
+.anta{overflow:hidden}
+.anta,.anta *{-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.anta b{position:relative;font-stretch:118%;font-weight:890;font-size:clamp(28px,3.3vw,54px);line-height:.94;letter-spacing:-.02em;color:var(--c)}
+.anta span{position:relative;font-size:clamp(18px,1.6vw,26px);line-height:1.25;font-weight:600;text-shadow:0 0 14px #05070b}
+.anta i{position:absolute;right:-6%;top:12%;font-style:normal;font-weight:900;font-stretch:125%;font-size:calc(var(--w)*.98);line-height:.9;color:transparent;-webkit-text-stroke:2px var(--c);opacity:.55}
+.istr{color:var(--steel);font-size:14px;margin-top:2vh}
+
+.piede{background:#000;position:relative;z-index:2;padding:12vh var(--m) calc(8vh + env(safe-area-inset-bottom,0px));border-top:1px solid rgba(255,255,255,.14)}
+.pec{display:block;width:max-content;max-width:100%;margin-top:2.4vh;text-decoration:none;white-space:nowrap;font-weight:700;font-size:clamp(16px,3.2vw,46px);letter-spacing:-.02em;line-height:1.1}.pec b{color:var(--steel);font-weight:600;margin-right:.6em}.pec:hover{color:var(--bid)}
+.posta{display:block;white-space:nowrap;text-decoration:none;font-weight:880;font-stretch:100%;letter-spacing:-.035em;line-height:1;width:max-content;max-width:none}
+.posta:hover{color:var(--bid)}
+.piede p{margin-top:5vh;color:var(--steel);max-width:74ch;margin-left:auto;text-align:right;font-size:14px}
+
+.niente3d #scena3d{display:none}
+
+@media (max-width:820px){
+  .scena{height:160vh}
+  .fisso{display:flex;flex-direction:column;justify-content:space-between;padding:calc(64px + env(safe-area-inset-top,0px)) var(--m) max(24px,env(safe-area-inset-bottom,0px))}
+  .fisso p{font-size:15.5px}
+  h1{font-size:clamp(38px,11.4vw,76px)}
+  h2{font-size:clamp(34px,10vw,70px)}
+  button{padding:10px 14px;font-size:13.5px}
+  .prove-testa p{text-align:left;margin:0}
+  .carta{flex-basis:88vw;height:74vh;min-height:520px}
+  .carta .u{font-size:21px}
+  .carta .cl{font-size:12px;max-width:34ch}
+  .carta.t0 .n{left:18px;top:20px;font-size:42vw}
+  .carta.t0 .u{left:18px;right:auto;top:calc(42vw + 30px);text-align:left}
+  .carta.t0 .cl{left:18px;right:18px;top:auto;bottom:18px;text-align:left;max-width:none}
+  .carta.t1 .n{left:18px;right:auto;top:20px;font-size:25vw}
+  .carta.t1 .u{left:18px;top:calc(25vw + 30px)}
+  .carta.t1 .cl{left:18px;right:18px;top:auto;bottom:18px}
+  .carta.t2 .n{top:20px;font-size:40vw}
+  .carta.t2 .u{left:18px;top:calc(40vw + 34px);bottom:auto}
+  .carta.t2 .cl{left:18px;right:18px;bottom:18px;text-align:left}
+  .carta.t3 .n{left:16px;bottom:150px;font-size:26vw}
+  .carta.t3 .u{left:18px;right:auto;top:22px;text-align:left}
+  .carta.t3 .cl{left:18px;right:18px;top:auto;bottom:18px}
+  .carta.t4 .n{bottom:150px;font-size:20vw}
+  .carta.t4 .u{left:18px;top:20px}
+  .carta.t4 .cl{left:18px;right:18px;top:auto;bottom:18px;text-align:left}
+  .carta.t5 .n{font-size:96vw}
+  .carta.t5 .u{left:18px;top:20px}
+  .carta.t5 .cl{left:18px;right:18px;bottom:18px;text-align:left}
+  .punti i{width:14px}
+  .punti i.on{width:40px}
+  .comandi-corsa [data-play]{display:none}
+  .palco{height:440px;min-height:440px}
+  .piede p{text-align:left;margin-left:0}
+}
+
+/* ---- signature ---- */
+.scena{overflow-x:clip}
+.riga{display:block;translate:calc((1 - var(--o,1)) * var(--dx,0px)) 0}
+.scena:first-child .riga{animation:riga-entra 1.5s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--n) * .13s + .25s)}
+@keyframes riga-entra{from{opacity:0;transform:translate3d(calc(var(--dx) * 2),0,0)}}
+#parole{animation:parole-entra 2s cubic-bezier(.16,1,.3,1) both}
+@keyframes parole-entra{from{opacity:0;scale:1.18}}
+.carta,.carta:not(.attiva){transform:perspective(1600px) rotateY(var(--ry,0deg)) scale(var(--s,1));transition:transform .2s linear,filter .5s}
+@media (max-width:820px){.riga{translate:calc((1 - var(--o,1)) * var(--dx,0px) * .4) 0}}
+@media (prefers-reduced-motion:reduce){.riga{translate:none;animation:none!important}#parole{animation:none}}
+
+/* ---- carousel cards: text and drawing never share space on narrow screens ---- */
+.quadro{position:absolute;inset:0}
+@media (max-width:820px){
+  .carta{height:auto;min-height:max(540px,74vh)}
+  .corsa .carta.carta{display:flex;flex-direction:column;gap:12px;padding:20px 18px 18px}
+  .corsa .carta.carta .n,.corsa .carta.carta .u,.corsa .carta.carta .cl{position:static;inset:auto;transform:none;margin:0;max-width:none;flex:none}
+  .corsa .carta.carta .n{order:1;align-self:flex-start;line-height:.86;padding-bottom:.11em;text-align:left}
+  .corsa .carta.carta .u{order:2;align-self:stretch;text-align:left}
+  .corsa .carta.carta .quadro{position:relative;inset:auto;order:3;flex:1 0 200px;min-height:200px;margin:0 -18px}
+  .corsa .carta.carta .cl{order:4;align-self:stretch;text-align:left}
+  .corsa .carta.carta:nth-child(even) .n{align-self:flex-end;text-align:right}
+  .corsa .carta.carta:nth-child(even) .u{text-align:right}
+  .corsa .carta.carta.t5 .n{font-size:58vw}
+}
+
+/* ---- LINEE: product lines, a second sideways track (kit/linee.js). The home takes this block as it is ---- */
+.linee{background:#000;color:#f4f5f7;position:relative;z-index:2;padding:17vh 0 11vh;overflow:hidden}
+.linee-testa{padding:0 var(--m);margin-bottom:9vh}
+.linee-testa h2{font-size:clamp(46px,7.6vw,146px)}
+.linee-testa p{font-size:clamp(19px,2vw,33px);line-height:1.24;font-weight:620;letter-spacing:-.012em;max-width:27em;margin:5vh 0 0 auto;text-align:right}
+.pista{display:flex;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding-left:var(--m);padding:0 var(--m) 2vh;scrollbar-width:none;cursor:grab;height:clamp(560px,66vh,680px)}
+.pista::-webkit-scrollbar{display:none}
+.pista.presa{scroll-snap-type:none;cursor:grabbing;-webkit-user-select:none;user-select:none}
+.linea{flex:0 0 auto;width:max-content;display:flex;flex-direction:column;justify-content:flex-start;scroll-snap-align:start}
+.linea+.linea{margin-left:-7vw}
+.linea:nth-child(even){justify-content:flex-end}
+.linea b{font-stretch:122%;font-weight:900;letter-spacing:-.04em;line-height:.86;font-size:clamp(46px,6.1vw,118px);white-space:nowrap}
+.linea p{font-size:clamp(17px,1.45vw,23px);line-height:1.3;font-weight:520;color:#d6dcea;width:19em;margin-top:20px}
+.linea:nth-child(even) p{margin-left:7vw}
+.linea:nth-child(3n+1) b{color:var(--bid)}
+.linea:nth-child(3n) b{color:transparent;-webkit-text-stroke:2px var(--ask);line-height:.96}
+.barra-linee{display:flex;gap:10px;align-items:center;padding:0 var(--m);margin-top:3vh}
+.barra-linee span{position:relative;flex:1;height:3px;background:rgba(255,255,255,.18);margin-right:18px}
+.barra-linee i{position:absolute;top:0;height:3px;background:var(--bid)}
+.barra-linee button{padding:10px 16px}
+@media (max-width:820px){
+  .linee{padding:12vh 0 9vh}
+  .linee-testa{margin-bottom:6vh}
+  .linee-testa h2{font-size:11.4vw}
+  .linee-testa p{font-size:18px;text-align:left;margin:22px 0 0}
+  .pista{height:auto;align-items:flex-start}
+  .linea,.linea:nth-child(even){width:80vw;justify-content:flex-start}
+  .linea+.linea{margin-left:0}
+  .linea:nth-child(even){padding-top:104px}
+  .linea b{font-size:11.2vw}
+  .linea p,.linea:nth-child(even) p{font-size:17px;width:auto;margin:14px 9vw 0 0}
+}
+/* ---- fine LINEE ---- */
+
+.eroe .fisso::before{background:linear-gradient(to top,rgba(0,0,0,.94) 0%,rgba(0,0,0,.72) 24%,rgba(0,0,0,0) 50%)}
+.venue .fisso::before{background:linear-gradient(to right,rgba(0,0,0,.95) 0%,rgba(0,0,0,.8) 34%,rgba(0,0,0,0) 62%)}
+.maker .fisso::before{background:linear-gradient(to left,rgba(0,0,0,.95) 0%,rgba(0,0,0,.8) 34%,rgba(0,0,0,0) 62%)}
+.nucleo .fisso::before{background:radial-gradient(70% 60% at 50% 50%,rgba(0,0,0,.5),rgba(0,0,0,0) 75%)}
+.capital .fisso::before{background:radial-gradient(62% 70% at 50% 46%,rgba(0,0,0,.82),rgba(0,0,0,.45) 55%,rgba(0,0,0,0) 80%),linear-gradient(to top,rgba(0,0,0,.92) 4%,rgba(0,0,0,0) 30%)}
+.silicio .fisso::before{background:linear-gradient(to top right,rgba(0,0,0,.85),rgba(0,0,0,0) 55%),linear-gradient(to bottom left,rgba(0,0,0,.9),rgba(0,0,0,0) 52%)}
+.eroe .avviso{font-size:12px;color:var(--steel);margin-top:14px;max-width:none}
+.eroe .titolo{grid-column:1/8;grid-row:7/13;align-self:end}
+.eroe .titolo p{margin-top:22px;max-width:36ch}
+.eroe .prezzo{grid-column:9/13;grid-row:7/13;align-self:end;justify-self:end;text-align:right}
+.prezzo output{font-size:clamp(72px,10.5vw,200px);color:var(--bid);transition:color .15s}
+.prezzo>p{text-shadow:0 0 3px #000,0 0 8px #000,0 0 16px #000}
+.prezzo .cond{font-size:14px;color:#fff}
+.prezzo .vivo{font-size:14px;color:var(--steel);margin-top:8px}
+.vivo b{color:#fff;font-variant-numeric:tabular-nums}
+.vivo b[data-ultimo]{color:var(--bid)}
+.vivo b[data-ultimo].ask{color:var(--ask)}
+.tasti{display:flex;gap:10px;justify-content:flex-end;margin-top:16px}
+button[data-shock]{background:var(--ask);border-color:var(--ask);color:#000}
+button[data-shock]:hover{background:#fff;border-color:#fff}
+.venue .blocco{grid-column:1/7;grid-row:2/13;align-self:center}
+.venue .blocco p{margin-top:24px;max-width:34ch}
+.venue .invito{color:#fff!important;font-weight:700}
+.voce{min-height:3em;color:#fff!important;font-stretch:90%}
+.maker .blocco{grid-column:7/13;grid-row:1/8;justify-self:end;text-align:right;align-self:end}
+.maker .blocco p{margin:22px 0 0 auto;max-width:34ch}
+.maker .misura{grid-column:7/13;grid-row:8/13;justify-self:end;align-self:end;text-align:right}
+.maker .misura output{font-size:clamp(80px,min(13vw,19vh),240px);color:var(--ask)}
+.maker .misura button{margin-top:18px}
+.maker .misura .voce{max-width:44ch;margin-left:auto;font-size:14px}
+.capital .centro{grid-column:1/13;grid-row:1/13;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;padding:7vh 0 0}
+.capital h2{max-width:16ch}
+.capital output{font-size:clamp(110px,23vw,420px);color:#fff;mix-blend-mode:difference;margin-top:auto}
+.capital [data-pos-label]{margin-bottom:22px}
+.capital .onesto{max-width:52ch;padding-top:14px;color:#fff;text-shadow:0 1px 14px #000,0 0 30px #000}
+.nucleo h2{font-size:clamp(40px,7.4vw,142px)}
+.nucleo .a{grid-column:1/10;grid-row:2/4}
+.nucleo .b{grid-column:2/13;grid-row:6/8;justify-self:end;text-align:right}
+.nucleo .c{grid-column:1/13;grid-row:10/11;justify-self:center;text-align:center;align-self:end}
+.nucleo .d{grid-column:4/10;grid-row:11/13;text-align:center;align-self:end;margin:0 auto;max-width:48ch}
+.silicio .sx{grid-column:1/7;grid-row:1/13;align-self:end}
+.silicio .sx output{font-size:clamp(150px,27vw,500px);color:#fff}
+.silicio .sx p{max-width:22ch;font-size:clamp(20px,2.2vw,36px);color:#fff;font-weight:600;line-height:1.15;margin-top:12px}
+.silicio .dx{grid-column:8/13;grid-row:2/8;text-align:right;justify-self:end}
+.silicio .dx .grande{font-size:clamp(22px,2.6vw,46px);font-weight:760;font-stretch:108%;line-height:1.05;color:#fff;margin-bottom:26px;text-wrap:balance}
+.silicio .dx .limite{position:absolute;right:var(--m);bottom:var(--m);font-size:13px;color:#c9d1e2;max-width:40ch;background:rgba(0,0,0,.82);padding:12px 14px}
+@media (max-width:820px){
+  .venue .fisso::before{background:linear-gradient(to top,rgba(0,0,0,.95) 0%,rgba(0,0,0,.75) 40%,rgba(0,0,0,0) 58%)}
+  .maker .fisso::before,.silicio .fisso::before{background:linear-gradient(to bottom,rgba(0,0,0,.86) 0%,rgba(0,0,0,0) 36%,rgba(0,0,0,0) 68%,rgba(0,0,0,.88) 100%)}
+  .nucleo .fisso::before{background:none}
+  .eroe .avviso{font-size:11px!important;margin-top:8px}
+  .eroe .titolo{order:2}
+  .eroe .titolo p{margin-top:12px}
+  .eroe .prezzo{order:1;align-self:flex-end;margin-top:auto;margin-bottom:14px}
+  .prezzo output{font-size:19vw}
+  .prezzo p{font-size:12px!important}
+  .prezzo .vivo{margin-top:4px}
+  .tasti{margin-top:8px}
+  .venue .blocco{margin-top:auto}
+  .maker .blocco{align-self:flex-end}
+  .maker .misura{align-self:flex-end}
+  .maker .misura output{font-size:24vw}
+  .capital .centro{height:100%;padding:0}
+  .capital output{font-size:34vw}
+  .nucleo .a{align-self:flex-start}
+  .nucleo .b{align-self:flex-end}
+  .nucleo .c{align-self:center;margin-top:auto}
+  .nucleo .d{margin-top:14px}
+  .silicio .sx{order:2}
+  .silicio .sx output{font-size:44vw}
+  .silicio .dx{order:1;align-self:flex-end}
+  .silicio .dx .grande{margin-bottom:12px;font-size:21px}
+  .silicio .dx .limite{position:static;background:none;padding:0;margin-left:auto;font-size:11.5px!important;margin-top:4px}
+}
+
+.giudice{height:680vh;position:relative;overflow-x:clip}
+.giudice .fisso{opacity:1}
+.giudice .fisso::before{background:linear-gradient(to bottom,rgba(0,0,0,.55),rgba(0,0,0,0) 34%,rgba(0,0,0,0) 62%,rgba(0,0,0,.6))}
+.giudice [data-atto]{opacity:0;will-change:transform,opacity}
+.giudice h2{font-size:clamp(52px,9.4vw,186px);line-height:.86;letter-spacing:-.04em}
+.giudice p{margin-top:20px;max-width:36ch;color:#fff!important;font-weight:560;text-shadow:0 0 4px #000,0 0 12px #000,0 0 26px #000,0 0 40px #000!important}
+.g0{grid-column:1/12;grid-row:2/7}
+.g1{grid-column:5/13;grid-row:2/7;justify-self:end;text-align:right}
+.g2{grid-column:1/11;grid-row:8/13;align-self:end}
+.g3{grid-column:4/13;grid-row:7/13;align-self:end;justify-self:end;text-align:right}
+.g4{grid-column:1/10;grid-row:7/13;align-self:end}
+.g5{grid-column:3/13;grid-row:2/9;justify-self:end;text-align:right}
+.g1 p,.g3 p,.g5 p{margin-left:auto}
+.g2 h2{color:var(--ask)}.g4 h2{color:var(--ask)}.g5 h2{color:var(--bid);font-size:clamp(64px,11.4vw,228px);white-space:nowrap}
+@media (max-width:820px){
+  .giudice{height:560vh}
+  .giudice .fisso{display:grid;padding-top:calc(72px + env(safe-area-inset-top,0px))}
+  .giudice [data-atto]{grid-column:1/13}
+  .giudice h2{font-size:15.5vw}.g5 h2{font-size:15.2vw}
+  .giudice p{margin-top:12px;font-size:15.5px;max-width:31ch}
+  .g0,.g1,.g5{grid-row:1/6}.g2,.g3,.g4{grid-row:7/13;align-self:end}
+}
+@media (max-width:820px){/*t3*/
+  .eroe .titolo,.venue .blocco{align-self:stretch}
+}
+</style>
+</head>
+<body>
+<a class="salta" href="#prove">Skip to the measurements</a>
+<header class="testata">
+  <span class="marca"><b>LIQUIDOR</b> by Longarini Loris</span>
+  <a data-mail href="mailto:">contact</a>
+</header>
+
+<div class="parole" id="parole" aria-hidden="true">
+  <span>LIQUIDOR</span><span>VENUE</span><span>MAKER</span><span>CAPITAL</span><span>RULEBOOK</span><span>SILICON</span>
+</div>
+<canvas id="scena3d" aria-hidden="true"></canvas>
+
+<main>
+<div id="storia">
+  <section class="scena eroe" data-shot="0">
+    <div class="fisso">
+      <div class="titolo">
+        <h1>The complete<br>trading house.</h1>
+        <p>Venue, market maker and capital under one rulebook, one risk control and one record. The scene plays back an order book.</p>
+      </div>
+      <div class="prezzo">
+        <output>130</output>
+        <p>million decisions a second</p>
+        <p class="cond">FPGA bench. Its own decision logic, network excluded.</p>
+        <p class="vivo">Last trade <b data-ultimo>100.00</b>, <b data-resting>0</b> orders.<br>Illustrative recording. Not market data.</p>
+        <div class="tasti">
+          <button type="button" data-shock>Crash the market</button>
+          <button type="button" data-hold aria-pressed="false">Hold</button>
+        </div>
+        <p class="avviso">Private software. No client funds, no public venue, no live orders.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="scena venue" data-shot="1">
+    <div class="fisso">
+      <div class="blocco">
+        <h2>Best price first.<br>Then first in,<br>first out.</h2>
+        <p>Every brick is one order. The bottom of a tower is the front of its queue.</p>
+        <p class="invito">Tap a price on the book: your order joins the back of that queue.</p>
+        <p class="voce" data-voce></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="scena maker" data-shot="2">
+    <div class="fisso">
+      <div class="blocco">
+        <h2>Quotes on<br>both sides,<br>within limits<br>of inventory.</h2>
+        <p>In fast markets the maker withdraws its quotes.</p>
+      </div>
+      <div class="misura">
+        <output data-inv>0</output>
+        <p><span data-stato>lots of inventory, illustrative</span></p>
+        <button type="button" data-shock>Crash the market</button>
+        <p class="voce" data-voce></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="scena capital" data-shot="3">
+    <div class="fisso">
+      <div class="centro">
+        <h2>Capital holds positions, long and short.</h2>
+        <output data-pos>0</output>
+        <p data-pos-label>lots, illustrative</p>
+        <p class="onesto">Research runs under the same rule as execution. No strategy has been admitted to this book.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="scena nucleo" data-shot="4">
+    <div class="fisso">
+      <h2 class="a">One rulebook.</h2>
+      <h2 class="b">One risk control.</h2>
+      <h2 class="c">One record.</h2>
+      <p class="d">Maker and Capital answer to the same risk control. The two firms never trade with each other.</p>
+    </div>
+  </section>
+
+  <section class="scena silicio" data-shot="5">
+    <div class="fisso">
+      <div class="sx">
+        <output>130</output>
+        <p>million decisions a second on the FPGA bench.</p>
+      </div>
+      <div class="dx">
+        <p class="grande">4.3 billion decisions checked.</p>
+        <p class="grande">Zero wrong.</p>
+        <p class="grande">11 faults injected, 11 found.</p>
+        <p class="limite">One Arty A7-35T board, 21 December 2026. Its own decision logic, network excluded. Operations generated on the chip. Not every part of that logic was included.</p>
+      </div>
+    </div>
+  </section>
+</div>
+
+<section class="linee" aria-label="Product lines">
+  <div class="linee-testa">
+    <h2>One house,<br>from the order<br>to the ledger.</h2>
+    <p>LIQUIDOR brings a venue, a market maker and a capital book under one rulebook, one risk control and one record. It covers the life of an order from entry to accounting, and the life of a strategy from the first idea to the decision on capital.</p>
+  </div>
+  <div class="pista" tabindex="0" role="group" aria-label="Product lines, scroll sideways">
+    <div class="linea"><b>Venue</b><p>Order book with price-time priority, order entry, public market data kept apart from the private flow.</p></div>
+    <div class="linea"><b>Maker</b><p>Quotes on both sides within inventory limits, withdrawn in fast markets.</p></div>
+    <div class="linea"><b>Capital</b><p>Long and short positions, treasury, costs and realised result, apart from the other two desks.</p></div>
+    <div class="linea"><b>Risk</b><p>A check before every order. Automatic stop on delay, loss or missing data. Orderly liquidation.</p></div>
+    <div class="linea"><b>Order<br>accounting</b><p>The full life of an order. One fill, one entry, also after a restart.</p></div>
+    <div class="linea"><b>Reconstruction</b><p>The same day replayed event by event, down to the first that moves a balance out of line.</p></div>
+    <div class="linea"><b>Research</b><p>Simulation, observation, suspension and reassessment before a strategy can ask for capital.</p></div>
+    <div class="linea"><b>Audit<br>ledger</b><p>A history that can be checked again, replicated across validators on a test network.</p></div>
+    <div class="linea"><b>Desks and<br>interfaces</b><p>Operator studio, owner and client portal, FIX 4.4, JSON-RPC, streaming data.</p></div>
+  </div>
+  <div class="barra-linee">
+    <span><i></i></span>
+    <button type="button" data-lp aria-label="Previous">&#8592;</button>
+    <button type="button" data-ln aria-label="Next">&#8594;</button>
+  </div>
+</section>
+
+<section class="giudice" id="giudice" aria-label="How LIQUIDOR judges a strategy">
+  <div class="fisso">
+    <div data-atto data-lato="sx" class="g0"><h2><span data-f="giudizio.regoleTesto"></span><br>rules tried.</h2><p>Counted one by one, as of 22 December 2026. Each grain is 100 rules.</p></div>
+    <div data-atto data-lato="dx" class="g1"><h2>104 ideas.</h2><p>Every idea meets a fixed examination, set in advance.</p></div>
+    <div data-atto data-lato="sx" class="g2"><h2>83 rejected.</h2><p>Each one with its reason, in writing.</p></div>
+    <div data-atto data-lato="dx" class="g3"><h2>19 watched.<br>No money.</h2><p>True on paper is not yet proof.</p></div>
+    <div data-atto data-lato="sx" class="g4"><h2>2 on live trial.</h2><p>Live prices, no money at stake. The examination is fixed, and was set in advance. First verdict: 12 April 2027.</p></div>
+    <div data-atto data-lato="dx" class="g5"><h2>0 admitted.</h2><p>LIQUIDOR Research is built to say no. The capital plate is empty, and no return is promised.</p></div>
+  </div>
+</section>
+
+<section class="prove" id="prove">
+  <div class="prove-testa">
+    <h2>Measured,<br>not promised.</h2>
+    <p data-f="lab.note"></p>
+  </div>
+  <div class="corsa" id="corsa" tabindex="0" aria-label="Laboratory measurements, scroll sideways"></div>
+  <div class="comandi-corsa">
+    <button type="button" data-prev aria-label="Previous measurement">&#8592;</button>
+    <div class="punti" id="punti"></div>
+    <button type="button" data-play aria-pressed="false">Pause</button>
+    <button type="button" data-next aria-label="Next measurement">&#8594;</button>
+  </div>
+</section>
+
+<section class="frasi" aria-label="Founder's note">
+  <p class="f sx grande">A venue, a maker and a fund usually live in three systems, and pay for every joint between them.</p>
+  <p class="f dx">LIQUIDOR replaces matching, quoting, pre-trade risk, order management and reconstruction with one house. The system in use can stay beside it.</p>
+  <p class="f sx">For heads of electronic trading, chief technology officers of a venue and chief operating officers of a fund. The head of risk holds a veto.</p>
+  <p class="f centro forte">As of today, no strategy has been admitted to capital, and no return is promised.</p>
+  <p class="f dx">More than 420,000 rule configurations examined, none admitted. Admission to capital stays closed until one passes a fixed examination, set in advance.</p>
+  <p class="f sx grande">Read this as an engineering report, not a prospectus.</p>
+  <p class="firma">Longarini Loris, founder</p>
+</section>
+
+<section class="anello" aria-label="The other LONGARINI platforms">
+  <h2>Seven platforms.<br>One standard of proof.</h2>
+  <div class="palco" id="palco"><div class="giostra" id="giostra"></div></div>
+  <p class="istr">Drag to turn. Tap a panel to open it.</p>
+</section>
+</main>
+
+<footer class="piede">
+  <a class="posta" data-mail data-posta href="mailto:"></a>
+  <a class="pec" href="mailto:research@pec.lorislongarini.it"><b>PEC</b>research@pec.lorislongarini.it</a>
+  <p>Longarini Loris, founder. LIQUIDOR is private software. No client funds, no public venue, no live orders. The order book on this page is an illustrative recording of generated orders; nothing here is market data, a signal, a return or an offer to invest. Network and exchange response are not measured.</p>
+<a href="/privacy" style="color:inherit;font-size:14px;margin-left:1em">Privacy</a></footer>
+<div id="annuncio" class="sr" aria-live="polite"></div>
+
+<script type="application/json" id="fatti">{"meta": {"title": "LIQUIDOR. The complete trading house", "description": "Venue, market maker and capital under one rulebook, with risk, order accounting, reconstruction, research and an audit ledger. Private software, no live orders.", "theme": "#000000"}, "plate": {"name": "LIQUIDOR", "contact_line": "admin@lorislongarini.it"}, "machine": {"falling": "A recorded crash. Sellers hit every bid.", "cut": "In fast markets the maker withdraws its quotes.", "back": "The maker is quoting again.", "queued": "Your order is in the queue at {p}. {n} orders ahead, {q} lots.", "filled": "Filled at {p}. Every order ahead of yours went first.", "far": "Your order rests at {p}. The market has moved away from it.", "held": "Held. The book is frozen."}, "lab": {"title": "Measured in the laboratory", "note": "These numbers come from the private engine, not from this page. Each one carries its condition and its limit.", "rows": [{"n": "4.3", "u": "billion decisions checked on one chip, zero wrong", "c": "130 million decisions per second. 21 December 2026.", "l": "One Arty A7-35T board. Its own decision logic, network excluded. Operations generated on the chip. Not every part of that logic was included. 11 injected faults, 11 found."}, {"n": "6.30–6.48", "u": "million inserts per second", "c": "Order book with 50,000 resting orders. Two runs on one Mac, 20 December 2026.", "l": "Short runs in memory, one thread. First insert, allocation, final checks, files and network excluded. Not a sustained rate."}, {"n": "65 ns", "u": "median risk check, 101 ns p99", "c": "The control that runs before every order.", "l": "Risk check alone. Network excluded."}, {"n": "2.263 µs", "u": "median, from FIX decision to record", "c": "From the decision to its record.", "l": "Local bench. No exchange was connected."}, {"n": "42,000,000", "u": "conforming responses on FPGA, 180 ns median", "c": "Every response compared with the original library. 18 December 2026.", "l": "Two Arty A7-35T boards on one cable, 100 Mbit/s. The decision on the wire, not a complete network service."}, {"n": "0", "u": "strategies admitted to capital", "c": "More than 420,000 rule configurations examined, as of 22 December 2026.", "l": "Admission stays closed until one passes a fixed examination, set in advance."}]}, "links": [{"name": "LONGARINI", "href": "/"}, {"name": "LIQUIDOR", "here": true, "href": "/liquidor"}, {"name": "PARITAS", "href": "/paritas"}, {"name": "POTESTAS", "href": "/potestas"}, {"name": "EXECUTION AUTHORITY", "href": "/execution-authority"}, {"name": "FUSOR", "href": "/fusor"}, {"name": "CERTAMEN", "href": "/certamen"}, {"name": "CONCORDGRID", "href": "/concordgrid"}], "giudizio": {"regole": 420630, "regoleTesto": "420,630", "grano": 100, "idee": 104, "scartate": 83, "osservate": 19, "in_prova": 2, "ammesse": 0}}</script>
+<script>var PIATTAFORME={"longarini": {"name": "LONGARINI", "fn": "Proprietary infrastructure for markets, artificial intelligence and evidence.", "title": "LONGARINI. Proprietary infrastructure for markets, artificial intelligence and evidence", "desc": "Seven platforms, 65 proprietary technologies and one method of validation, from the code to the silicon."}, "paritas": {"name": "PARITAS", "fn": "The settlement control house for the T+1 era.", "title": "PARITAS. The settlement control house for the T+1 era", "desc": "Sources, two daily controls, exceptions by money at risk, second approval, roles, the European clock and a signed close that can be verified."}, "potestas": {"name": "POTESTAS", "fn": "Authority and access for every AI agent in the institution.", "title": "POTESTAS. Authority and access for every AI agent", "desc": "Mandates, limits, budgets, delegation, human approval, revocation and isolation, with a receipt for every yes and every no."}, "execution-authority": {"name": "EXECUTION AUTHORITY", "fn": "Governance for artificial intelligence that acts.", "title": "EXECUTION AUTHORITY. Governance for artificial intelligence that acts", "desc": "Identity, authorisation, a single effect, deadlines, revocation, a durable record and a signed receipt for every action of an agent, a program or a person."}, "fusor": {"name": "FUSOR", "fn": "Accountable models: training that can be repeated, bit for bit.", "title": "FUSOR. Accountable models", "desc": "Data, training, seal, verification and repetition kept as one signed body of evidence, from the first step to the finished model."}, "certamen": {"name": "CERTAMEN", "fn": "The laboratory where performance claims are settled.", "title": "CERTAMEN. The laboratory where performance claims are settled", "desc": "Raw data and claim deposited together, examined from zero, answered with a signed certificate or a signed refusal."}, "liquidor": {"name": "LIQUIDOR", "fn": "The complete trading house: venue, market maker and capital under one rulebook.", "title": "LIQUIDOR. The complete trading house", "desc": "Venue, market maker and capital under one rulebook, with risk, order accounting, reconstruction, research and an audit ledger. Private software, no live orders."}, "concordgrid": {"name": "CONCORDGRID", "fn": "The command of autonomous work, from the goal to the bill.", "title": "CONCORDGRID. The command of autonomous work", "desc": "Goals and plans, assignment to models, programs and people, separate control, continuity, budgets, permissions and a record that can be replayed."}};</script>
+<script src="/liquidor-1-0cf5df55.js"></script>
+<script defer src="/m.js"></script></body>
+</html>
