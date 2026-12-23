@@ -1,0 +1,623 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' blob:; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' data: blob: https://yandolpnovvjiqfacqfq.supabase.co/functions/v1/telemetria/; worker-src blob:; form-action 'none'; base-uri 'none'; object-src 'none'"><meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>EXECUTION AUTHORITY. Governance for artificial intelligence that acts</title><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27/%3E%3Cpath d=%27M8 6h6v15h11v5H8z%27 fill=%27%23f5b800%27/%3E%3C/svg%3E"><meta property="og:title" content="EXECUTION AUTHORITY. Governance for artificial intelligence that acts"><meta property="og:description" content="Identity, authorisation, a single effect, deadlines, revocation, a durable record and a signed receipt for every action of an agent, a program or a person."><meta property="og:type" content="website"><meta property="og:url" content="https://longarinisystems.it/execution-authority"><meta property="og:image" content="https://longarinisystems.it/og-execution-authority-23.jpg"><meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="https://longarinisystems.it/execution-authority">
+<meta name="description" content="Identity, authorisation, a single effect, deadlines, revocation, a durable record and a signed receipt for every action of an agent, a program or a person.">
+<meta name="theme-color" content="#000000">
+<style>@font-face{font-family:Arc;src:url(/archivo-258a93fe.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:block}
+:root{--bid:#2f6bff;--ask:#ff5a1f;--carta:#f4f5f7;--ink:#07090d;--steel:#98a2b8;--m:max(clamp(20px,4vw,72px),env(safe-area-inset-left,0px),env(safe-area-inset-right,0px))}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:#000}
+body{background:#000;color:#f4f5f7;font-family:Arc,system-ui,sans-serif;font-weight:420;line-height:1.45;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+button,output{font:inherit;color:inherit}
+a{color:inherit}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.salta{position:fixed;left:-999px;top:0;z-index:30;background:#fff;color:#000;padding:10px 14px}
+.salta:focus{left:12px;top:12px}
+h1,h2{font-stretch:114%;font-weight:830;letter-spacing:-.028em;line-height:.94;text-wrap:balance}
+h1{font-size:clamp(40px,6.3vw,118px)}
+h2{font-size:clamp(36px,5.2vw,96px)}
+output{display:block;font-variant-numeric:tabular-nums;font-stretch:68%;font-weight:880;line-height:.82;letter-spacing:-.02em}
+
+.testata{position:fixed;inset:0 0 auto 0;z-index:20;display:flex;justify-content:space-between;gap:16px;padding:calc(18px + env(safe-area-inset-top,0px)) var(--m) 18px;font-size:14px;color:#fff;pointer-events:none;transition:background-color .2s,color .2s}
+.testata.piena{background:#000}
+.testata.chiara{background:var(--carta);color:var(--ink)}
+.testata.chiara a{border-color:rgba(7,9,13,.4)}
+.testata a{pointer-events:auto;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.5)}
+.marca b{font-stretch:125%;font-weight:900;margin-right:.35em}
+
+.parole{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.parole span{position:absolute;left:var(--m);top:9vh;white-space:nowrap;font-stretch:125%;font-weight:900;line-height:.8;letter-spacing:-.035em;color:#fff;opacity:0;will-change:transform,opacity}
+.parole span:nth-child(2){color:var(--bid)}
+.parole span:nth-child(3){color:var(--ask)}
+.parole span:nth-child(4){color:#fff}
+#scena3d{position:fixed;inset:0;width:100vw;height:100vh;height:100lvh;z-index:1;pointer-events:none;display:block}
+
+main{position:relative;z-index:2}
+.scena{height:170vh;position:relative}
+.scena:first-child{height:135vh}
+.fisso button,.fisso select,.fisso input{text-shadow:none}
+.fisso{text-shadow:0 0 16px rgba(0,0,0,.92),0 0 5px rgba(0,0,0,.85);position:sticky;top:0;height:100vh;height:100svh;padding:var(--m);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:repeat(12,minmax(0,1fr));column-gap:16px;opacity:var(--o,1)}
+.fisso::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1}
+.fisso>*{text-shadow:0 0 24px rgba(0,0,0,.95),0 0 6px rgba(0,0,0,.8)}
+.fisso p{font-size:clamp(16px,1.45vw,23px);color:#c9d1e2}
+
+button{background:transparent;border:1.5px solid rgba(255,255,255,.55);padding:13px 22px;cursor:pointer;font-weight:700;font-stretch:108%;font-size:15px;border-radius:0;transition:background .18s,color .18s}
+button:hover{background:#fff;color:#000}
+
+
+
+
+
+.prove{background:var(--carta);color:var(--ink);padding:14vh 0 8vh;position:relative;overflow:hidden}
+.prove-testa{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;padding:0 var(--m);margin-bottom:6vh;flex-wrap:wrap}
+.prove-testa h2{font-size:clamp(48px,9vw,176px)}
+.prove-testa p{max-width:30ch;text-align:right;margin-left:auto;font-size:18px;color:#4b5366}
+.corsa{display:flex;gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px var(--m) 30px;scrollbar-width:none;cursor:grab}
+.corsa::-webkit-scrollbar{display:none}
+.carta{flex:0 0 min(1180px,84vw);height:min(700px,76vh);min-height:480px;scroll-snap-align:center;position:relative;overflow:hidden;background:#05070c;color:#fff;transition:transform .5s cubic-bezier(.2,.7,.2,1),filter .5s}
+.carta:not(.attiva){transform:scale(.93);filter:saturate(.55) brightness(.8)}
+.carta canvas{position:absolute;inset:0;width:100%;height:100%}
+.carta .n{position:absolute;font-stretch:66%;font-weight:890;font-variant-numeric:tabular-nums;line-height:.82;letter-spacing:-.02em;white-space:nowrap}
+.carta .u{position:absolute;font-weight:780;font-stretch:110%;font-size:clamp(20px,2.4vw,40px);line-height:1.08;text-wrap:balance}
+.carta .cl{position:absolute;font-size:13.5px;line-height:1.45;max-width:40ch;opacity:.82}
+.carta .cl b{display:block;font-weight:700;margin-bottom:4px;opacity:1}
+.carta.t0 .n{left:36px;top:30px;font-size:clamp(130px,23vw,360px)}
+.carta.t0 .u{right:36px;top:38px;text-align:right;max-width:13ch}
+.carta.t0 .cl{right:36px;top:clamp(190px,13vw,230px);text-align:right;max-width:34ch}
+.carta.t1{background:var(--bid)}
+.carta.t1 .n{right:30px;top:30px;font-size:clamp(96px,17vw,270px)}
+.carta.t1 .u{left:36px;top:clamp(150px,20vw,310px);max-width:14ch}
+.carta.t1 .cl{left:36px;top:36px;max-width:30ch}
+.carta.t2 .n{left:0;right:0;text-align:center;top:40px;font-size:clamp(130px,22vw,340px)}
+.carta.t2 .u{left:36px;bottom:30px;max-width:16ch}
+.carta.t2 .cl{right:36px;bottom:30px;text-align:right}
+.carta.t3{background:var(--ask);color:#0b0300}
+.carta.t3 .n{left:30px;bottom:26px;font-size:clamp(100px,18vw,290px)}
+.carta.t3 .u{right:36px;top:36px;text-align:right;max-width:14ch}
+.carta.t3 .cl{left:36px;top:36px}
+.carta.t4 .n{left:0;right:0;bottom:120px;text-align:center;font-size:clamp(76px,14vw,230px)}
+.carta.t4 .u{left:36px;top:34px;max-width:18ch}
+.carta.t4 .cl{right:36px;top:36px;text-align:right}
+.carta.t5{background:#fff;color:var(--ink)}
+.carta.t5 .n{left:0;right:0;top:50%;transform:translateY(-58%);text-align:center;font-size:clamp(300px,min(52vw,82vh),760px);color:var(--ask);mix-blend-mode:multiply}
+.carta.t5 .u{left:36px;top:34px;max-width:14ch}
+.carta.t5 .cl{right:36px;bottom:28px;text-align:right;background:rgba(255,255,255,.88);padding:8px 0 8px 12px}
+.comandi-corsa{display:flex;gap:10px;align-items:center;justify-content:flex-end;padding:0 var(--m)}
+.comandi-corsa button{border-color:rgba(7,9,13,.35);color:var(--ink);padding:10px 16px}
+.comandi-corsa button:hover{background:var(--ink);color:#fff}
+.punti{display:flex;gap:8px;margin-right:auto;order:-1}
+.punti i{display:block;width:34px;height:5px;background:rgba(7,9,13,.16);overflow:hidden;cursor:pointer}
+.punti i.on{width:96px}
+.punti i.on::after{content:"";display:block;height:100%;width:calc(var(--p,0)*100%);background:var(--ink)}
+
+.tuo{background:#000;min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:10vh var(--m);text-align:center;overflow:hidden}
+.tuo .su{font-size:clamp(20px,2.6vw,42px);font-weight:760;font-stretch:112%}
+.tuo output{font-size:clamp(150px,38vw,700px);background:linear-gradient(100deg,var(--bid) 0%,#dfe8ff 45%,#ffd9c7 55%,var(--ask) 100%);-webkit-background-clip:text;background-clip:text;color:transparent;margin:2vh 0}
+.tuo .unita{font-size:clamp(18px,2vw,32px);color:#c9d1e2}
+.tuo .due{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-top:7vh;color:var(--steel);text-align:left}
+.tuo .due p:last-child{text-align:right;margin-left:auto}
+.tuo .due b{display:block;font-size:clamp(28px,3.6vw,60px);color:#fff;font-stretch:76%;font-weight:850;font-variant-numeric:tabular-nums}
+
+.frasi{background:#000;padding:12vh var(--m) 16vh;display:flex;flex-direction:column;gap:16vh;position:relative;overflow:hidden}
+.f{font-size:clamp(28px,3.9vw,68px);font-weight:700;line-height:1.08;letter-spacing:-.018em;max-width:19em;text-wrap:balance}
+.f.sx{align-self:flex-start;text-align:left}
+.f.dx{align-self:flex-end;text-align:right}
+.f.centro{align-self:center;text-align:center}
+.f.grande{font-size:clamp(44px,8.2vw,156px);font-stretch:118%;font-weight:860;line-height:.95;max-width:11em}
+.f.forte{font-size:clamp(40px,6.4vw,118px);font-weight:860;line-height:.98;max-width:14em}
+.f span{opacity:.13;transition:opacity .35s}
+.f span.si{opacity:1}
+.f.forte span.si{color:var(--ask)}
+.firma{align-self:flex-end;font-size:20px;color:var(--steel)}
+
+.anello{padding:10vh 0 8vh;overflow:hidden;text-align:center;background:radial-gradient(60% 50% at 50% 62%,#0d1630 0%,#000 70%)}
+.anello h2{font-size:clamp(40px,6.6vw,128px);padding:0 var(--m)}
+.palco{height:min(620px,70vh);min-height:420px;perspective:2300px;position:relative;cursor:grab;touch-action:pan-y;margin-top:5vh;-webkit-user-select:none;user-select:none}
+.giostra{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d}
+.anta{position:absolute;width:var(--w);height:var(--h);left:calc(var(--w)/-2);top:calc(var(--h)/-2);display:flex;flex-direction:column;justify-content:space-between;padding:26px;text-align:left;text-decoration:none;background:linear-gradient(165deg,#131926,#05070b 70%);border-top:6px solid var(--c);backface-visibility:hidden;-webkit-user-drag:none}
+.anta{overflow:hidden}
+.anta,.anta *{-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.anta b{position:relative;font-stretch:118%;font-weight:890;font-size:clamp(28px,3.3vw,54px);line-height:.94;letter-spacing:-.02em;color:var(--c)}
+.anta span{position:relative;font-size:clamp(18px,1.6vw,26px);line-height:1.25;font-weight:600;text-shadow:0 0 14px #05070b}
+.anta i{position:absolute;right:-6%;top:12%;font-style:normal;font-weight:900;font-stretch:125%;font-size:calc(var(--w)*.98);line-height:.9;color:transparent;-webkit-text-stroke:2px var(--c);opacity:.55}
+.istr{color:var(--steel);font-size:14px;margin-top:2vh}
+
+.piede{background:#000;position:relative;z-index:2;padding:12vh var(--m) calc(8vh + env(safe-area-inset-bottom,0px));border-top:1px solid rgba(255,255,255,.14)}
+.pec{display:block;width:max-content;max-width:100%;margin-top:2.4vh;text-decoration:none;white-space:nowrap;font-weight:700;font-size:clamp(16px,3.2vw,46px);letter-spacing:-.02em;line-height:1.1}.pec b{color:var(--steel);font-weight:600;margin-right:.6em}.pec:hover{color:var(--bid)}
+.posta{display:block;white-space:nowrap;text-decoration:none;font-weight:880;font-stretch:100%;letter-spacing:-.035em;line-height:1;width:max-content;max-width:none}
+.posta:hover{color:var(--bid)}
+.piede p{margin-top:5vh;color:var(--steel);max-width:74ch;margin-left:auto;text-align:right;font-size:14px}
+
+.niente3d #scena3d{display:none}
+
+@media (max-width:820px){
+  .scena{height:160vh}
+  .fisso{display:flex;flex-direction:column;justify-content:space-between;padding:calc(64px + env(safe-area-inset-top,0px)) var(--m) max(24px,env(safe-area-inset-bottom,0px))}
+  .fisso p{font-size:15.5px}
+  h1{font-size:clamp(38px,11.4vw,76px)}
+  h2{font-size:clamp(34px,10vw,70px)}
+  button{padding:10px 14px;font-size:13.5px}
+  .prove-testa p{text-align:left;margin:0}
+  .carta{flex-basis:88vw;height:74vh;min-height:520px}
+  .carta .u{font-size:21px}
+  .carta .cl{font-size:12px;max-width:34ch}
+  .carta.t0 .n{left:18px;top:20px;font-size:42vw}
+  .carta.t0 .u{left:18px;right:auto;top:calc(42vw + 30px);text-align:left}
+  .carta.t0 .cl{left:18px;right:18px;top:auto;bottom:18px;text-align:left;max-width:none}
+  .carta.t1 .n{left:18px;right:auto;top:20px;font-size:25vw}
+  .carta.t1 .u{left:18px;top:calc(25vw + 30px)}
+  .carta.t1 .cl{left:18px;right:18px;top:auto;bottom:18px}
+  .carta.t2 .n{top:20px;font-size:40vw}
+  .carta.t2 .u{left:18px;top:calc(40vw + 34px);bottom:auto}
+  .carta.t2 .cl{left:18px;right:18px;bottom:18px;text-align:left}
+  .carta.t3 .n{left:16px;bottom:150px;font-size:26vw}
+  .carta.t3 .u{left:18px;right:auto;top:22px;text-align:left}
+  .carta.t3 .cl{left:18px;right:18px;top:auto;bottom:18px}
+  .carta.t4 .n{bottom:150px;font-size:20vw}
+  .carta.t4 .u{left:18px;top:20px}
+  .carta.t4 .cl{left:18px;right:18px;top:auto;bottom:18px;text-align:left}
+  .carta.t5 .n{font-size:96vw}
+  .carta.t5 .u{left:18px;top:20px}
+  .carta.t5 .cl{left:18px;right:18px;bottom:18px;text-align:left}
+  .punti i{width:14px}
+  .punti i.on{width:40px}
+  .comandi-corsa [data-play]{display:none}
+  .palco{height:440px;min-height:440px}
+  .piede p{text-align:left;margin-left:0}
+}
+
+/* ---- signature ---- */
+.scena{overflow-x:clip}
+.riga{display:block;translate:calc((1 - var(--o,1)) * var(--dx,0px)) 0}
+.scena:first-child .riga{animation:riga-entra 1.5s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--n) * .13s + .25s)}
+@keyframes riga-entra{from{opacity:0;transform:translate3d(calc(var(--dx) * 2),0,0)}}
+#parole{animation:parole-entra 2s cubic-bezier(.16,1,.3,1) both}
+@keyframes parole-entra{from{opacity:0;scale:1.18}}
+.carta,.carta:not(.attiva){transform:perspective(1600px) rotateY(var(--ry,0deg)) scale(var(--s,1));transition:transform .2s linear,filter .5s}
+@media (max-width:820px){.riga{translate:calc((1 - var(--o,1)) * var(--dx,0px) * .4) 0}}
+@media (prefers-reduced-motion:reduce){.riga{translate:none;animation:none!important}#parole{animation:none}}
+
+/* ---- carousel cards: text and drawing never share space on narrow screens ---- */
+.quadro{position:absolute;inset:0}
+@media (max-width:820px){
+  .carta{height:auto;min-height:max(540px,74vh)}
+  .corsa .carta.carta{display:flex;flex-direction:column;gap:12px;padding:20px 18px 18px}
+  .corsa .carta.carta .n,.corsa .carta.carta .u,.corsa .carta.carta .cl{position:static;inset:auto;transform:none;margin:0;max-width:none;flex:none}
+  .corsa .carta.carta .n{order:1;align-self:flex-start;line-height:.86;padding-bottom:.11em;text-align:left}
+  .corsa .carta.carta .u{order:2;align-self:stretch;text-align:left}
+  .corsa .carta.carta .quadro{position:relative;inset:auto;order:3;flex:1 0 200px;min-height:200px;margin:0 -18px}
+  .corsa .carta.carta .cl{order:4;align-self:stretch;text-align:left}
+  .corsa .carta.carta:nth-child(even) .n{align-self:flex-end;text-align:right}
+  .corsa .carta.carta:nth-child(even) .u{text-align:right}
+  .corsa .carta.carta.t5 .n{font-size:58vw}
+}
+
+/* ---- LINEE: product lines, a second sideways track (kit/linee.js). The home takes this block as it is ---- */
+.linee{background:#000;color:#f4f5f7;position:relative;z-index:2;padding:17vh 0 11vh;overflow:hidden}
+.linee-testa{padding:0 var(--m);margin-bottom:9vh}
+.linee-testa h2{font-size:clamp(46px,7.6vw,146px)}
+.linee-testa p{font-size:clamp(19px,2vw,33px);line-height:1.24;font-weight:620;letter-spacing:-.012em;max-width:27em;margin:5vh 0 0 auto;text-align:right}
+.pista{display:flex;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding-left:var(--m);padding:0 var(--m) 2vh;scrollbar-width:none;cursor:grab;height:clamp(560px,66vh,680px)}
+.pista::-webkit-scrollbar{display:none}
+.pista.presa{scroll-snap-type:none;cursor:grabbing;-webkit-user-select:none;user-select:none}
+.linea{flex:0 0 auto;width:max-content;display:flex;flex-direction:column;justify-content:flex-start;scroll-snap-align:start}
+.linea+.linea{margin-left:-7vw}
+.linea:nth-child(even){justify-content:flex-end}
+.linea b{font-stretch:122%;font-weight:900;letter-spacing:-.04em;line-height:.86;font-size:clamp(46px,6.1vw,118px);white-space:nowrap}
+.linea p{font-size:clamp(17px,1.45vw,23px);line-height:1.3;font-weight:520;color:#d6dcea;width:19em;margin-top:20px}
+.linea:nth-child(even) p{margin-left:7vw}
+.linea:nth-child(3n+1) b{color:var(--bid)}
+.linea:nth-child(3n) b{color:transparent;-webkit-text-stroke:2px var(--ask);line-height:.96}
+.barra-linee{display:flex;gap:10px;align-items:center;padding:0 var(--m);margin-top:3vh}
+.barra-linee span{position:relative;flex:1;height:3px;background:rgba(255,255,255,.18);margin-right:18px}
+.barra-linee i{position:absolute;top:0;height:3px;background:var(--bid)}
+.barra-linee button{padding:10px 16px}
+@media (max-width:820px){
+  .linee{padding:12vh 0 9vh}
+  .linee-testa{margin-bottom:6vh}
+  .linee-testa h2{font-size:11.4vw}
+  .linee-testa p{font-size:18px;text-align:left;margin:22px 0 0}
+  .pista{height:auto;align-items:flex-start}
+  .linea,.linea:nth-child(even){width:80vw;justify-content:flex-start}
+  .linea+.linea{margin-left:0}
+  .linea:nth-child(even){padding-top:104px}
+  .linea b{font-size:11.2vw}
+  .linea p,.linea:nth-child(even) p{font-size:17px;width:auto;margin:14px 9vw 0 0}
+}
+/* ---- fine LINEE ---- */
+
+:root{--bid:#d3000f;--ask:#ff3b3b}
+.parole span:nth-child(5){color:var(--ask)}
+.testata{text-shadow:0 0 12px #000}
+.testata.chiara{text-shadow:none}
+.voce{min-height:3em;color:#fff!important;font-stretch:90%;font-size:clamp(13px,1.05vw,17px)!important}
+.tasti{display:flex;gap:10px;flex-wrap:wrap}
+button[data-send]{background:var(--ask);border-color:var(--ask);color:#000}
+button[data-send]:hover{background:#fff;border-color:#fff}
+button:disabled{opacity:.38;cursor:default}
+button[data-send]:disabled:hover{background:var(--ask);border-color:var(--ask)}
+button[data-kill]:disabled:hover,button[data-forge]:disabled:hover,button[data-new]:disabled:hover{background:transparent;color:#fff}
+
+.eroe .fisso::before{background:linear-gradient(to top,rgba(0,0,0,.96) 0%,rgba(0,0,0,.78) 26%,rgba(0,0,0,0) 52%)}
+.firma-s .fisso::before{background:linear-gradient(to right,rgba(0,0,0,.96) 0%,rgba(0,0,0,.82) 34%,rgba(0,0,0,0) 62%)}
+.commit .fisso::before{background:linear-gradient(to left,rgba(0,0,0,.96) 0%,rgba(0,0,0,.82) 34%,rgba(0,0,0,0) 62%)}
+.rifiuti .fisso::before{background:linear-gradient(to right,rgba(0,0,0,.9) 0%,rgba(0,0,0,.55) 24%,rgba(0,0,0,0) 38%),linear-gradient(to top left,rgba(0,0,0,.96) 0%,rgba(0,0,0,.7) 28%,rgba(0,0,0,0) 48%)}
+.ucciso .fisso::before{background:linear-gradient(to top left,rgba(0,0,0,.95) 0%,rgba(0,0,0,.7) 30%,rgba(0,0,0,0) 55%),linear-gradient(to bottom right,rgba(0,0,0,.85),rgba(0,0,0,0) 34%)}
+.silicio .fisso::before{background:linear-gradient(to top right,rgba(0,0,0,.9),rgba(0,0,0,0) 55%),linear-gradient(to bottom left,rgba(0,0,0,.9),rgba(0,0,0,0) 50%)}
+
+.eroe .avviso{grid-column:9/13;grid-row:5/6;justify-self:end;text-align:right;font-size:13px;color:var(--steel)}
+.eroe .titolo{grid-column:1/8;grid-row:6/13;align-self:end}
+.eroe h1{font-size:clamp(40px,5.6vw,108px);white-space:nowrap}
+.eroe .titolo p{margin-top:22px;max-width:36ch}
+.eroe .titolo .misura{margin-top:12px;font-weight:600;color:#fff;text-shadow:0 0 3px #000,0 0 8px #000,0 0 16px #000}
+.misura span{display:block;font-weight:400}
+.eroe .banco{grid-column:7/13;grid-row:6/13;align-self:end;justify-self:end;text-align:right}
+.conti{display:flex;gap:clamp(16px,2.6vw,48px);justify-content:flex-end;align-items:flex-end;margin-bottom:18px}
+.conti p{display:flex;flex-direction:column;align-items:flex-end}
+.conti output{font-size:clamp(44px,5.6vw,108px);color:#fff}
+.conti .rosso output{color:var(--ask)}
+.conti span{font-size:13px;color:var(--steel);margin-top:6px}
+.eroe .tasti{justify-content:flex-end}
+.eroe .voce{max-width:52ch;margin:14px 0 0 auto}
+
+.firma-s .blocco{grid-column:1/7;grid-row:1/13;align-self:center}
+.firma-s .blocco p{margin:24px 0;max-width:34ch}
+.firma-s .blocco .voce{margin:16px 0 0;max-width:44ch}
+.firma-s .invito{grid-column:8/13;grid-row:12/13;align-self:end;justify-self:end;text-align:right;color:#fff;font-weight:700;max-width:28ch}
+
+.commit .blocco{grid-column:6/13;grid-row:1/10;justify-self:end;text-align:right;align-self:center}
+.commit h2 em{font-style:normal;color:var(--ask)}
+.commit .blocco p{margin:22px 0 0 auto;max-width:38ch}
+.commit .registro{grid-column:7/13;grid-row:10/13;justify-self:end;align-self:end;text-align:right}
+.commit .registro .riga{font-variant-numeric:tabular-nums;font-size:clamp(14px,1.15vw,19px);color:#fff;min-height:3em;max-width:40ch;margin:0 0 14px auto;border-right:4px solid var(--ask);padding-right:14px}
+
+.rifiuti .alto{grid-column:1/5;grid-row:1/13;align-self:center}
+.rifiuti .alto h2{font-size:clamp(36px,4.7vw,94px)}
+.rifiuti .alto p{margin-top:20px;max-width:24ch}
+.rifiuti .basso{grid-column:9/13;grid-row:1/13;align-self:end;justify-self:end;text-align:right;display:flex;flex-direction:column;align-items:flex-end}
+.rifiuti output{font-size:clamp(90px,10.4vw,200px);color:#fff;text-shadow:0 0 40px #000,0 0 14px #000}
+.rifiuti .basso p{margin:8px 0 16px}
+.rifiuti .basso .tasti{justify-content:flex-end}
+.rifiuti .basso b{color:var(--ask)}
+
+.ucciso .a{grid-column:1/11;grid-row:2/5;font-size:clamp(70px,12vw,230px);white-space:nowrap}
+.ucciso .b{grid-column:7/13;grid-row:5/13;align-self:end;justify-self:end;text-align:right}
+.ucciso .b h2{color:var(--ask);font-size:clamp(40px,6vw,112px)}
+.ucciso .b p{margin:18px 0 18px auto;max-width:38ch}
+.ucciso .b .tasti{justify-content:flex-end}
+.ucciso .b .voce{margin:14px 0 0 auto;max-width:44ch}
+.ucciso .limite{grid-column:1/5;grid-row:11/13;align-self:end;font-size:13px;color:#c9d1e2}
+
+.silicio .sx{grid-column:1/8;grid-row:1/13;align-self:end}
+.silicio .sx output{font-size:clamp(150px,23vw,440px);color:#fff}
+.silicio .sx p{max-width:22ch;font-size:clamp(20px,2.2vw,36px);color:#fff;font-weight:600;line-height:1.15;margin-top:12px}
+.silicio .dx{grid-column:8/13;grid-row:7/13;align-self:end;text-align:right;justify-self:end;display:flex;flex-direction:column;align-items:flex-end}
+.silicio .dx .grande{font-size:clamp(24px,2.9vw,52px);font-weight:780;font-stretch:108%;line-height:1.05;color:#fff;margin-bottom:24px;text-wrap:balance}
+.silicio .dx .limite{font-size:13px;max-width:36ch}
+
+.linee{--bid:#ff3b3b}
+.confronto{padding-top:15vh}
+.confronto h2{font-size:clamp(42px,6.4vw,124px)}
+.confronto .pista{height:auto;align-items:flex-start}
+.confronto .linea,.confronto .linea:nth-child(even){justify-content:flex-start}
+.confronto .linea+.linea{margin-left:7vw}
+.confronto .linea:nth-child(even){padding-top:11vh}
+.confronto .linea b{font-size:clamp(84px,9.6vw,184px);font-stretch:68%;letter-spacing:-.02em;line-height:.84;color:var(--ask);-webkit-text-stroke:0;font-variant-numeric:tabular-nums}
+.confronto .linea b.loro{color:#c3cbdc;margin-top:26px}
+.confronto .linea p,.confronto .linea:nth-child(even) p{margin:10px 0 0;width:21em}
+.confronto .linea .che{font-size:clamp(20px,1.9vw,30px);line-height:1.14;font-weight:760;color:#fff;width:15em;margin:0 0 28px!important;min-height:2.3em}
+.confronto .linea .di{font-size:14px;color:#c3cbdc}
+.confronto .linea .nota{font-size:14px;color:#98a2b8;margin-top:22px!important;width:27em}
+.confronto .avanti b{font-stretch:118%;font-size:clamp(46px,5.2vw,100px);letter-spacing:-.035em;line-height:.9;color:#fff}
+.confronto .avanti p{margin-top:24px!important;font-size:clamp(18px,1.6vw,25px);width:23em}
+.confronto .fonte{padding:0 var(--m);margin-top:6vh;font-size:13.5px;line-height:1.5;color:#98a2b8;max-width:calc(78ch + 2*var(--m))}
+.anello{background:radial-gradient(60% 50% at 50% 62%,#2b0408 0%,#000 70%)}
+.tuo output{background-image:linear-gradient(100deg,var(--bid) 0%,#fff 45%,#ffd7d7 55%,var(--ask) 100%)}
+.carta.t1 .n{font-size:clamp(90px,13vw,210px)}
+.carta.t3 .n{font-size:clamp(96px,16vw,260px)}
+.carta.t4 .n{font-size:clamp(90px,16vw,260px)}
+
+@media (max-width:820px){
+  .confronto h2{font-size:10.4vw}
+  .confronto .linea+.linea{margin-left:0}
+  .confronto .linea:nth-child(even){padding-top:46px}
+  .confronto .linea b{font-size:25vw}
+  .confronto .avanti b{font-size:11vw}
+  .confronto .linea p,.confronto .linea .che,.confronto .linea .nota{width:auto!important;padding-right:10vw}
+  .firma-s .fisso::before,.commit .fisso::before{background:linear-gradient(to bottom,rgba(0,0,0,.9) 0%,rgba(0,0,0,.55) 24%,rgba(0,0,0,0) 40%,rgba(0,0,0,0) 62%,rgba(0,0,0,.92) 86%)}
+  .eroe .fisso::before{background:linear-gradient(to top,rgba(0,0,0,.96) 0%,rgba(0,0,0,.85) 26%,rgba(0,0,0,0) 44%),linear-gradient(to bottom,rgba(0,0,0,0) 17%,rgba(0,0,0,.66) 22%,rgba(0,0,0,.6) 34%,rgba(0,0,0,0) 42%)}
+  .ucciso .fisso::before{background:linear-gradient(to bottom,rgba(0,0,0,.8) 0%,rgba(0,0,0,0) 28%,rgba(0,0,0,0) 48%,rgba(0,0,0,.95) 72%)}
+  .silicio .fisso::before{background:linear-gradient(to bottom,rgba(0,0,0,.9) 0%,rgba(0,0,0,0) 34%,rgba(0,0,0,0) 62%,rgba(0,0,0,.94) 90%)}
+  .testata{align-items:flex-start;font-size:12px;white-space:nowrap}
+  .voce{font-size:12.5px!important;min-height:2.9em}
+  .eroe .titolo{order:1;margin-top:10vh}
+  .eroe h1{font-size:9.4vw}
+  .eroe .titolo p{margin-top:8px;font-size:13px!important;max-width:none}
+  .eroe .titolo .misura{margin-top:5px;font-size:12.5px!important;line-height:1.3}
+  .eroe .avviso{display:none}
+  .eroe .banco{order:2;align-self:stretch}
+  .conti{justify-content:space-between;margin-bottom:12px}
+  .conti p{align-items:flex-start}
+  .conti output{font-size:11.5vw}
+  .conti span{font-size:11.5px!important}
+  .eroe .tasti{justify-content:flex-start}
+  .eroe .voce{text-align:left;margin:10px 0 0}
+  .firma-s .blocco,.commit .blocco{align-self:stretch}
+  .firma-s .blocco{display:flex;flex-direction:column;justify-content:space-between;height:100%;align-items:flex-start}
+  .firma-s .blocco p{margin:auto 0 12px}
+  .firma-s .blocco .voce{margin:8px 0 0}
+  .firma-s .invito{display:none}
+  .commit .blocco{text-align:left;justify-self:flex-start}
+  .commit .blocco p{display:none}
+  .commit h2{font-size:8.4vw}
+  .commit .registro{align-self:stretch;text-align:left}
+  .commit .registro .riga{margin:0 0 12px;border-right:0;border-left:4px solid var(--ask);padding:0 0 0 12px}
+  .rifiuti .fisso::before{background:linear-gradient(to bottom,rgba(0,0,0,.92) 0%,rgba(0,0,0,0) 30%,rgba(0,0,0,0) 62%,rgba(0,0,0,.95) 82%)}
+  .rifiuti .alto{align-self:stretch;text-align:center}
+  .rifiuti .alto p{margin:8px auto 0}
+  .rifiuti .basso{align-self:center;align-items:center;text-align:center}
+  .rifiuti output{font-size:23vw}
+  .rifiuti .basso .tasti{justify-content:center}
+  .ucciso .a{align-self:flex-start;font-size:19vw}
+  .ucciso .b{margin-top:auto;align-self:flex-end}
+  .ucciso .b h2{font-size:11vw}
+  .ucciso .b p:not(.voce){display:none}
+  .ucciso .b .voce{margin-top:10px}
+  .ucciso .b .tasti{margin-top:12px}
+  .ucciso .limite{font-size:11px!important;margin-top:4px}
+  .silicio .dx{order:1;align-self:flex-end}
+  .silicio .dx .grande{font-size:20px;margin-bottom:8px}
+  .silicio .dx .limite{font-size:11px!important;margin-top:4px}
+  .silicio .sx{order:2}
+  .silicio .sx output{font-size:40vw}
+  .carta.t1 .n{font-size:19vw}
+  .carta.t3 .n{font-size:22vw}
+  .carta.t4 .n{font-size:32vw}
+}
+@media (min-width:821px){.corsa .carta.t0 .n{font-size:clamp(80px,11.4vw,210px)}}
+</style>
+</head>
+<body>
+<a class="salta" href="#prove">Skip to the measurements</a>
+<header class="testata">
+  <span class="marca"><b>EXECUTION AUTHORITY</b> by Longarini Loris</span>
+  <a data-mail href="mailto:">contact</a>
+</header>
+
+<div class="parole" id="parole" aria-hidden="true">
+  <span>AUTHORITY</span><span>IDENTITY</span><span>RECEIPT</span><span>RECORD</span><span>CONTINUITY</span><span>SILICON</span>
+</div>
+<canvas id="scena3d" aria-hidden="true"></canvas>
+
+<main>
+<div id="storia">
+  <section class="scena eroe" data-shot="0">
+    <div class="fisso">
+      <p class="avviso">Private software.<br>Not in production.<br>The animation is a recording.</p>
+      <div class="titolo">
+        <h1>Governance<br>for artificial<br>intelligence<br>that acts.</h1>
+        <p>Identity, authorisation, a single effect and signed proof, for every action of an agent, a program or a person.</p>
+        <p class="misura">120 million decisions a second. <span>FPGA bench, network excluded.</span></p>
+      </div>
+      <div class="banco">
+        <div class="conti">
+          <p><output data-ric>0</output><span data-f="machine.received"></span></p>
+          <p class="rosso"><output data-rif>0</output><span data-f="machine.refused"></span></p>
+          <p><output data-exec>0</output><span>Executed</span></p>
+        </div>
+        <div class="tasti">
+          <button type="button" data-send></button>
+          <button type="button" data-kill data-f="machine.kill"></button>
+        </div>
+        <p class="voce" data-voce></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="scena firma-s" data-shot="1">
+    <div class="fisso">
+      <div class="blocco">
+        <h2>Identity<br>before<br>authority.</h2>
+        <p>Whoever asks must sign. A forged request is refused, and so is a genuine one that comes back.</p>
+        <button type="button" data-forge>Send a forged copy</button>
+        <p class="voce" data-voce></p>
+      </div>
+      <p class="invito">Tap the scene: one more signed copy arrives at the gate.</p>
+    </div>
+  </section>
+
+  <section class="scena commit" data-shot="2">
+    <div class="fisso">
+      <div class="blocco">
+        <h2>One decision.<br>One effect.<br><em>One signed<br>receipt.</em></h2>
+        <p data-f="rec.note"></p>
+      </div>
+      <div class="registro">
+        <p class="riga" data-riga></p>
+        <button type="button" data-new data-f="rec.fresh"></button>
+      </div>
+    </div>
+  </section>
+
+  <section class="scena rifiuti" data-shot="3">
+    <div class="fisso">
+      <div class="alto">
+        <h2>Every refusal<br>is on record.</h2>
+        <p>Each dot is one copy of the same order. It lights up when the authority refuses it.</p>
+      </div>
+      <div class="basso">
+        <output data-rif>0</output>
+        <p>refused. Executions on record: <b data-exec>0</b></p>
+        <div class="tasti">
+          <button type="button" data-send></button>
+          <button type="button" data-kill data-f="machine.kill"></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="scena ucciso" data-shot="4">
+    <div class="fisso">
+      <h2 class="a">Crash it.</h2>
+      <div class="b">
+        <h2>The rule<br>still holds.</h2>
+        <p>Operation resumes. What was completed is not repeated.</p>
+        <div class="tasti">
+          <button type="button" data-send></button>
+          <button type="button" data-kill data-f="machine.kill"></button>
+        </div>
+        <p class="voce" data-voce></p>
+      </div>
+      <p class="limite">Killing a process is not cutting the power. <span data-f="plate.limits.0"></span></p>
+    </div>
+  </section>
+
+  <section class="scena silicio" data-shot="5">
+    <div class="fisso">
+      <div class="sx">
+        <output data-mdec></output>
+        <p>million decisions per second, on the FPGA bench.</p>
+      </div>
+      <div class="dx">
+        <p class="grande">The decision logic,<br>on one FPGA board.</p>
+        <p class="limite"><span data-f="plate.tested.2"></span> Operations generated on the chip. Network excluded. The figure describes the logic tested, not the whole platform. Not every part of that logic was included.</p>
+      </div>
+    </div>
+  </section>
+</div>
+
+<section class="linee" aria-label="Product lines">
+  <div class="linee-testa">
+    <h2>Every action,<br>governed to<br>its effect.</h2>
+    <p>EXECUTION AUTHORITY governs what artificial intelligence, software and people may do when an action has consequences: a payment, a transfer, a settlement, a change in production. It answers for the whole action: who asked, what was allowed, what happened, and what can be shown to a third party.</p>
+  </div>
+  <div class="pista" tabindex="0" role="group" aria-label="Product lines, scroll sideways">
+    <div class="linea"><b>Identity</b><p>Every agent, program and person has its own identity, and every request is attributed to whoever made it.</p></div>
+    <div class="linea"><b>Rules</b><p>Permissions are written in plain text and signed by their owner. What they do not allow is refused.</p></div>
+    <div class="linea"><b>Human<br>approval</b><p>An action above its threshold waits for a named person, or for two.</p></div>
+    <div class="linea"><b>Ceilings</b><p>Limits on spending and on frequency bind an agent, or its whole branch.</p></div>
+    <div class="linea"><b>Single<br>effect</b><p>One decision, one effect, whatever the number of copies. An outcome that cannot be known is settled by a person.</p></div>
+    <div class="linea"><b>Deadlines</b><p>Every permission has an end. After it, the answer is no.</p></div>
+    <div class="linea"><b>Revocation</b><p>An agent, a branch or everything. Once it is confirmed, nothing further starts.</p></div>
+    <div class="linea"><b>Owner’s<br>stop</b><p>The owner can stop everything.</p></div>
+    <div class="linea"><b>Durable<br>record</b><p>Every yes and every no stays on record, also after an interruption.</p></div>
+    <div class="linea"><b>Signed<br>receipt</b><p>The evidence of a decision can be shown outside the institution, and checked by a third party.</p></div>
+    <div class="linea"><b>Continuity</b><p>After a crash, operation resumes. What was completed is not repeated.</p></div>
+    <div class="linea"><b>Independent<br>verification</b><p>A separate reader examines the record and recognises one that is altered or out of date.</p></div>
+    <div class="linea"><b>MCP<br>and HTTP</b><p>Agents enter through MCP or HTTP, and see only the tools they may be granted.</p></div>
+    <div class="linea"><b>Attack<br>bench</b><p>Handed to the client, who attacks the platform with its own tools and counts the effects.</p></div>
+  </div>
+  <div class="barra-linee">
+    <span><i></i></span>
+    <button type="button" data-lp aria-label="Previous">&#8592;</button>
+    <button type="button" data-ln aria-label="Next">&#8594;</button>
+  </div>
+</section>
+
+<section class="prove" id="prove" data-chiara>
+  <div class="prove-testa">
+    <h2>Measured,<br>not promised.</h2>
+    <p>Each figure carries the condition it was taken in, and its limit.</p>
+  </div>
+  <div class="corsa" id="corsa" tabindex="0" aria-label="Laboratory measurements, scroll sideways"></div>
+  <div class="comandi-corsa">
+    <button type="button" data-prev aria-label="Previous measurement">&#8592;</button>
+    <div class="punti" id="punti"></div>
+    <button type="button" data-play aria-pressed="false">Pause</button>
+    <button type="button" data-next aria-label="Next measurement">&#8594;</button>
+  </div>
+</section>
+
+<section class="linee confronto" aria-label="Measured against Microsoft's Agent Governance Toolkit 5.0.0">
+  <div class="linee-testa">
+    <h2>Measured against<br>Microsoft&#8217;s Agent<br>Governance Toolkit<br>5.0.0.</h2>
+    <p>Same machine, same tests, 23 December 2026. The rule was written before the first run, and the toolkit ran in the best configuration its packages allow.</p>
+  </div>
+  <div class="pista" tabindex="0" role="group" aria-label="Results of the comparison, scroll sideways">
+    <div class="linea">
+      <p class="che">Confirmed decisions lost after 20 simulated power cuts</p>
+      <b>0</b><p class="di">of 35,389<br>EXECUTION AUTHORITY</p>
+      <b class="loro">17,003</b><p class="di">of 18,343<br>Agent Governance Toolkit</p>
+      <p class="nota">After one of the cuts the toolkit did not restart. In the configuration we corrected, it lost none of 15,024.</p>
+    </div>
+    <div class="linea">
+      <p class="che">Orders executed more than once by a system that cannot recognise a repeat</p>
+      <b>0</b><p class="di">of 500, with 27 held for a person<br>EXECUTION AUTHORITY</p>
+      <b class="loro">172</b><p class="di">of 500, none of them reported<br>Agent Governance Toolkit</p>
+      <p class="nota">100 forced stops. Of the 27 held for a person, 13 had been executed and 14 had not.</p>
+    </div>
+    <div class="linea">
+      <p class="che">The decision alone, at equal durability</p>
+      <b>423 µs</b><p class="di">median, 936 at the 99th percentile<br>EXECUTION AUTHORITY</p>
+      <b class="loro">723 µs</b><p class="di">median, 1,671 at the 99th percentile<br>Agent Governance Toolkit</p>
+      <p class="nota">With rules, over HTTP our full path is slower than the toolkit: 1,181 µs for a refusal, 2,384 µs for an executed yes. The toolkit is timed in the configuration we corrected.</p>
+    </div>
+    <div class="linea">
+      <p class="che">Alterations found, of 240 made to the record</p>
+      <b>240</b><p class="di">after correcting our verifier, which first found 239<br>EXECUTION AUTHORITY</p>
+      <b class="loro">195</b><p class="di">by its own verification<br>Agent Governance Toolkit</p>
+      <p class="nota">Both were measured again after our correction.</p>
+    </div>
+    <div class="linea">
+      <p class="che">Invented decisions accepted by a third party</p>
+      <b>0</b><p class="di">of 100<br>EXECUTION AUTHORITY</p>
+      <b class="loro">100</b><p class="di">of 100<br>Agent Governance Toolkit</p>
+      <p class="nota">Genuine decisions were accepted, and altered ones refused, by both: 100 of 100.</p>
+    </div>
+    <div class="linea avanti">
+      <b>Where the<br>toolkit is<br>ahead</b>
+      <p>Policy languages, framework integrations, inventory, isolation, in-memory speed, and the speed of the full path with rules.</p>
+    </div>
+  </div>
+  <div class="barra-linee">
+    <span><i></i></span>
+    <button type="button" data-lp aria-label="Previous">&#8592;</button>
+    <button type="button" data-ln aria-label="Next">&#8594;</button>
+  </div>
+  <p class="fonte">The two were level on repeated orders when the external system recognises them, on processes killed, and on actions attempted after a revocation. Power was removed by copying the disk image with the processes stopped, not from a physical machine. The toolkit is a public preview. The comparison is by LONGARINI and has not been reviewed by Microsoft, whose name is a trademark of its owner.</p>
+</section>
+
+<section class="tuo" id="tuo">
+  <p class="su">On the bench</p>
+  <output style="font-size:clamp(120px,27vw,500px)">22.8</output>
+  <p class="unita">&micro;s, median round trip on persistent memory in the fastest of nine series; 23.2 in the slowest</p>
+  <div class="due">
+    <p><b>54 of 54</b> limits met, on a server with persistent memory</p>
+    <p><b>900,000</b> requests, 17 December 2026</p>
+  </div>
+</section>
+
+<section class="frasi" aria-label="Why it matters">
+  <p class="f sx grande">Artificial intelligence has begun to act.</p>
+  <p class="f dx">Policy engines answer whether an agent may act. EXECUTION AUTHORITY also answers for what happened: what it confirms stays on record, and a third party can check it.</p>
+  <p class="f sx">For heads of payments and treasury, chief technology officers, and those who answer for reliability and for artificial intelligence. Security and internal audit read the same record.</p>
+  <p class="f centro forte">Authority, effect and proof, under one governance.</p>
+  <p class="f dx">It replaces the safeguards that each application writes for itself and seldom tests under attack. The systems that execute stay where they are.</p>
+  <p class="f sx grande">If a number is not on this page, it is not being claimed.</p>
+</section>
+
+<section class="anello" aria-label="The other LONGARINI platforms">
+  <h2>Seven platforms.<br>One standard of proof.</h2>
+  <div class="palco" id="palco"><div class="giostra" id="giostra"></div></div>
+  <p class="istr">Drag to turn. Tap a panel to open it.</p>
+</section>
+</main>
+
+<footer class="piede">
+  <a class="posta" data-mail data-posta href="mailto:"></a>
+  <a class="pec" href="mailto:research@pec.lorislongarini.it"><b>PEC</b>research@pec.lorislongarini.it</a>
+  <p>Longarini Loris, founder. EXECUTION AUTHORITY is private software, not in production. It runs as one instance, without a replica. Without the full installation, the executing system must recognise a reference it has already executed, and permissions already issued stay valid until they expire. Power loss tested in simulation only. The animation is a recording. No engine runs in this page.</p>
+<a href="/privacy" style="color:inherit;font-size:14px;margin-left:1em">Privacy</a></footer>
+<div id="annuncio" class="sr" role="status" aria-live="polite"></div>
+<noscript><p style="position:relative;z-index:5;padding:24px;background:#fff;color:#000">This page runs in the browser. It needs JavaScript.</p></noscript>
+
+<script type="application/json" id="fatti">{"meta": {"title": "EXECUTION AUTHORITY. Governance for artificial intelligence that acts", "description": "Identity, authorisation, a single effect, deadlines, revocation, a durable record and a signed receipt for every action of an agent, a program or a person.", "theme": "#d3000f"}, "plate": {"name": "EXECUTION AUTHORITY", "maker": "LONGARINI", "function": "Governance for artificial intelligence that acts.", "rated": ["One execution per order, whatever the number of copies.", "Round trip 22.8–23.2 µs median, on persistent memory.", "On the FPGA bench: 120 million decisions per second."], "tested": ["17 Dec 2026, server with persistent memory. 54 limits of 54 met.", "Archived campaign: 3,651 signed operations, zero duplicates.", "21 Dec 2026, FPGA bench: one Arty A7-35T board."], "limits": ["Power loss tested in simulation only.", "Archived campaign run in the laboratory, not at a client.", "FPGA bench: the decision logic, on one board. Operations generated on the chip. Network excluded. The figure describes the logic tested, not the whole platform. Not every part of that logic was included."], "status": ["Private software. Not in production."], "contact": "Longarini Loris, founder", "contact_line": "admin@lorislongarini.it"}, "machine": {"received": "Copies received", "refused": "Refused", "send": "Send 100,000 copies", "again": "Send 100,000 more", "kill": "Kill the process", "hint": "Recorded run. One generated order, executed once.", "storm": "{n} copies on their way. Each mark is one refusal.", "killed": "Process stopped at copy {k}. Nothing is running.", "back": "Process started again. Executions on record: 1.", "forged": "Forged copy. Refused.", "done": "{n} copies received, {r} refused. Process stopped {ks}. Executions: 1.", "doneNoKill": "{n} copies received, {r} refused. Executions: 1."}, "rec": {"note": "What the authority confirms stays on record, and a third party can check it.", "fresh": "Another order", "found": "Order {o}: one execution on record.", "executed": "Order {o} executed. Receipt issued.", "killed": "Process stopped at copy {k}.", "done": "{n} copies received. {r} refused. One execution on record.", "freshLine": "New order {o}."}, "lab": {"physical": "Physical receipt of technology 63, 17 December 2026, server with persistent memory: 54 limits of 54 met. Round trip 22.8–23.2 µs median over nine series of 100,000 requests. Hand-over between client and service: 381–440 ns median, limit 500 ns.", "physicalLimit": "Power loss was not tested. The numbers hold for that server and that session."}, "links": [{"name": "LONGARINI", "href": "/"}, {"name": "LIQUIDOR", "href": "/liquidor"}, {"name": "PARITAS", "href": "/paritas"}, {"name": "POTESTAS", "href": "/potestas"}, {"name": "EXECUTION AUTHORITY", "here": true, "href": "/execution-authority"}, {"name": "FUSOR", "href": "/fusor"}, {"name": "CERTAMEN", "href": "/certamen"}, {"name": "CONCORDGRID", "href": "/concordgrid"}], "assedio": {"n": "1,331,590", "u": "hostile attempts. No order took effect twice.", "b": "1,547 orders authorised, 1,547 effects. 21 December 2026.", "l": "3,010 forced interruptions. Generated traffic, one laboratory machine. Power loss tested in simulation only."}, "senza": {"n": "129 of 200", "u": "orders executed more than once without it.", "b": "Same bench, same kind of traffic, without the platform.", "l": "Control group. Generated traffic, one laboratory machine, 21 December 2026.", "tot": 200, "si": 129}}</script>
+<script>var PIATTAFORME={"longarini": {"name": "LONGARINI", "fn": "Proprietary infrastructure for markets, artificial intelligence and evidence.", "title": "LONGARINI. Proprietary infrastructure for markets, artificial intelligence and evidence", "desc": "Seven platforms, 65 proprietary technologies and one method of validation, from the code to the silicon."}, "paritas": {"name": "PARITAS", "fn": "The settlement control house for the T+1 era.", "title": "PARITAS. The settlement control house for the T+1 era", "desc": "Sources, two daily controls, exceptions by money at risk, second approval, roles, the European clock and a signed close that can be verified."}, "potestas": {"name": "POTESTAS", "fn": "Authority and access for every AI agent in the institution.", "title": "POTESTAS. Authority and access for every AI agent", "desc": "Mandates, limits, budgets, delegation, human approval, revocation and isolation, with a receipt for every yes and every no."}, "execution-authority": {"name": "EXECUTION AUTHORITY", "fn": "Governance for artificial intelligence that acts.", "title": "EXECUTION AUTHORITY. Governance for artificial intelligence that acts", "desc": "Identity, authorisation, a single effect, deadlines, revocation, a durable record and a signed receipt for every action of an agent, a program or a person."}, "fusor": {"name": "FUSOR", "fn": "Accountable models: training that can be repeated, bit for bit.", "title": "FUSOR. Accountable models", "desc": "Data, training, seal, verification and repetition kept as one signed body of evidence, from the first step to the finished model."}, "certamen": {"name": "CERTAMEN", "fn": "The laboratory where performance claims are settled.", "title": "CERTAMEN. The laboratory where performance claims are settled", "desc": "Raw data and claim deposited together, examined from zero, answered with a signed certificate or a signed refusal."}, "liquidor": {"name": "LIQUIDOR", "fn": "The complete trading house: venue, market maker and capital under one rulebook.", "title": "LIQUIDOR. The complete trading house", "desc": "Venue, market maker and capital under one rulebook, with risk, order accounting, reconstruction, research and an audit ledger. Private software, no live orders."}, "concordgrid": {"name": "CONCORDGRID", "fn": "The command of autonomous work, from the goal to the bill.", "title": "CONCORDGRID. The command of autonomous work", "desc": "Goals and plans, assignment to models, programs and people, separate control, continuity, budgets, permissions and a record that can be replayed."}};</script>
+
+<script src="/execution-authority-1-3b5489eb.js"></script>
+<script defer src="/m.js"></script></body>
+</html>
