@@ -403,12 +403,12 @@ body.aperta .testata a{visibility:hidden}
 .linee .linea a{text-decoration:none}.linee .linea a b{color:var(--c);-webkit-text-stroke:0}.linee .linea .voci{color:#98a2b8;margin-top:12px}.sei .esito{grid-column:9/13;grid-row:2/5;align-self:start;margin-top:0}.sei .esito p+p{font-size:12.5px;margin-top:8px}.corsa .carta.t5 .n{font-size:clamp(180px,27vw,376px)}.etic{background:radial-gradient(ellipse closest-side,#000 62%,#0000)}@media (min-width:821px){.eroe.eroe .titolo h1{font-size:clamp(32px,3.5vw,70px)}}.sei .esito .grande{font-size:clamp(16px,1.5vw,29px);max-width:17em;margin-left:auto}.sei h2{font-size:clamp(40px,5.6vw,108px)}.stato .detto small{display:block;margin-top:14px;font-size:13px;line-height:1.45;color:#98a2b8}.pista{height:clamp(620px,74vh,760px)}.eroe .titolo h1{font-size:clamp(34px,3.75vw,74px)}.velocita .blocco h2{font-size:clamp(40px,5.8vw,112px)}.cielo h2{font-size:clamp(34px,3.9vw,76px)}@media (max-width:820px){.corsa .carta.carta.t5 .n{font-size:44vw}.sei .esito{margin-top:auto}.eroe .titolo h1{font-size:7.7vw}.velocita .blocco h2,.cielo h2{font-size:10vw}.pista{height:auto}}
 /* ---- fine LINEE ---- */
 @media (max-width:820px){.testata:not(.piena):not(.chiara){background:linear-gradient(#000 60%,#0000)}.testata{font-size:min(14px,3.6vw);gap:8px;white-space:nowrap}.linee .pista{height:auto;align-items:flex-start;padding:0 0 2vh;scroll-padding:0;scroll-snap-type:x mandatory}.linee .pista .linea,.linee .pista .linea:nth-child(even){flex:0 0 100%;width:100%;min-width:0;margin:0;padding:0 var(--m);scroll-snap-align:start;scroll-snap-stop:always}.linee .pista .linea:nth-child(even){text-align:right}.linee .pista .linea p{width:auto!important;margin-right:0!important;margin-left:0!important;padding-right:0;text-wrap:pretty}.corsa{gap:calc(2*var(--m))}.corsa .carta.carta{flex-basis:100%;scroll-snap-stop:always}.giostra{scale:1.2 1.2 1.2}.palco{-webkit-mask-image:linear-gradient(90deg,#0000,#000 13%,#000 87%,#0000);mask-image:linear-gradient(90deg,#0000,#000 13%,#000 87%,#0000)}}@media (max-width:820px) and (prefers-reduced-motion:no-preference){.riga{translate:clamp(-14px,calc((1 - var(--o,1))*var(--dx,0px)*.4),14px) 0}}@media (max-width:389px){.f.grande{font-size:11.3vw}}@media (max-width:820px){.sei .esito{align-self:stretch;max-width:none}.sei .esito .grande{max-width:none;font-size:17px}.sei .esito p+p{max-width:none}.etic{width:max-content}.etic b,.etic .q{white-space:nowrap}.etic[href*="execution"] b{font-size:13px}.conto{width:max-content}}@media (max-width:359px){.etic b,.etic[href*="execution"] b{font-size:11.5px}.etic .q{font-size:9.5px}}@media (max-width:820px) and (max-height:640px){.sei h2{font-size:8.8vw}.sei h2 .riga{display:inline-block}.sei .esito .grande{font-size:15.5px}.sei .esito p+p{font-size:11px!important;line-height:1.38;margin-top:6px}}@media (max-width:359px){.eroe .lettura .tasti button{padding:9px 7px;font-size:11.5px}}@media (max-width:820px){.linee:not(.confronto) .linea b{font-size:min(17vw,calc((100vw - 2*var(--m) - 4px)/var(--k)))}.linee:not(.confronto) .linea:nth-child(1) b{--k:7.45}.linee:not(.confronto) .linea:nth-child(2) b{--k:6.57}.linee:not(.confronto) .linea:nth-child(3) b{--k:9.42}.linee:not(.confronto) .linea:nth-child(4) b{--k:6.02}.linee:not(.confronto) .linea:nth-child(5) b{--k:5.27}.linee:not(.confronto) .linea:nth-child(6) b{--k:4.33}.linee:not(.confronto) .linea:nth-child(7) b{--k:7.0}}
-</style>
+.testata .marca{transition:opacity .3s}.testata.apre .marca{opacity:0}</style>
 </head>
 <body>
 <a class="salta" href="#prove">Skip to the measurements</a>
-<header class="testata">
-  <span class="marca"><b>LONGARINI</b> by Longarini Loris</span>
+<header class="testata apre">
+  <span class="marca"><b>LONGARINI</b></span>
   <a data-mail href="mailto:">contact</a>
 </header>
 
@@ -594,5 +594,5 @@ body.aperta .testata a{visibility:hidden}
   }
 })();
 </script>
-<script defer src="/m.js"></script></body>
+<script>(function(){var h=document.querySelector(".testata"),w=document.querySelector("#parole span");function f(){h.classList.toggle("apre",getComputedStyle(w).visibility!="hidden"&&+getComputedStyle(w).opacity>.08)}new MutationObserver(f).observe(w,{attributes:true,attributeFilter:["style"]});addEventListener("scroll",f,{passive:true});setTimeout(f,2500)})()</script><script defer src="/m.js"></script></body>
 </html>
