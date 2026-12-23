@@ -1,0 +1,548 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' blob:; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' data: blob: https://yandolpnovvjiqfacqfq.supabase.co/functions/v1/telemetria/; worker-src blob:; form-action 'none'; base-uri 'none'; object-src 'none'"><meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>POTESTAS. Authority and access for every AI agent</title><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27/%3E%3Cpath d=%27M8 6h6v15h11v5H8z%27 fill=%27%23f5b800%27/%3E%3C/svg%3E"><meta property="og:title" content="POTESTAS. Authority and access for every AI agent"><meta property="og:description" content="Mandates, limits, budgets, delegation, human approval, revocation and isolation, with a receipt for every yes and every no."><meta property="og:type" content="website"><meta property="og:url" content="https://longarinisystems.it/potestas"><meta property="og:image" content="https://longarinisystems.it/og-potestas-23.jpg"><meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="https://longarinisystems.it/potestas">
+<meta name="description" content="Mandates, limits, budgets, delegation, human approval, revocation and isolation, with a receipt for every yes and every no.">
+<meta name="theme-color" content="#000000">
+<style>@font-face{font-family:Arc;src:url(/archivo-258a93fe.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:block}
+:root{--bid:#2f6bff;--ask:#ff5a1f;--carta:#f4f5f7;--ink:#07090d;--steel:#98a2b8;--m:max(clamp(20px,4vw,72px),env(safe-area-inset-left,0px),env(safe-area-inset-right,0px))}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:#000}
+body{background:#000;color:#f4f5f7;font-family:Arc,system-ui,sans-serif;font-weight:420;line-height:1.45;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+button,output{font:inherit;color:inherit}
+a{color:inherit}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.salta{position:fixed;left:-999px;top:0;z-index:30;background:#fff;color:#000;padding:10px 14px}
+.salta:focus{left:12px;top:12px}
+h1,h2{font-stretch:114%;font-weight:830;letter-spacing:-.028em;line-height:.94;text-wrap:balance}
+h1{font-size:clamp(40px,6.3vw,118px)}
+h2{font-size:clamp(36px,5.2vw,96px)}
+output{display:block;font-variant-numeric:tabular-nums;font-stretch:68%;font-weight:880;line-height:.82;letter-spacing:-.02em}
+
+.testata{position:fixed;inset:0 0 auto 0;z-index:20;display:flex;justify-content:space-between;gap:16px;padding:calc(18px + env(safe-area-inset-top,0px)) var(--m) 18px;font-size:14px;color:#fff;pointer-events:none;transition:background-color .2s,color .2s}
+.testata.piena{background:#000}
+.testata.chiara{background:var(--carta);color:var(--ink)}
+.testata.chiara a{border-color:rgba(7,9,13,.4)}
+.testata a{pointer-events:auto;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.5)}
+.marca b{font-stretch:125%;font-weight:900;margin-right:.35em}
+
+.parole{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.parole span{position:absolute;left:var(--m);top:9vh;white-space:nowrap;font-stretch:125%;font-weight:900;line-height:.8;letter-spacing:-.035em;color:#fff;opacity:0;will-change:transform,opacity}
+.parole span:nth-child(2){color:var(--bid)}
+.parole span:nth-child(3){color:var(--ask)}
+.parole span:nth-child(4){color:#fff}
+#scena3d{position:fixed;inset:0;width:100vw;height:100vh;height:100lvh;z-index:1;pointer-events:none;display:block}
+
+main{position:relative;z-index:2}
+.scena{height:170vh;position:relative}
+.scena:first-child{height:135vh}
+.fisso button,.fisso select,.fisso input{text-shadow:none}
+.fisso{text-shadow:0 0 16px rgba(0,0,0,.92),0 0 5px rgba(0,0,0,.85);position:sticky;top:0;height:100vh;height:100svh;padding:var(--m);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:repeat(12,minmax(0,1fr));column-gap:16px;opacity:var(--o,1)}
+.fisso::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1}
+.fisso>*{text-shadow:0 0 24px rgba(0,0,0,.95),0 0 6px rgba(0,0,0,.8)}
+.fisso p{font-size:clamp(16px,1.45vw,23px);color:#c9d1e2}
+
+button{background:transparent;border:1.5px solid rgba(255,255,255,.55);padding:13px 22px;cursor:pointer;font-weight:700;font-stretch:108%;font-size:15px;border-radius:0;transition:background .18s,color .18s}
+button:hover{background:#fff;color:#000}
+
+
+
+
+
+.prove{background:var(--carta);color:var(--ink);padding:14vh 0 8vh;position:relative;overflow:hidden}
+.prove-testa{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;padding:0 var(--m);margin-bottom:6vh;flex-wrap:wrap}
+.prove-testa h2{font-size:clamp(48px,9vw,176px)}
+.prove-testa p{max-width:30ch;text-align:right;margin-left:auto;font-size:18px;color:#4b5366}
+.corsa{display:flex;gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px var(--m) 30px;scrollbar-width:none;cursor:grab}
+.corsa::-webkit-scrollbar{display:none}
+.carta{flex:0 0 min(1180px,84vw);height:min(700px,76vh);min-height:480px;scroll-snap-align:center;position:relative;overflow:hidden;background:#05070c;color:#fff;transition:transform .5s cubic-bezier(.2,.7,.2,1),filter .5s}
+.carta:not(.attiva){transform:scale(.93);filter:saturate(.55) brightness(.8)}
+.carta canvas{position:absolute;inset:0;width:100%;height:100%}
+.carta .n{position:absolute;font-stretch:66%;font-weight:890;font-variant-numeric:tabular-nums;line-height:.82;letter-spacing:-.02em;white-space:nowrap}
+.carta .u{position:absolute;font-weight:780;font-stretch:110%;font-size:clamp(20px,2.4vw,40px);line-height:1.08;text-wrap:balance}
+.carta .cl{position:absolute;font-size:13.5px;line-height:1.45;max-width:40ch;opacity:.82}
+.carta .cl b{display:block;font-weight:700;margin-bottom:4px;opacity:1}
+.carta.t0 .n{left:36px;top:30px;font-size:clamp(130px,23vw,360px)}
+.carta.t0 .u{right:36px;top:38px;text-align:right;max-width:13ch}
+.carta.t0 .cl{right:36px;top:clamp(190px,13vw,230px);text-align:right;max-width:34ch}
+.carta.t1{background:var(--bid)}
+.carta.t1 .n{right:30px;top:30px;font-size:clamp(96px,17vw,270px)}
+.carta.t1 .u{left:36px;top:clamp(150px,20vw,310px);max-width:14ch}
+.carta.t1 .cl{left:36px;top:36px;max-width:30ch}
+.carta.t2 .n{left:0;right:0;text-align:center;top:40px;font-size:clamp(130px,22vw,340px)}
+.carta.t2 .u{left:36px;bottom:30px;max-width:16ch}
+.carta.t2 .cl{right:36px;bottom:30px;text-align:right}
+.carta.t3{background:var(--ask);color:#0b0300}
+.carta.t3 .n{left:30px;bottom:26px;font-size:clamp(100px,18vw,290px)}
+.carta.t3 .u{right:36px;top:36px;text-align:right;max-width:14ch}
+.carta.t3 .cl{left:36px;top:36px}
+.carta.t4 .n{left:0;right:0;bottom:120px;text-align:center;font-size:clamp(76px,14vw,230px)}
+.carta.t4 .u{left:36px;top:34px;max-width:18ch}
+.carta.t4 .cl{right:36px;top:36px;text-align:right}
+.carta.t5{background:#fff;color:var(--ink)}
+.carta.t5 .n{left:0;right:0;top:50%;transform:translateY(-58%);text-align:center;font-size:clamp(300px,min(52vw,82vh),760px);color:var(--ask);mix-blend-mode:multiply}
+.carta.t5 .u{left:36px;top:34px;max-width:14ch}
+.carta.t5 .cl{right:36px;bottom:28px;text-align:right;background:rgba(255,255,255,.88);padding:8px 0 8px 12px}
+.comandi-corsa{display:flex;gap:10px;align-items:center;justify-content:flex-end;padding:0 var(--m)}
+.comandi-corsa button{border-color:rgba(7,9,13,.35);color:var(--ink);padding:10px 16px}
+.comandi-corsa button:hover{background:var(--ink);color:#fff}
+.punti{display:flex;gap:8px;margin-right:auto;order:-1}
+.punti i{display:block;width:34px;height:5px;background:rgba(7,9,13,.16);overflow:hidden;cursor:pointer}
+.punti i.on{width:96px}
+.punti i.on::after{content:"";display:block;height:100%;width:calc(var(--p,0)*100%);background:var(--ink)}
+
+.tuo{background:#000;min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:10vh var(--m);text-align:center;overflow:hidden}
+.tuo .su{font-size:clamp(20px,2.6vw,42px);font-weight:760;font-stretch:112%}
+.tuo output{font-size:clamp(150px,38vw,700px);background:linear-gradient(100deg,var(--bid) 0%,#dfe8ff 45%,#ffd9c7 55%,var(--ask) 100%);-webkit-background-clip:text;background-clip:text;color:transparent;margin:2vh 0}
+.tuo .unita{font-size:clamp(18px,2vw,32px);color:#c9d1e2}
+.tuo .due{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-top:7vh;color:var(--steel);text-align:left}
+.tuo .due p:last-child{text-align:right;margin-left:auto}
+.tuo .due b{display:block;font-size:clamp(28px,3.6vw,60px);color:#fff;font-stretch:76%;font-weight:850;font-variant-numeric:tabular-nums}
+
+.frasi{background:#000;padding:12vh var(--m) 16vh;display:flex;flex-direction:column;gap:16vh;position:relative;overflow:hidden}
+.f{font-size:clamp(28px,3.9vw,68px);font-weight:700;line-height:1.08;letter-spacing:-.018em;max-width:19em;text-wrap:balance}
+.f.sx{align-self:flex-start;text-align:left}
+.f.dx{align-self:flex-end;text-align:right}
+.f.centro{align-self:center;text-align:center}
+.f.grande{font-size:clamp(44px,8.2vw,156px);font-stretch:118%;font-weight:860;line-height:.95;max-width:11em}
+.f.forte{font-size:clamp(40px,6.4vw,118px);font-weight:860;line-height:.98;max-width:14em}
+.f span{opacity:.13;transition:opacity .35s}
+.f span.si{opacity:1}
+.f.forte span.si{color:var(--ask)}
+.firma{align-self:flex-end;font-size:20px;color:var(--steel)}
+
+.anello{padding:10vh 0 8vh;overflow:hidden;text-align:center;background:radial-gradient(60% 50% at 50% 62%,#0d1630 0%,#000 70%)}
+.anello h2{font-size:clamp(40px,6.6vw,128px);padding:0 var(--m)}
+.palco{height:min(620px,70vh);min-height:420px;perspective:2300px;position:relative;cursor:grab;touch-action:pan-y;margin-top:5vh;-webkit-user-select:none;user-select:none}
+.giostra{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d}
+.anta{position:absolute;width:var(--w);height:var(--h);left:calc(var(--w)/-2);top:calc(var(--h)/-2);display:flex;flex-direction:column;justify-content:space-between;padding:26px;text-align:left;text-decoration:none;background:linear-gradient(165deg,#131926,#05070b 70%);border-top:6px solid var(--c);backface-visibility:hidden;-webkit-user-drag:none}
+.anta{overflow:hidden}
+.anta,.anta *{-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.anta b{position:relative;font-stretch:118%;font-weight:890;font-size:clamp(28px,3.3vw,54px);line-height:.94;letter-spacing:-.02em;color:var(--c)}
+.anta span{position:relative;font-size:clamp(18px,1.6vw,26px);line-height:1.25;font-weight:600;text-shadow:0 0 14px #05070b}
+.anta i{position:absolute;right:-6%;top:12%;font-style:normal;font-weight:900;font-stretch:125%;font-size:calc(var(--w)*.98);line-height:.9;color:transparent;-webkit-text-stroke:2px var(--c);opacity:.55}
+.istr{color:var(--steel);font-size:14px;margin-top:2vh}
+
+.piede{background:#000;position:relative;z-index:2;padding:12vh var(--m) calc(8vh + env(safe-area-inset-bottom,0px));border-top:1px solid rgba(255,255,255,.14)}
+.pec{display:block;width:max-content;max-width:100%;margin-top:2.4vh;text-decoration:none;white-space:nowrap;font-weight:700;font-size:clamp(16px,3.2vw,46px);letter-spacing:-.02em;line-height:1.1}.pec b{color:var(--steel);font-weight:600;margin-right:.6em}.pec:hover{color:var(--bid)}
+.posta{display:block;white-space:nowrap;text-decoration:none;font-weight:880;font-stretch:100%;letter-spacing:-.035em;line-height:1;width:max-content;max-width:none}
+.posta:hover{color:var(--bid)}
+.piede p{margin-top:5vh;color:var(--steel);max-width:74ch;margin-left:auto;text-align:right;font-size:14px}
+
+.niente3d #scena3d{display:none}
+
+@media (max-width:820px){
+  .scena{height:160vh}
+  .fisso{display:flex;flex-direction:column;justify-content:space-between;padding:calc(64px + env(safe-area-inset-top,0px)) var(--m) max(24px,env(safe-area-inset-bottom,0px))}
+  .fisso p{font-size:15.5px}
+  h1{font-size:clamp(38px,11.4vw,76px)}
+  h2{font-size:clamp(34px,10vw,70px)}
+  button{padding:10px 14px;font-size:13.5px}
+  .prove-testa p{text-align:left;margin:0}
+  .carta{flex-basis:88vw;height:74vh;min-height:520px}
+  .carta .u{font-size:21px}
+  .carta .cl{font-size:12px;max-width:34ch}
+  .carta.t0 .n{left:18px;top:20px;font-size:42vw}
+  .carta.t0 .u{left:18px;right:auto;top:calc(42vw + 30px);text-align:left}
+  .carta.t0 .cl{left:18px;right:18px;top:auto;bottom:18px;text-align:left;max-width:none}
+  .carta.t1 .n{left:18px;right:auto;top:20px;font-size:25vw}
+  .carta.t1 .u{left:18px;top:calc(25vw + 30px)}
+  .carta.t1 .cl{left:18px;right:18px;top:auto;bottom:18px}
+  .carta.t2 .n{top:20px;font-size:40vw}
+  .carta.t2 .u{left:18px;top:calc(40vw + 34px);bottom:auto}
+  .carta.t2 .cl{left:18px;right:18px;bottom:18px;text-align:left}
+  .carta.t3 .n{left:16px;bottom:150px;font-size:26vw}
+  .carta.t3 .u{left:18px;right:auto;top:22px;text-align:left}
+  .carta.t3 .cl{left:18px;right:18px;top:auto;bottom:18px}
+  .carta.t4 .n{bottom:150px;font-size:20vw}
+  .carta.t4 .u{left:18px;top:20px}
+  .carta.t4 .cl{left:18px;right:18px;top:auto;bottom:18px;text-align:left}
+  .carta.t5 .n{font-size:96vw}
+  .carta.t5 .u{left:18px;top:20px}
+  .carta.t5 .cl{left:18px;right:18px;bottom:18px;text-align:left}
+  .punti i{width:14px}
+  .punti i.on{width:40px}
+  .comandi-corsa [data-play]{display:none}
+  .palco{height:440px;min-height:440px}
+  .piede p{text-align:left;margin-left:0}
+}
+
+/* ---- signature ---- */
+.scena{overflow-x:clip}
+.riga{display:block;translate:calc((1 - var(--o,1)) * var(--dx,0px)) 0}
+.scena:first-child .riga{animation:riga-entra 1.5s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--n) * .13s + .25s)}
+@keyframes riga-entra{from{opacity:0;transform:translate3d(calc(var(--dx) * 2),0,0)}}
+#parole{animation:parole-entra 2s cubic-bezier(.16,1,.3,1) both}
+@keyframes parole-entra{from{opacity:0;scale:1.18}}
+.carta,.carta:not(.attiva){transform:perspective(1600px) rotateY(var(--ry,0deg)) scale(var(--s,1));transition:transform .2s linear,filter .5s}
+@media (max-width:820px){.riga{translate:calc((1 - var(--o,1)) * var(--dx,0px) * .4) 0}}
+@media (prefers-reduced-motion:reduce){.riga{translate:none;animation:none!important}#parole{animation:none}}
+
+/* ---- carousel cards: text and drawing never share space on narrow screens ---- */
+.quadro{position:absolute;inset:0}
+@media (max-width:820px){
+  .carta{height:auto;min-height:max(540px,74vh)}
+  .corsa .carta.carta{display:flex;flex-direction:column;gap:12px;padding:20px 18px 18px}
+  .corsa .carta.carta .n,.corsa .carta.carta .u,.corsa .carta.carta .cl{position:static;inset:auto;transform:none;margin:0;max-width:none;flex:none}
+  .corsa .carta.carta .n{order:1;align-self:flex-start;line-height:.86;padding-bottom:.11em;text-align:left}
+  .corsa .carta.carta .u{order:2;align-self:stretch;text-align:left}
+  .corsa .carta.carta .quadro{position:relative;inset:auto;order:3;flex:1 0 200px;min-height:200px;margin:0 -18px}
+  .corsa .carta.carta .cl{order:4;align-self:stretch;text-align:left}
+  .corsa .carta.carta:nth-child(even) .n{align-self:flex-end;text-align:right}
+  .corsa .carta.carta:nth-child(even) .u{text-align:right}
+  .corsa .carta.carta.t5 .n{font-size:58vw}
+}
+
+/* ---- LINEE: product lines, a second sideways track (kit/linee.js). The home takes this block as it is ---- */
+.linee{background:#000;color:#f4f5f7;position:relative;z-index:2;padding:17vh 0 11vh;overflow:hidden}
+.linee-testa{padding:0 var(--m);margin-bottom:9vh}
+.linee-testa h2{font-size:clamp(46px,7.6vw,146px)}
+.linee-testa p{font-size:clamp(19px,2vw,33px);line-height:1.24;font-weight:620;letter-spacing:-.012em;max-width:27em;margin:5vh 0 0 auto;text-align:right}
+.pista{display:flex;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding-left:var(--m);padding:0 var(--m) 2vh;scrollbar-width:none;cursor:grab;height:clamp(560px,66vh,680px)}
+.pista::-webkit-scrollbar{display:none}
+.pista.presa{scroll-snap-type:none;cursor:grabbing;-webkit-user-select:none;user-select:none}
+.linea{flex:0 0 auto;width:max-content;display:flex;flex-direction:column;justify-content:flex-start;scroll-snap-align:start}
+.linea+.linea{margin-left:-7vw}
+.linea:nth-child(even){justify-content:flex-end}
+.linea b{font-stretch:122%;font-weight:900;letter-spacing:-.04em;line-height:.86;font-size:clamp(46px,6.1vw,118px);white-space:nowrap}
+.linea p{font-size:clamp(17px,1.45vw,23px);line-height:1.3;font-weight:520;color:#d6dcea;width:19em;margin-top:20px}
+.linea:nth-child(even) p{margin-left:7vw}
+.linea:nth-child(3n+1) b{color:var(--bid)}
+.linea:nth-child(3n) b{color:transparent;-webkit-text-stroke:2px var(--ask);line-height:.96}
+.barra-linee{display:flex;gap:10px;align-items:center;padding:0 var(--m);margin-top:3vh}
+.barra-linee span{position:relative;flex:1;height:3px;background:rgba(255,255,255,.18);margin-right:18px}
+.barra-linee i{position:absolute;top:0;height:3px;background:var(--bid)}
+.barra-linee button{padding:10px 16px}
+@media (max-width:820px){
+  .linee{padding:12vh 0 9vh}
+  .linee-testa{margin-bottom:6vh}
+  .linee-testa h2{font-size:11.4vw}
+  .linee-testa p{font-size:18px;text-align:left;margin:22px 0 0}
+  .pista{height:auto;align-items:flex-start}
+  .linea,.linea:nth-child(even){width:80vw;justify-content:flex-start}
+  .linea+.linea{margin-left:0}
+  .linea:nth-child(even){padding-top:104px}
+  .linea b{font-size:11.2vw}
+  .linea p,.linea:nth-child(even) p{font-size:17px;width:auto;margin:14px 9vw 0 0}
+}
+/* ---- fine LINEE ---- */
+
+:root{--bid:#d9a200;--ask:#ff3d2e;--money:#ff5447;--write:#f5b81a;--read:#5b9dff}
+.fisso>*{position:relative}
+.eroe .fisso::before{background:linear-gradient(to top,rgba(0,0,0,.95) 0%,rgba(0,0,0,.74) 24%,rgba(0,0,0,0) 48%)}
+.mandato .fisso::before{background:linear-gradient(to right,rgba(0,0,0,.95) 0%,rgba(0,0,0,.8) 30%,rgba(0,0,0,0) 54%)}
+.revoca .fisso::before{background:radial-gradient(48% 52% at 0% 0%,rgba(0,0,0,.9),rgba(0,0,0,0) 100%),radial-gradient(46% 46% at 100% 100%,rgba(0,0,0,.92),rgba(0,0,0,0) 100%)}
+.registro .fisso::before{background:radial-gradient(40% 24% at 50% 86%,rgba(0,0,0,.96) 40%,rgba(0,0,0,0) 100%),radial-gradient(46% 26% at 50% 52%,rgba(0,0,0,.82),rgba(0,0,0,0) 100%),linear-gradient(to bottom,rgba(0,0,0,.85),rgba(0,0,0,0) 32%,rgba(0,0,0,0) 68%,rgba(0,0,0,.9))}
+.raffica button{background:#000}
+.raffica button:hover{background:#fff}
+.scansione .fisso::before{background:radial-gradient(52% 46% at 0% 12%,rgba(0,0,0,.97) 45%,rgba(0,0,0,0) 100%),linear-gradient(to bottom,rgba(0,0,0,.7),rgba(0,0,0,0) 22%,rgba(0,0,0,0) 66%,rgba(0,0,0,.95) 90%)}
+.silicio .fisso::before{background:linear-gradient(to top,rgba(0,0,0,.92),rgba(0,0,0,0) 42%),radial-gradient(48% 52% at 0% 0%,rgba(0,0,0,.88),rgba(0,0,0,0) 100%)}
+
+.taglia{background:var(--ask);border-color:var(--ask);color:#0b0300}
+.taglia:hover{background:#fff;border-color:#fff}
+.taglia[aria-pressed="true"],[data-scatta][aria-pressed="true"]{background:#fff;border-color:#fff;color:#000}
+select{font:inherit;font-size:15px;font-weight:700;color:#fff;background:#0a0d14;border:1.5px solid rgba(255,255,255,.55);border-radius:0;padding:12px 14px;cursor:pointer;min-width:0}
+.leva{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+
+.eroe .avviso{grid-column:10/13;grid-row:5/6;justify-self:end;text-align:right;font-size:13px;color:var(--steel)}
+.eroe .titolo{grid-column:1/10;grid-row:7/13;align-self:end}
+.eroe h1{font-size:clamp(40px,5.7vw,112px)}
+.eroe .titolo p{margin-top:22px;max-width:42ch}
+.eroe .conto{grid-column:9/13;grid-row:7/13;align-self:end;justify-self:end;text-align:right}
+.conto output{font-size:clamp(72px,10vw,190px);color:var(--bid)}
+.eroe .conto>p{text-shadow:0 0 3px #000,0 0 8px #000,0 0 16px #000}
+.conto .cond{font-size:14px;color:#fff}
+.conto .vivo{font-size:14px;color:var(--steel);margin-top:8px}
+.vivo b{color:#fff;font-variant-numeric:tabular-nums}
+.conto button{margin-top:16px}
+
+.mandato .blocco{grid-column:1/7;grid-row:2/13;align-self:center}
+.mandato .blocco p{margin-top:20px;max-width:36ch}
+.mandato .legenda b{display:inline-block;margin-right:8px;font-weight:760}
+.k-money{color:var(--money)}.k-write{color:var(--write)}.k-read{color:var(--read)}
+.mandato .invito{color:#fff!important;font-weight:700}
+
+.revoca .testo{grid-column:1/6;grid-row:2/13;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start}
+.revoca .testo p{margin-bottom:2vh;max-width:30ch;font-size:clamp(15px,1.2vw,19px)}
+.revoca .scontrino{grid-column:8/13;grid-row:8/13;align-self:end;justify-self:end;text-align:right;width:100%}
+.scontrino .leva{justify-content:flex-end}
+.scontrino [data-ricevuta]{margin-top:16px;font-size:14px;color:#c9d1e2;min-height:8.6em;font-variant-numeric:tabular-nums}
+.scontrino [data-ricevuta] p{font-size:14px;margin-top:2px;margin-left:auto;max-width:52ch}
+.scontrino [data-ricevuta] .n{color:#fff;font-weight:760}
+.scontrino [data-ricevuta] .h{font-size:11.5px;color:var(--steel);word-break:break-all;font-family:ui-monospace,monospace;max-width:40ch;margin-top:6px}
+
+.registro h2{grid-column:1/13;grid-row:2/4;justify-self:center;text-align:center;font-size:clamp(34px,4.6vw,86px)}
+.registro .impronta{grid-column:1/13;grid-row:5/9;align-self:center;text-align:center}
+.impronta output{font-size:clamp(84px,17vw,320px);color:#fff;white-space:nowrap}
+.impronta p{margin-top:8px}
+.registro .raffica{grid-column:4/10;grid-row:10/13;align-self:end;text-align:center}
+.raffica p{max-width:58ch;margin:0 auto 14px;font-size:clamp(14px,1.1vw,18px)!important}
+.raffica .voce{margin:10px auto 0;min-height:2.6em;color:#fff!important;font-weight:700}
+
+.scansione .testa{grid-column:1/8;grid-row:2/5}
+.scansione .testa p{margin-top:16px;max-width:46ch;font-size:clamp(15px,1.2vw,19px)}
+.scansione .uno,.scansione .due,.scansione .tre{grid-row:9/12;align-self:end}
+.scansione .uno{grid-column:1/5}
+.scansione .due{grid-column:5/9;justify-self:center;text-align:center}
+.scansione .tre{grid-column:9/13;justify-self:end;text-align:right}
+.scansione output{font-size:clamp(72px,11.5vw,220px);color:#fff}
+.scansione .due output{color:#ffe29a}
+.scansione .tre output{color:var(--ask)}
+.scansione p span{display:block;font-weight:700;font-size:clamp(16px,1.6vw,28px);color:#fff}
+.scansione .limite{grid-column:1/13;grid-row:12/13;align-self:end;justify-self:center;text-align:center;font-size:13px!important;max-width:100ch}
+
+.silicio .sopra{grid-column:1/7;grid-row:2/5}
+.silicio .ns{grid-column:8/13;grid-row:8/13;align-self:end;justify-self:end;text-align:right}
+.silicio .ns .grande{font-size:clamp(40px,5.2vw,100px);font-weight:860;font-stretch:76%;line-height:.95;color:#fff;white-space:nowrap}
+.silicio .ns p{margin-left:auto;max-width:40ch}
+.silicio .ns .limite{font-size:13px;margin-top:16px;color:var(--steel)}
+.silicio .mps{grid-column:1/7;grid-row:7/13;align-self:end}
+.mps output{font-size:clamp(150px,24vw,460px);color:var(--bid)}
+.mps p{max-width:24ch;color:#fff;font-weight:600;font-size:clamp(20px,2.2vw,36px)!important;line-height:1.15;margin-top:12px}
+
+.carta.t1{color:#0d0900}
+.carta.t5 .n{color:var(--bid)}
+.carta.t4 .n{font-size:clamp(76px,12vw,200px)}
+.tuo output{background:linear-gradient(100deg,var(--bid) 0%,#fff3c4 50%,var(--ask) 100%);-webkit-background-clip:text;background-clip:text}
+
+@media (max-width:820px){
+  .mandato .fisso::before,.revoca .fisso::before{background:linear-gradient(to top,rgba(0,0,0,.96) 0%,rgba(0,0,0,.82) 36%,rgba(0,0,0,0) 52%),linear-gradient(to bottom,rgba(0,0,0,.8),rgba(0,0,0,0) 16%)}
+  .registro .fisso::before{background:radial-gradient(70% 16% at 50% 46%,rgba(0,0,0,.85),rgba(0,0,0,0) 100%),linear-gradient(to bottom,rgba(0,0,0,.9),rgba(0,0,0,0) 24%,rgba(0,0,0,0) 62%,rgba(0,0,0,.95) 78%)}
+  .scansione .fisso::before{background:linear-gradient(to bottom,rgba(0,0,0,.92),rgba(0,0,0,0) 30%,rgba(0,0,0,0) 62%,rgba(0,0,0,.95) 76%)}
+  .silicio .fisso::before{background:linear-gradient(to top,rgba(0,0,0,.96) 0%,rgba(0,0,0,.85) 40%,rgba(0,0,0,0) 56%)}
+  select{font-size:13.5px;padding:9px 10px}
+  .leva{margin-top:10px;gap:8px}
+  .eroe .avviso{order:3;align-self:flex-start;text-align:left;margin-top:8px;font-size:11.5px!important}
+  .eroe .titolo{order:2;align-self:stretch}
+  .eroe h1{font-size:8.3vw}
+  .eroe .titolo p{margin-top:10px;font-size:14px}
+  .eroe .conto{order:1;align-self:flex-end;margin-top:auto;margin-bottom:12px}
+  .conto output{font-size:17vw}
+  .conto p{font-size:12px!important}
+  .conto .vivo{margin-top:4px}
+  .vivo .solo{display:none}
+  .conto button{margin-top:8px}
+  .mandato .blocco{margin-top:auto}
+  .mandato .blocco h2{font-size:8.4vw}
+  .mandato .blocco p{margin-top:10px;font-size:14px}
+  .revoca .testo h2{font-size:9.4vw}
+  .revoca .testo p{display:none}
+  .revoca .scontrino{text-align:left}
+  .scontrino .leva{justify-content:flex-start}
+  .scontrino [data-ricevuta]{font-size:12px;min-height:10.5em;margin-top:10px}
+  .scontrino [data-ricevuta] p{font-size:12px;margin-left:0}
+  .scontrino [data-ricevuta] .h{font-size:10px}
+  .registro h2{align-self:flex-start;font-size:8vw}
+  .registro .impronta{align-self:center;margin:auto 0}
+  .impronta output{font-size:23vw}
+  .raffica p{font-size:13px!important;margin-bottom:10px}
+  .scansione .fisso{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:auto 1fr auto auto;column-gap:8px}
+  .scansione .testa{grid-column:1/4;grid-row:1}
+  .scansione .testa p{font-size:13.5px;margin-top:8px}
+  .scansione .uno,.scansione .due,.scansione .tre{grid-row:3}
+  .scansione .uno{grid-column:1}.scansione .due{grid-column:2}.scansione .tre{grid-column:3}
+  .scansione output{font-size:13vw}
+  .scansione .limite{grid-column:1/4;grid-row:4;font-size:11.5px!important;margin-top:10px}
+  .silicio .sopra{order:1}
+  .silicio .mps{order:2;margin-top:auto}
+  .mps output{font-size:36vw}
+  .mps p{font-size:18px!important;margin-top:4px}
+  .silicio .ns{order:3;align-self:flex-start;text-align:left;margin-top:14px}
+  .silicio .ns .grande{font-size:11vw}
+  .silicio .ns p{margin-left:0;font-size:14px}
+  .silicio .ns .limite{font-size:11.5px!important;margin-top:8px}
+  .carta.t4 .n{font-size:19vw}
+}
+</style>
+</head>
+<body>
+<a class="salta" href="#prove">Skip to the measurements</a>
+<header class="testata">
+  <span class="marca"><b>POTESTAS</b> by Longarini Loris</span>
+  <a data-mail href="mailto:">contact</a>
+</header>
+
+<div class="parole" id="parole" aria-hidden="true">
+  <span>POTESTAS</span><span>MANDATE</span><span>REVOCATION</span><span>RECEIPT</span><span>RECORD</span><span>SILICON</span>
+</div>
+<canvas id="scena3d" aria-hidden="true"></canvas>
+
+<main>
+<div id="storia">
+  <section class="scena eroe" data-shot="0">
+    <div class="fisso">
+      <p class="avviso">Private software.<br>Not in production.<br>The animation is a recording.</p>
+      <div class="titolo">
+        <h1>Authority<br>and access for<br>every AI agent.</h1>
+        <p>What each agent in the institution may do, where, how much and until when, who approves, and who can withdraw it. In the scene, generated agents move inside their mandates.</p>
+      </div>
+      <div class="conto">
+        <output>117</output>
+        <p>million decisions a second</p>
+        <p class="cond">FPGA bench, network excluded</p>
+        <p class="vivo">Recorded run: <b data-si>0</b> allowed, <b data-no>0</b> refused</p>
+        <button type="button" class="taglia" data-radice>Revoke everyone</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="scena mandato" data-shot="1">
+    <div class="fisso">
+      <div class="blocco">
+        <h2>Every agent<br>under its<br>own mandate.</h2>
+        <p>Each body is one agent. The box it moves in is its mandate: tools, values, folders, budget and duration.</p>
+        <p class="legenda"><b class="k-money">Red moves money.</b> <b class="k-write">Yellow writes.</b> <b class="k-read">Blue reads.</b></p>
+        <p class="invito">Tap an agent in the scene, or choose it here.</p>
+        <div class="leva">
+          <label class="sr" for="m1">Mandate</label>
+          <select id="m1" data-scelta></select>
+          <button type="button" data-scatta></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="scena revoca" data-shot="2">
+    <div class="fisso">
+      <div class="testo">
+        <h2>Withdrawn<br>in part,<br>or in full.</h2>
+        <p>One agent, a branch or everything beneath the owner. No request passes afterwards.</p>
+      </div>
+      <div class="scontrino">
+        <div class="leva">
+          <label class="sr" for="m2">Mandate</label>
+          <select id="m2" data-scelta></select>
+          <button type="button" class="taglia" data-scatta></button>
+        </div>
+        <div data-ricevuta></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="scena registro" data-shot="3">
+    <div class="fisso">
+      <h2>Every yes and every no<br>leaves a receipt.</h2>
+      <div class="impronta">
+        <output data-hash>&middot;</output>
+        <p>number of the last receipt, in the recorded run</p>
+      </div>
+      <div class="raffica">
+        <p>A mandate also carries a budget. Once it is spent, the request is refused. In the scene, colour is allowed, white is refused.</p>
+        <button type="button" data-raffica>Flood Refunds past its budget</button>
+        <p class="voce" data-voce></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="scena scansione" data-shot="4">
+    <div class="fisso">
+      <div class="testa">
+        <h2>The record,<br>read back.</h2>
+        <p data-f="lab.text"></p>
+      </div>
+      <p class="uno"><output data-f="lab.numbers.0.0"></output><span>requests</span></p>
+      <p class="due"><output data-f="lab.numbers.1.0"></output><span>allowed</span></p>
+      <p class="tre"><output data-f="lab.numbers.2.0"></output><span>refused</span></p>
+      <p class="limite" data-f="lab.limit"></p>
+    </div>
+  </section>
+
+  <section class="scena silicio" data-shot="5">
+    <div class="fisso">
+      <div class="sopra">
+        <h2>The decision,<br>in silicon.</h2>
+      </div>
+      <div class="ns">
+        <p class="grande">One board.</p>
+        <p>The decision logic, on the FPGA bench.</p>
+        <p class="limite">One Arty A7-35T board, 21 December 2026. Operations generated on the chip. Network excluded. The figure describes the logic tested, not the whole platform.</p>
+      </div>
+      <div class="mps">
+        <output data-mps></output>
+        <p>million decisions a second, on the FPGA bench.</p>
+      </div>
+    </div>
+  </section>
+</div>
+
+<section class="linee" aria-label="Product lines">
+  <div class="linee-testa">
+    <h2>One authority<br>over every<br>agent.</h2>
+    <p>POTESTAS gives an institution one authority over what its AI agents may reach and do. Each agent works under a mandate that states what, where, how much and until when; the institution can narrow it, hold an action for a person’s approval, or withdraw it.</p>
+  </div>
+  <div class="pista" tabindex="0" role="group" aria-label="Product lines, scroll sideways">
+    <div class="linea"><b>Mandates</b><p>Signed, with a holder and an end date. Without one, nothing passes.</p></div>
+    <div class="linea"><b>Limits</b><p>By tool, by value and by folder, down to the single parameter.</p></div>
+    <div class="linea"><b>Budgets</b><p>A ceiling on calls and on cost, for the mandate and for each action.</p></div>
+    <div class="linea"><b>Delegation</b><p>An agent can pass its mandate on, only narrower than its own.</p></div>
+    <div class="linea"><b>Human<br>approval</b><p>Irreversible actions wait for a person, at a dedicated desk.</p></div>
+    <div class="linea"><b>Revocation</b><p>One agent, a branch or everything. No request passes afterwards.</p></div>
+    <div class="linea"><b>Isolation</b><p>Tools see only the folders granted. The network stays closed unless allowed.</p></div>
+    <div class="linea"><b>Credentials</b><p>Over HTTP, the agent never sees the key of the system it uses.</p></div>
+    <div class="linea"><b>Receipts</b><p>One for every yes and every no, checked by two independent verifiers.</p></div>
+    <div class="linea"><b>Connections</b><p>MCP agents and tool servers, local or over HTTP, left as they are.</p></div>
+  </div>
+  <div class="barra-linee">
+    <span><i></i></span>
+    <button type="button" data-lp aria-label="Previous">&#8592;</button>
+    <button type="button" data-ln aria-label="Next">&#8594;</button>
+  </div>
+</section>
+
+<section class="prove" id="prove" data-chiara>
+  <div class="prove-testa">
+    <h2>Measured,<br>with limits.</h2>
+    <p>Laboratory figures, each with the place where it was taken and what it leaves out.</p>
+  </div>
+  <div class="corsa" id="corsa" tabindex="0" aria-label="Laboratory measurements, scroll sideways"></div>
+  <div class="comandi-corsa">
+    <button type="button" data-prev aria-label="Previous measurement">&#8592;</button>
+    <div class="punti" id="punti"></div>
+    <button type="button" data-play aria-pressed="false">Pause</button>
+    <button type="button" data-next aria-label="Next measurement">&#8594;</button>
+  </div>
+</section>
+
+<section class="tuo" id="tuo">
+  <p class="su">On the bench</p>
+  <output style="font-size:clamp(80px,21vw,390px)">103,300</output>
+  <p class="unita">hostile requests generated, none passed</p>
+  <div class="due">
+    <p><b>1,966</b> honest requests mixed in, all delivered</p>
+    <p><b>22 December</b> 2026, in the laboratory. No client agent connected so far.</p>
+  </div>
+</section>
+
+<section class="frasi" aria-label="What POTESTAS is">
+  <p class="f sx grande">An agent that holds a key can use everything the key opens.</p>
+  <p class="f dx">POTESTAS replaces shared keys, broad permissions and the confirmations that an agent gives itself. Agents and tools stay as they are.</p>
+  <p class="f sx">For chief information security officers and heads of AI platforms. Legal and compliance read the same record.</p>
+  <p class="f centro forte">Power granted in writing, and withdrawn the same way.</p>
+  <p class="f dx">The animation is a recording. No engine runs in this page.</p>
+  <p class="f sx grande">The proof should be dull, complete, and always there.</p>
+  <p class="firma">Longarini Loris, founder</p>
+</section>
+
+<section class="anello" aria-label="The other LONGARINI platforms">
+  <h2>Seven platforms.<br>One standard of proof.</h2>
+  <div class="palco" id="palco"><div class="giostra" id="giostra"></div></div>
+  <p class="istr">Drag to turn. Tap a panel to open it.</p>
+</section>
+</main>
+
+<footer class="piede">
+  <a class="posta" data-mail data-posta href="mailto:"></a>
+  <a class="pec" href="mailto:research@pec.lorislongarini.it"><b>PEC</b>research@pec.lorislongarini.it</a>
+  <p>Longarini Loris, founder. POTESTAS is private software, not in production. No client agent is connected so far. It runs on Linux only; agents that work on different groups of folders need one mandate and one server each. Agents and requests on this page are generated. The laboratory scan was read-only. The FPGA bench excludes the network.</p>
+<a href="/privacy" style="color:inherit;font-size:14px;margin-left:1em">Privacy</a></footer>
+<div id="annuncio" class="sr" aria-live="polite"></div>
+
+<script type="application/json" id="fatti">{"meta": {"title": "POTESTAS. Authority and access for every AI agent", "description": "Mandates, limits, budgets, delegation, human approval, revocation and isolation, with a receipt for every yes and every no.", "theme": "#aab7a5"}, "plate": {"name": "POTESTAS", "maker": "LONGARINI", "function": "Authority and access for every AI agent in the institution.", "rated": ["Every request is allowed or refused, each one with its receipt.", "On the FPGA bench: 117 million decisions per second."], "tested": ["20 Dec 2026, one Linux x86-64 machine.", "Laboratory scan: 1,920 agent requests, 1,808 allowed, 112 denied by exhausted grants.", "21 Dec 2026, FPGA bench: one Arty A7-35T board."], "limits": ["Read-only scan of a laboratory archive.", "No client agent connected so far.", "FPGA bench: the decision logic, on one board. Operations generated on the chip. Network excluded. The figure describes the logic tested, not the whole platform."], "status": ["Private software. Not in production."], "contact": "Longarini Loris, founder", "contact_line": "admin@lorislongarini.it"}, "machine": {"owner": "Owner", "line": "Authority and access for every AI agent in the institution.", "hint": ["Withdraw a mandate. Everything under it stops."], "opened": "Receipt {r}. Mandate of {a} withdrawn at {t}.", "stopped": "Stopped: {l}.", "last": "Last allowed: request {s}. Afterwards: none.", "closed": "Receipt {r}. Mandate of {a} issued again at {t}.", "alive": "Running again: {l}.", "still": "Still stopped.", "everything": "all {n} agents", "count": "{n} agents"}, "legend": [["money", "moves money"], ["write", "writes"], ["read", "reads"]], "agents": [{"a": "Company", "k": "money"}, {"a": "Treasury", "k": "money"}, {"a": "Invoices", "k": "money"}, {"a": "Payroll", "k": "money"}, {"a": "Procurement", "k": "write"}, {"a": "Suppliers", "k": "write"}, {"a": "Stock", "k": "write"}, {"a": "Warehouse", "k": "write"}, {"a": "Support", "k": "write"}, {"a": "Refunds", "k": "money"}, {"a": "Mail", "k": "write"}, {"a": "Research", "k": "read"}, {"a": "Crawler A", "k": "read"}, {"a": "Crawler B", "k": "read"}, {"a": "Summaries", "k": "read"}], "lab": {"title": "Laboratory scan", "text": "1,920 lamps, one for each agent request. A dark lamp is a request refused because its grant was exhausted.", "numbers": [["1,920", "requests"], ["1,808", "allowed"], ["112", "refused"]], "limit": "Read-only scan of a laboratory archive, one Linux machine, December 2026. Every request left a receipt, refused ones included.", "alt": "1,920 recorded requests: 1,808 allowed, 112 refused"}, "links": [{"name": "LONGARINI", "href": "/"}, {"name": "LIQUIDOR", "href": "/liquidor"}, {"name": "PARITAS", "href": "/paritas"}, {"name": "POTESTAS", "here": true, "href": "/potestas"}, {"name": "EXECUTION AUTHORITY", "href": "/execution-authority"}, {"name": "FUSOR", "href": "/fusor"}, {"name": "CERTAMEN", "href": "/certamen"}, {"name": "CONCORDGRID", "href": "/concordgrid"}], "attacco": {"n": "103,300", "u": "hostile requests generated, none passed.", "b": "1,966 honest ones mixed in, all delivered.", "l": "Laboratory, generated requests, 22 December 2026. No client agent connected so far."}}</script>
+<script>var PIATTAFORME={"longarini": {"name": "LONGARINI", "fn": "Proprietary infrastructure for markets, artificial intelligence and evidence.", "title": "LONGARINI. Proprietary infrastructure for markets, artificial intelligence and evidence", "desc": "Seven platforms, 65 proprietary technologies and one method of validation, from the code to the silicon."}, "paritas": {"name": "PARITAS", "fn": "The settlement control house for the T+1 era.", "title": "PARITAS. The settlement control house for the T+1 era", "desc": "Sources, two daily controls, exceptions by money at risk, second approval, roles, the European clock and a signed close that can be verified."}, "potestas": {"name": "POTESTAS", "fn": "Authority and access for every AI agent in the institution.", "title": "POTESTAS. Authority and access for every AI agent", "desc": "Mandates, limits, budgets, delegation, human approval, revocation and isolation, with a receipt for every yes and every no."}, "execution-authority": {"name": "EXECUTION AUTHORITY", "fn": "Governance for artificial intelligence that acts.", "title": "EXECUTION AUTHORITY. Governance for artificial intelligence that acts", "desc": "Identity, authorisation, a single effect, deadlines, revocation, a durable record and a signed receipt for every action of an agent, a program or a person."}, "fusor": {"name": "FUSOR", "fn": "Accountable models: training that can be repeated, bit for bit.", "title": "FUSOR. Accountable models", "desc": "Data, training, seal, verification and repetition kept as one signed body of evidence, from the first step to the finished model."}, "certamen": {"name": "CERTAMEN", "fn": "The laboratory where performance claims are settled.", "title": "CERTAMEN. The laboratory where performance claims are settled", "desc": "Raw data and claim deposited together, examined from zero, answered with a signed certificate or a signed refusal."}, "liquidor": {"name": "LIQUIDOR", "fn": "The complete trading house: venue, market maker and capital under one rulebook.", "title": "LIQUIDOR. The complete trading house", "desc": "Venue, market maker and capital under one rulebook, with risk, order accounting, reconstruction, research and an audit ledger. Private software, no live orders."}, "concordgrid": {"name": "CONCORDGRID", "fn": "The command of autonomous work, from the goal to the bill.", "title": "CONCORDGRID. The command of autonomous work", "desc": "Goals and plans, assignment to models, programs and people, separate control, continuity, budgets, permissions and a record that can be replayed."}};</script>
+
+<script src="/potestas-1-a185359a.js"></script>
+<script defer src="/m.js"></script></body>
+</html>
