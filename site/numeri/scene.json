@@ -1,0 +1,191 @@
+{
+"certamen.html": {
+"scene": {
+"plate.rated.0": "⟦certamen.impulsi⟧ pulses measured on ⟦certamen.catture⟧ captures.",
+"plate.rated.1": "⟦certamen.acquisizioni⟧ acquisitions on the full bench.",
+"plate.rated.2": "On the FPGA bench: ⟦certamen.fpga⟧ million decisions per second.",
+"plate.tested.0": "17 Dec 2026, Rigol DS1102E at ⟦certamen.campioni_gs⟧ GS/s.",
+"plate.limits.0": "One technology only, number ⟦portafoglio.numero64⟧, Silicon Correlator.",
+"machine.slope": "⟦certamen.impostazioni⟧ settings, ⟦certamen.impostazioni⟧ captures. Each setting adds {s} ns.",
+"more.items.0.t": "Setting 00 through a ⟦certamen.filtro⟧ MHz filter",
+"more.items.0.d": "Peak ⟦certamen.picco_filtro⟧ V instead of ⟦certamen.picco⟧. ⟦certamen.larghezza_filtro⟧ ns wide instead of ⟦certamen.larghezza⟧. Filtered captures were not used for any result.",
+"more.items.4.d": "The clock alone, ⟦certamen.orologio_mhz⟧ MHz.",
+"more.items.5.d": "The two channels disagree by ⟦certamen.canali_ns⟧ ns. Every delay is corrected for it.",
+"more.items.6.d": "⟦certamen.uscita⟧ ns between the two edges. ⟦certamen.uscita_corretta⟧ ns after the correction, ⟦certamen.fronti⟧ edges.",
+"more.items.7.d": "Clock and output beat together: ⟦certamen.battito⟧ ms. The extra millisecond is already in the clock.",
+"lab.rows.0.0": "⟦certamen.acquisizioni⟧",
+"lab.rows.0.1": "acquisitions on the full bench. All of them belong to technology ⟦portafoglio.numero64⟧, Silicon Correlator. They say nothing about the other ⟦portafoglio.altre⟧.",
+"lab.rows.1.0": "⟦certamen.impulsi⟧",
+"lab.rows.1.1": "pulses measured on ⟦certamen.catture⟧ captures in the laboratory report. The page above uses ⟦certamen.impulsi_pagina⟧ pulses from ⟦certamen.catture_pagina⟧ captures of the same day.",
+"alterati.n": "⟦certamen.alterati⟧",
+"alterati.u": "altered files and certificates, ⟦certamen.respinti⟧ rejected.",
+"alterati.b": "One bit changed in each: ⟦certamen.alterati_dati⟧ in the data, ⟦certamen.alterati_cert⟧ in the certificate.",
+"alterati.tot": "#certamen.alterati"
+}
+},
+"concordgrid.html": {
+"scene": {
+"plate.rated.1": "⟦concordgrid.lavori⟧ jobs of five empty steps coordinated in ⟦concordgrid.tempo⟧ s, every step safe on disk.",
+"plate.rated.2": "⟦concordgrid.storie⟧ simulated fault histories. What may already have happened is never repeated on its own. The one exception is a step whose repetition is declared safe.",
+"plate.rated.3": "On the FPGA bench: ⟦concordgrid.silicio⟧ decisions, none different from the reference model.",
+"plate.tested.1": "Running program with ⟦concordgrid.veri_uccisioni⟧ processes killed and ⟦concordgrid.veri_effetti⟧ outside effects in one run.",
+"plate.tested.2": "⟦concordgrid.decisioni⟧ assignment decisions recomputed from the record, all identical.",
+"plate.tested.3": "23 December 2026, FPGA bench: one Arty A7-35T board, ⟦concordgrid.silicio_guasti⟧ faults planted and found.",
+"plate.limits.3": "FPGA bench: the decision logic, on a simulated world. Under ⟦concordgrid.silicio_tetto⟧ µs each, serial link excluded.",
+"plate.limits.5": "The timing was taken on one machine, ⟦concordgrid.insieme⟧ jobs at a time.",
+"plate.bench": "⟦concordgrid.silicio⟧ decisions, none different",
+"hero.n": "⟦concordgrid.storie⟧",
+"hero.c": "The one exception is a step whose repetition is declared safe. Simulated faults around the product's own engine: ⟦concordgrid.uccisioni⟧ process kills, ⟦concordgrid.correnti⟧ power cuts. One laboratory machine.",
+"misure.0.n": "⟦concordgrid.tempo⟧",
+"misure.0.b": "⟦concordgrid.lavori⟧ jobs of five empty steps, each safe on disk",
+"misure.0.l": "More than three times against the other two. Restate 1.8 with ⟦concordgrid.partizioni⟧ partitions; DBOS 3.9.0, synchronous, and LangGraph 1.3.5, both on PostgreSQL. Best setups among those we tried, median of ⟦concordgrid.giri_min⟧ to ⟦concordgrid.giri_max⟧ rounds.",
+"misure.0.dati.0.1": "#concordgrid.tempo",
+"misure.0.dati.1.1": "#concordgrid.restate",
+"misure.0.dati.2.1": "#concordgrid.langgraph",
+"misure.0.dati.3.1": "#concordgrid.dbos",
+"misure.1.n": "⟦concordgrid.storie⟧",
+"misure.2.n": "⟦concordgrid.veri_effetti⟧",
+"misure.2.l": "⟦concordgrid.veri_lavori⟧ jobs, ⟦concordgrid.veri_uccisioni⟧ processes killed, ⟦concordgrid.veri_linee⟧ lines dropped. ⟦concordgrid.veri_domande⟧ times it could not know whether an effect had happened, and asked a person.",
+"misure.3.n": "⟦concordgrid.decisioni⟧",
+"misure.4.n": "⟦concordgrid.attacchi_respinti⟧ of ⟦concordgrid.attacchi⟧",
+"misure.5.n": "⟦concordgrid.difetti⟧",
+"tempi.n": "⟦concordgrid.tempo⟧ s",
+"tempi.u": "to coordinate ⟦concordgrid.lavori⟧ jobs of five empty steps, every step safe on disk.",
+"tempi.limite": "23 December 2026, one machine with two processors, ⟦concordgrid.insieme⟧ jobs at a time. Empty steps: this is the cost of coordination, not of the work. Steps run inside the process for all four, each product in the best setup among those we tried. Each lane replays its measured total at true speed.",
+"tempi.lavori": "#concordgrid.lavori",
+"tempi.corsie.0.1": "#concordgrid.tempo",
+"tempi.corsie.1.1": "#concordgrid.restate",
+"tempi.corsie.2.1": "#concordgrid.langgraph",
+"tempi.corsie.3.1": "#concordgrid.dbos",
+"silicio.n": "⟦concordgrid.silicio⟧",
+"silicio.ns": "⟦concordgrid.silicio_medio⟧ µs",
+"silicio.testo": "to decide, on average. Under ⟦concordgrid.silicio_tetto⟧ µs each, counted on the board.",
+"silicio.limite": "23 December 2026, one Arty A7-35T. Serial link excluded: through it, ⟦concordgrid.silicio_seriale⟧ decisions a second. Decisions from a simulated world. ⟦concordgrid.silicio_guasti⟧ faults planted, ⟦concordgrid.silicio_trovati⟧ found. Nine of ⟦concordgrid.silicio_corse⟧ runs were rebuilt from a damaged log: without them, ⟦concordgrid.silicio_sicure⟧ decisions, none different.",
+"rete.da": "#concordgrid.numero_da",
+"rete.a": "#concordgrid.numero_a",
+"rete.partenza": "#concordgrid.numero_di_partenza",
+"rete.curva": "@concordgrid.curva",
+"piede": "Longarini Loris, founder. CONCORDGRID is private software, not in production. It runs on the client’s own computers. One grid is in command; a standby takes over only when a person says so. No outside security review yet. The nightly study was tested with simulated models and recorded answers⟦?concordgrid.compiti_utili=0|, not yet on live work⟧. Agents, jobs and prices on this page are generated."
+}
+},
+"execution-authority.html": {
+"scene": {
+"plate.rated.1": "Round trip ⟦ea.giro_min⟧–⟦ea.giro_max⟧ µs median, on persistent memory.",
+"plate.rated.2": "On the FPGA bench: ⟦ea.fpga⟧ million decisions per second.",
+"plate.tested.0": "17 Dec 2026, server with persistent memory. ⟦ea.limiti_passati⟧ limits of ⟦ea.limiti⟧ met.",
+"plate.tested.1": "Archived campaign: ⟦ea.archiviate⟧ signed operations, zero duplicates.",
+"lab.physical": "Physical receipt of technology ⟦portafoglio.numero63⟧, 17 December 2026, server with persistent memory: ⟦ea.limiti_passati⟧ limits of ⟦ea.limiti⟧ met. Round trip ⟦ea.giro_min⟧–⟦ea.giro_max⟧ µs median over nine series of ⟦ea.serie⟧ requests. Hand-over between client and service: ⟦ea.passaggio_min⟧–⟦ea.passaggio_max⟧ ns median, limit ⟦ea.passaggio_limite⟧ ns.",
+"assedio.n": "⟦ea.ostili⟧",
+"assedio.b": "⟦ea.ordini⟧ orders authorised, ⟦ea.effetti⟧ effects. 21 December 2026.",
+"assedio.l": "⟦ea.interruzioni⟧ forced interruptions. Generated traffic, one laboratory machine. Power loss tested in simulation only.",
+"senza.n": "⟦ea.senza_doppi⟧ of ⟦ea.senza_ordini⟧",
+"senza.tot": "#ea.senza_ordini",
+"senza.si": "#ea.senza_doppi"
+}
+},
+"fusor.html": {
+"scene": {
+"plate.rated.0": "⟦fusor.previsioni_uguali⟧ predictions of ⟦fusor.previsioni⟧ identical to the reference library.",
+"plate.rated.1": "Iris ⟦fusor.iris_giusti⟧ correct of ⟦fusor.iris⟧. Digits ⟦fusor.cifre_giuste⟧ of ⟦fusor.cifre⟧.",
+"plate.rated.2": "On the FPGA bench: ⟦fusor.fpga⟧ million decisions per second.",
+"machine.charge": "⟦fusor.immagini⟧ handwritten digits, ⟦fusor.per_passo⟧ for each step. Six of them, framed in gold, have a recorded change: tap one.",
+"lab.rows.0.0": "⟦fusor.previsioni_uguali⟧/389",
+"lab.rows.1.0": "⟦fusor.iris_giusti⟧/30",
+"lab.rows.2.0": "⟦fusor.cifre_giuste⟧/359",
+"lab.iris": "#fusor.iris",
+"lab.digits": "#fusor.cifre",
+"lab.digitsRight": "#fusor.cifre_giuste",
+"page.text.0": "A small model, ⟦fusor.pesi⟧ weights, trained on ⟦fusor.immagini⟧ digits in ⟦fusor.passi⟧ steps. Two recorded runs, one model."
+}
+},
+"index.html": {
+"scene": {
+"meta.description": "Seven platforms, ⟦portafoglio.tecnologie⟧ proprietary technologies and one method of validation, from the code to the silicon.",
+"plate.function": "⟦portafoglio.tecnologie⟧ proprietary technologies. Seven platforms for markets, autonomous work and evidence.",
+"plate.rated.0": "⟦portafoglio.fpga.decisioni⟧ decisions checked against an independent specification, zero errors.",
+"plate.rated.1": "The decision logic of ⟦portafoglio.fpga.tecnologie⟧ technologies, up to ⟦portafoglio.fpga.mhz⟧ MHz.",
+"plate.rated.2": "The seven platforms on the FPGA bench: ⟦portafoglio.piattaforme_superate⟧ of ⟦portafoglio.piattaforme⟧ passed, ⟦portafoglio.banco7.miliardi⟧ billion decisions checked, zero wrong.",
+"plate.rated.3": "⟦portafoglio.provate⟧ of ⟦portafoglio.tecnologie⟧ validated on physical hardware.",
+"plate.tested.1": "21 Dec 2026, internal re-check: ⟦portafoglio.riverifica.passate⟧ tests of ⟦portafoglio.riverifica.prove⟧.",
+"machine.line": "Seven platforms, ⟦portafoglio.tecnologie⟧ proprietary technologies, one method of validation.",
+"machine.reading": "Reading the receipts. {n} of ⟦portafoglio.tecnologie⟧.",
+"machine.ready": "{n} of ⟦portafoglio.tecnologie⟧ full receipts match the fingerprint etched on their die. Tap a die to open it.",
+"machine.decisions": "Decisions, ⟦portafoglio.fpga.nuclei⟧ cores",
+"machine.alt": "Wafer with ⟦portafoglio.tecnologie⟧ dies, one for each technology. The same receipts are listed below the plates.",
+"index.open": "Open the list of ⟦portafoglio.tecnologie⟧",
+"lab.tests": "⟦portafoglio.riverifica.passate⟧/190",
+"lab.testsText": "Internal re-check, 21 December 2026. ⟦portafoglio.riverifica.prove⟧ tests run, ⟦portafoglio.riverifica.passate⟧ passed.",
+"lab.compare.0.1": "#portafoglio.riverifica.mediana",
+"lab.compare.0.2": "#portafoglio.riverifica.confronti",
+"lab.compare.1.1": "#portafoglio.riverifica.p99",
+"lab.compare.1.2": "#portafoglio.riverifica.confronti",
+"lab.compare.2.1": "#portafoglio.riverifica.massimo",
+"lab.compare.2.2": "#portafoglio.riverifica.confronti",
+"lab.compareText": "⟦portafoglio.riverifica.confronti⟧ comparisons with reference engines, same day. Each square is one comparison. Black is better than the reference.",
+"lab.limits.0": "The FPGA campaign covers ⟦portafoglio.fpga.tecnologie⟧ technologies because only their decision fits on the board. It is not a certification.",
+"lab.limits.1": "⟦portafoglio.oscilloscopio.acquisizioni⟧ oscilloscope acquisitions, all of technology ⟦portafoglio.numero64⟧. Widths at half height. The instrument has no calibration certificate.",
+"lab.limits.2": "Gate N ran on two FPGA boards at ⟦portafoglio.filo.mbit⟧ Mbit/s in place of two servers. Gate R was run without a power-loss test.",
+"lab.limits.4": "⟦portafoglio.gate.riconciliate⟧ older gate entries were reconciled on 22 December 2026 with receipts already on file. The last ⟦portafoglio.gate.ultime⟧, all on gate D, were measured and passed the same day.",
+"plates.0.rate": "#liquidor.fpga",
+"plates.1.rate": "#paritas.fpga",
+"plates.2.rate": "#potestas.fpga",
+"plates.3.rate": "#ea.fpga",
+"plates.4.rate": "#fusor.fpga",
+"plates.5.rate": "#certamen.fpga",
+"plates.6.bench": "⟦concordgrid.silicio⟧ decisions, none different"
+},
+"meta": {
+"og:description": "Seven platforms, ⟦portafoglio.tecnologie⟧ proprietary technologies and one method of validation, from the code to the silicon.",
+"description": "Seven platforms, ⟦portafoglio.tecnologie⟧ proprietary technologies and one method of validation, from the code to the silicon."
+}
+},
+"liquidor.html": {
+"scene": {
+"lab.rows.0.n": "⟦liquidor.fpga_miliardi⟧",
+"lab.rows.0.c": "⟦liquidor.fpga⟧ million decisions per second. 21 December 2026.",
+"lab.rows.0.l": "Arty A7-35T. The decision logic, on one board. Operations generated on the chip. Network excluded. Not every part of that logic was included. ⟦liquidor.guasti_messi⟧ injected faults, ⟦liquidor.guasti_trovati⟧ found.",
+"lab.rows.1.n": "⟦liquidor.inserimenti_min⟧–⟦liquidor.inserimenti_max⟧",
+"lab.rows.1.c": "Order book with ⟦liquidor.libro⟧ resting orders. Two runs on one Mac, 20 December 2026.",
+"lab.rows.2.n": "⟦liquidor.rischio_mediana⟧ ns",
+"lab.rows.2.u": "median risk check, ⟦liquidor.rischio_p99⟧ ns p99",
+"lab.rows.3.n": "⟦liquidor.fix⟧ µs",
+"lab.rows.4.c": "More than ⟦liquidor.regole_milioni⟧ million rule configurations examined, as of ⟦al:liquidor.regole⟧. Each dot is ⟦liquidor.punto⟧ of them.",
+"giudizio.regole": "#liquidor.regole",
+"giudizio.regoleTesto": "⟦liquidor.regole_milioni⟧ million",
+"giudizio.grano": "#liquidor.grano",
+"giudizio.idee": "#liquidor.strategie_scritte",
+"giudizio.scartate": "#liquidor.scartate",
+"giudizio.osservate": "#liquidor.osservate",
+"giudizio.in_prova": "#liquidor.in_prova",
+"giudizio.ammesse": "#liquidor.ammesse",
+"giudizio.punto": "#liquidor.punto",
+"lab.rows.4.l": "⟦?liquidor.ammesse=0|Admission stays closed until one passes a fixed examination, set in advance.⟧⟦?liquidor.ammesse>0|Admitted after a fixed examination, set in advance. It is not a return, and none is promised.⟧"
+}
+},
+"paritas.html": {
+"scene": {
+"plate.rated.0": "⟦paritas.righe⟧ public ledger lines reconciled.",
+"plate.rated.1": "Faster than pandas in ⟦paritas.vinti⟧ comparisons out of ⟦paritas.confronti⟧, same machine.",
+"plate.rated.2": "On the FPGA bench: ⟦paritas.fpga⟧ million decisions per second.",
+"machine.line": "Two generated books, ⟦paritas.scena_righe⟧ lines each. They must agree.",
+"machine.foundAlone": "First different line: {n}, out of ⟦paritas.scena_righe⟧.",
+"lab.big": "⟦paritas.righe⟧",
+"lab.rows.1.1": "Faster in ⟦paritas.vinti⟧ comparisons out of ⟦paritas.confronti⟧. Same machine, same database reads.",
+"errori.n": "⟦paritas.errori⟧",
+"errori.b": "⟦paritas.righe⟧ public retail lines on each side. 22 December 2026."
+}
+},
+"potestas.html": {
+"scene": {
+"plate.rated.1": "On the FPGA bench: ⟦potestas.fpga⟧ million decisions per second.",
+"plate.tested.1": "Laboratory scan: ⟦potestas.lette⟧ agent requests, ⟦potestas.ammesse⟧ allowed, ⟦potestas.negate⟧ denied by exhausted grants.",
+"lab.text": "⟦potestas.lette⟧ lamps, one for each agent request. A dark lamp is a request refused because its grant was exhausted.",
+"lab.numbers.0.0": "⟦potestas.lette⟧",
+"lab.numbers.1.0": "⟦potestas.ammesse⟧",
+"lab.numbers.2.0": "⟦potestas.negate⟧",
+"lab.alt": "⟦potestas.lette⟧ recorded requests: ⟦potestas.ammesse⟧ allowed, ⟦potestas.negate⟧ refused",
+"attacco.n": "⟦potestas.ostili⟧",
+"attacco.b": "⟦potestas.oneste⟧ honest ones mixed in, all delivered."
+}
+}
+}

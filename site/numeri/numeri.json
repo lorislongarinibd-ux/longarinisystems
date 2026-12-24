@@ -1,0 +1,820 @@
+{
+"v": 1,
+"n": {
+"certamen.acquisizioni": {
+"x": 466,
+"al": "2026-12-17"
+},
+"certamen.alterati": {
+"x": 500,
+"al": "2026-12-22"
+},
+"certamen.alterati_cert": {
+"x": 300,
+"al": "2026-12-22"
+},
+"certamen.alterati_dati": {
+"x": 200,
+"al": "2026-12-22"
+},
+"certamen.battito": {
+"x": 1001.05,
+"dec": 2,
+"al": "2026-12-17"
+},
+"certamen.campioni_gs": {
+"x": 1,
+"al": "2026-12-17"
+},
+"certamen.canali_ns": {
+"x": 1.3,
+"dec": 1,
+"al": "2026-12-17"
+},
+"certamen.catture": {
+"x": 16,
+"al": "2026-12-17"
+},
+"certamen.catture_pagina": {
+"x": 32,
+"al": "2026-12-17"
+},
+"certamen.filtro": {
+"x": 20,
+"al": "2026-12-17"
+},
+"certamen.fpga": {
+"x": 156,
+"al": "2026-12-21"
+},
+"certamen.fronti": {
+"x": 16,
+"al": "2026-12-17"
+},
+"certamen.impostazioni": {
+"x": 16,
+"al": "2026-12-17"
+},
+"certamen.impulsi": {
+"x": 528,
+"al": "2026-12-17"
+},
+"certamen.impulsi_pagina": {
+"x": 512,
+"al": "2026-12-17"
+},
+"certamen.impulsi_scena": {
+"x": 16,
+"al": "2026-12-17"
+},
+"certamen.larghezza": {
+"x": 10.7,
+"dec": 1,
+"al": "2026-12-17"
+},
+"certamen.larghezza_filtro": {
+"x": 13.4,
+"dec": 1,
+"al": "2026-12-17"
+},
+"certamen.orologio_mhz": {
+"x": 1,
+"al": "2026-12-17"
+},
+"certamen.picco": {
+"x": 3.48,
+"dec": 2,
+"al": "2026-12-17"
+},
+"certamen.picco_filtro": {
+"x": 2.52,
+"dec": 2,
+"al": "2026-12-17"
+},
+"certamen.respinti": {
+"x": 500,
+"al": "2026-12-22"
+},
+"certamen.uscita": {
+"x": 14.1,
+"dec": 1,
+"al": "2026-12-17"
+},
+"certamen.uscita_corretta": {
+"x": 12.8,
+"dec": 1,
+"al": "2026-12-17"
+},
+"concordgrid.attacchi": {
+"x": 13,
+"al": "2026-12-23"
+},
+"concordgrid.attacchi_respinti": {
+"x": 13,
+"al": "2026-12-23"
+},
+"concordgrid.compiti_da_parte": {
+"x": 364,
+"al": "2026-12-23"
+},
+"concordgrid.compiti_utili": {
+"x": 0,
+"al": "2026-12-24"
+},
+"concordgrid.correnti": {
+"x": 4676,
+"al": "2026-12-23"
+},
+"concordgrid.dbos": {
+"x": 2.27,
+"dec": 2,
+"al": "2026-12-23"
+},
+"concordgrid.decisioni": {
+"x": 7129,
+"al": "2026-12-23"
+},
+"concordgrid.difetti": {
+"x": 18,
+"al": "2026-12-23"
+},
+"concordgrid.giri_max": {
+"x": 6,
+"al": "2026-12-23"
+},
+"concordgrid.giri_min": {
+"x": 4,
+"al": "2026-12-23"
+},
+"concordgrid.insieme": {
+"x": 32,
+"al": "2026-12-23"
+},
+"concordgrid.langgraph": {
+"x": 2.15,
+"dec": 2,
+"al": "2026-12-23"
+},
+"concordgrid.lavori": {
+"x": 200,
+"al": "2026-12-23"
+},
+"concordgrid.numero_a": {
+"x": 90.43,
+"dec": 2,
+"al": "2026-12-24"
+},
+"concordgrid.numero_da": {
+"x": 85.26,
+"dec": 2,
+"al": "2026-12-24"
+},
+"concordgrid.numero_del_giorno": {
+"x": 87.93,
+"dec": 2,
+"al": "2026-12-24"
+},
+"concordgrid.numero_di_partenza": {
+"x": 87.93,
+"dec": 2,
+"al": "2026-12-24"
+},
+"concordgrid.partizioni": {
+"x": 4,
+"al": "2026-12-23"
+},
+"concordgrid.restate": {
+"x": 1.53,
+"dec": 2,
+"al": "2026-12-23"
+},
+"concordgrid.sfide_perse": {
+"x": 0,
+"al": "2026-12-24"
+},
+"concordgrid.sfide_vinte": {
+"x": 0,
+"al": "2026-12-24"
+},
+"concordgrid.silicio": {
+"x": 1024000,
+"al": "2026-12-23"
+},
+"concordgrid.silicio_corse": {
+"x": 256,
+"al": "2026-12-23"
+},
+"concordgrid.silicio_guasti": {
+"x": 10,
+"al": "2026-12-23"
+},
+"concordgrid.silicio_medio": {
+"x": 37.4,
+"dec": 1,
+"al": "2026-12-23"
+},
+"concordgrid.silicio_seriale": {
+"x": 1626,
+"al": "2026-12-23"
+},
+"concordgrid.silicio_sicure": {
+"x": 988000,
+"al": "2026-12-23"
+},
+"concordgrid.silicio_tetto": {
+"x": 80,
+"al": "2026-12-23"
+},
+"concordgrid.silicio_trovati": {
+"x": 10,
+"al": "2026-12-23"
+},
+"concordgrid.storie": {
+"x": 3000,
+"al": "2026-12-23"
+},
+"concordgrid.tempo": {
+"x": 0.48,
+"dec": 2,
+"al": "2026-12-23"
+},
+"concordgrid.tornate_indietro": {
+"x": 0,
+"al": "2026-12-24"
+},
+"concordgrid.uccisioni": {
+"x": 10371,
+"al": "2026-12-23"
+},
+"concordgrid.unseen": {
+"x": 0.917,
+"dec": 3,
+"al": "2026-12-23"
+},
+"concordgrid.unseen_first": {
+"x": 0.908,
+"dec": 3,
+"al": "2026-12-23"
+},
+"concordgrid.unseen_majority": {
+"x": 0.874,
+"dec": 3,
+"al": "2026-12-23"
+},
+"concordgrid.unseen_max": {
+"x": 0.938,
+"dec": 3,
+"al": "2026-12-23"
+},
+"concordgrid.unseen_min": {
+"x": 0.894,
+"dec": 3,
+"al": "2026-12-23"
+},
+"concordgrid.unseen_models": {
+"x": 11,
+"al": "2026-12-23"
+},
+"concordgrid.unseen_noexample": {
+"x": 0.786,
+"dec": 3,
+"al": "2026-12-23"
+},
+"concordgrid.unseen_noexample_majority": {
+"x": 0.737,
+"dec": 3,
+"al": "2026-12-23"
+},
+"concordgrid.unseen_tasks": {
+"x": 498,
+"al": "2026-12-23"
+},
+"concordgrid.veri_domande": {
+"x": 1442,
+"al": "2026-12-23"
+},
+"concordgrid.veri_effetti": {
+"x": 22189,
+"al": "2026-12-23"
+},
+"concordgrid.veri_lavori": {
+"x": 33310,
+"al": "2026-12-23"
+},
+"concordgrid.veri_linee": {
+"x": 35,
+"al": "2026-12-23"
+},
+"concordgrid.veri_uccisioni": {
+"x": 59,
+"al": "2026-12-23"
+},
+"ea.archiviate": {
+"x": 3651,
+"al": "2026-12-21"
+},
+"ea.effetti": {
+"x": 1547,
+"al": "2026-12-21"
+},
+"ea.fpga": {
+"x": 120,
+"al": "2026-12-21"
+},
+"ea.giro_max": {
+"x": 23.2,
+"dec": 1,
+"al": "2026-12-17"
+},
+"ea.giro_min": {
+"x": 22.8,
+"dec": 1,
+"al": "2026-12-17"
+},
+"ea.interruzioni": {
+"x": 3010,
+"al": "2026-12-21"
+},
+"ea.limiti": {
+"x": 54,
+"al": "2026-12-17"
+},
+"ea.limiti_passati": {
+"x": 54,
+"al": "2026-12-17"
+},
+"ea.ms.alterazioni": {
+"x": 240,
+"al": "2026-12-23"
+},
+"ea.ms.alterazioni_prima": {
+"x": 239,
+"al": "2026-12-23"
+},
+"ea.ms.alterazioni_trovate": {
+"x": 240,
+"al": "2026-12-23"
+},
+"ea.ms.arresti": {
+"x": 100,
+"al": "2026-12-23"
+},
+"ea.ms.contraffatte": {
+"x": 0,
+"al": "2026-12-23"
+},
+"ea.ms.contraffatte_su": {
+"x": 100,
+"al": "2026-12-23"
+},
+"ea.ms.doppi": {
+"x": 0,
+"al": "2026-12-23"
+},
+"ea.ms.doppi_su": {
+"x": 500,
+"al": "2026-12-23"
+},
+"ea.ms.genuine": {
+"x": 100,
+"al": "2026-12-23"
+},
+"ea.ms.genuine_su": {
+"x": 100,
+"al": "2026-12-23"
+},
+"ea.ms.http_no": {
+"x": 1181,
+"al": "2026-12-23"
+},
+"ea.ms.http_si": {
+"x": 2384,
+"al": "2026-12-23"
+},
+"ea.ms.mediana": {
+"x": 423,
+"al": "2026-12-23"
+},
+"ea.ms.ms_alterazioni": {
+"x": 195,
+"al": "2026-12-23"
+},
+"ea.ms.ms_contraffatte": {
+"x": 100,
+"al": "2026-12-23"
+},
+"ea.ms.ms_corretta_su": {
+"x": 15024,
+"al": "2026-12-23"
+},
+"ea.ms.ms_doppi": {
+"x": 172,
+"al": "2026-12-23"
+},
+"ea.ms.ms_doppi_su": {
+"x": 500,
+"al": "2026-12-23"
+},
+"ea.ms.ms_mediana": {
+"x": 723,
+"al": "2026-12-23"
+},
+"ea.ms.ms_p99": {
+"x": 1671,
+"al": "2026-12-23"
+},
+"ea.ms.ms_perse": {
+"x": 17003,
+"al": "2026-12-23"
+},
+"ea.ms.ms_perse_su": {
+"x": 18343,
+"al": "2026-12-23"
+},
+"ea.ms.p99": {
+"x": 936,
+"al": "2026-12-23"
+},
+"ea.ms.perse": {
+"x": 0,
+"al": "2026-12-23"
+},
+"ea.ms.perse_su": {
+"x": 35389,
+"al": "2026-12-23"
+},
+"ea.ms.tagli": {
+"x": 20,
+"al": "2026-12-23"
+},
+"ea.ms.tenute": {
+"x": 27,
+"al": "2026-12-23"
+},
+"ea.ms.tenute_fatte": {
+"x": 13,
+"al": "2026-12-23"
+},
+"ea.ms.tenute_no": {
+"x": 14,
+"al": "2026-12-23"
+},
+"ea.ordini": {
+"x": 1547,
+"al": "2026-12-21"
+},
+"ea.ostili": {
+"x": 1331590,
+"al": "2026-12-21"
+},
+"ea.passaggio_limite": {
+"x": 500,
+"al": "2026-12-17"
+},
+"ea.passaggio_max": {
+"x": 440,
+"al": "2026-12-17"
+},
+"ea.passaggio_min": {
+"x": 381,
+"al": "2026-12-17"
+},
+"ea.richieste": {
+"x": 900000,
+"al": "2026-12-17"
+},
+"ea.senza_doppi": {
+"x": 129,
+"al": "2026-12-21"
+},
+"ea.senza_ordini": {
+"x": 200,
+"al": "2026-12-21"
+},
+"ea.serie": {
+"x": 100000,
+"al": "2026-12-17"
+},
+"fusor.cifre": {
+"x": 359,
+"al": "2026-12-20"
+},
+"fusor.cifre_giuste": {
+"x": 341,
+"al": "2026-12-20"
+},
+"fusor.fpga": {
+"x": 107,
+"al": "2026-12-21"
+},
+"fusor.immagini": {
+"x": 1440,
+"al": "2026-12-21"
+},
+"fusor.iris": {
+"x": 30,
+"al": "2026-12-20"
+},
+"fusor.iris_giusti": {
+"x": 30,
+"al": "2026-12-20"
+},
+"fusor.passi": {
+"x": 240,
+"al": "2026-12-21"
+},
+"fusor.per_passo": {
+"x": 48,
+"al": "2026-12-21"
+},
+"fusor.pesi": {
+"x": 650,
+"al": "2026-12-21"
+},
+"fusor.previsioni": {
+"x": 389,
+"al": "2026-12-20"
+},
+"fusor.previsioni_uguali": {
+"x": 389,
+"al": "2026-12-20"
+},
+"liquidor.a_mano": {
+"x": 150,
+"al": "2026-12-24"
+},
+"liquidor.ammesse": {
+"x": 0,
+"al": "2026-12-24"
+},
+"liquidor.blind_effect": {
+"x": 12,
+"al": "2026-12-23"
+},
+"liquidor.caso_su": {
+"x": 100,
+"al": "2026-12-23"
+},
+"liquidor.finte": {
+"x": 300,
+"al": "2026-12-23"
+},
+"liquidor.fix": {
+"x": 2.263,
+"dec": 3,
+"al": "2026-12-20"
+},
+"liquidor.fpga": {
+"x": 130,
+"al": "2026-12-21"
+},
+"liquidor.fpga_miliardi": {
+"x": 4.3,
+"dec": 1,
+"al": "2026-12-21"
+},
+"liquidor.grano": {
+"x": 10000,
+"al": "2026-12-24"
+},
+"liquidor.guasti_messi": {
+"x": 11,
+"al": "2026-12-21"
+},
+"liquidor.guasti_trovati": {
+"x": 11,
+"al": "2026-12-21"
+},
+"liquidor.in_prova": {
+"x": 5,
+"al": "2026-12-24"
+},
+"liquidor.inserimenti_max": {
+"x": 6.48,
+"dec": 2,
+"al": "2026-12-20"
+},
+"liquidor.inserimenti_min": {
+"x": 6.3,
+"dec": 2,
+"al": "2026-12-20"
+},
+"liquidor.libro": {
+"x": 50000,
+"al": "2026-12-20"
+},
+"liquidor.osservate": {
+"x": 78,
+"al": "2026-12-24"
+},
+"liquidor.piantate": {
+"x": 10,
+"al": "2026-12-23"
+},
+"liquidor.piantate_trovate": {
+"x": 10,
+"al": "2026-12-23"
+},
+"liquidor.picked_effect": {
+"x": 48,
+"al": "2026-12-23"
+},
+"liquidor.punto": {
+"x": 100,
+"al": "2026-12-24"
+},
+"liquidor.regole": {
+"x": 45391572,
+"al": "2026-12-24"
+},
+"liquidor.regole_milioni": {
+"x": 45,
+"al": "2026-12-24"
+},
+"liquidor.rifatte": {
+"x": 39,
+"al": "2026-12-23"
+},
+"liquidor.rifatte_uguali": {
+"x": 39,
+"al": "2026-12-23"
+},
+"liquidor.rischio_mediana": {
+"x": 65,
+"al": "2026-12-20"
+},
+"liquidor.rischio_p99": {
+"x": 101,
+"al": "2026-12-20"
+},
+"liquidor.scartate": {
+"x": 1021,
+"al": "2026-12-24"
+},
+"liquidor.scelte_su": {
+"x": 100,
+"al": "2026-12-23"
+},
+"liquidor.strategie_scritte": {
+"x": 1104,
+"al": "2026-12-24"
+},
+"paritas.confronti": {
+"x": 3,
+"al": "2026-12-20"
+},
+"paritas.errori": {
+"x": 50000,
+"al": "2026-12-22"
+},
+"paritas.fpga": {
+"x": 113,
+"al": "2026-12-21"
+},
+"paritas.righe": {
+"x": 541909,
+"al": "2026-12-22"
+},
+"paritas.scena_righe": {
+"x": 131072,
+"al": "2026-12-21"
+},
+"paritas.vinti": {
+"x": 3,
+"al": "2026-12-20"
+},
+"portafoglio.altre": {
+"x": 64,
+"al": "2026-12-17"
+},
+"portafoglio.banco6.ns": {
+"x": 200,
+"al": "2026-12-21"
+},
+"portafoglio.banco7.miliardi": {
+"x": 22.6,
+"dec": 1,
+"al": "2026-12-23"
+},
+"portafoglio.campagna63": {
+"x": 63,
+"al": "2026-12-18"
+},
+"portafoglio.filo.mbit": {
+"x": 100,
+"al": "2026-12-18"
+},
+"portafoglio.fpga.decisioni": {
+"x": 18119393280,
+"al": "2026-12-17"
+},
+"portafoglio.fpga.mhz": {
+"x": 300,
+"al": "2026-12-17"
+},
+"portafoglio.fpga.nuclei": {
+"x": 54,
+"al": "2026-12-17"
+},
+"portafoglio.fpga.tecnologie": {
+"x": 55,
+"al": "2026-12-17"
+},
+"portafoglio.gate.riconciliate": {
+"x": 23,
+"al": "2026-12-18"
+},
+"portafoglio.gate.ultime": {
+"x": 8,
+"al": "2026-12-18"
+},
+"portafoglio.numero63": {
+"x": 63,
+"al": "2026-12-17"
+},
+"portafoglio.numero64": {
+"x": 64,
+"al": "2026-12-17"
+},
+"portafoglio.numero65": {
+"x": 65,
+"al": "2026-12-23"
+},
+"portafoglio.oscilloscopio.acquisizioni": {
+"x": 466,
+"al": "2026-12-17"
+},
+"portafoglio.piattaforme": {
+"x": 7,
+"al": "2026-12-23"
+},
+"portafoglio.piattaforme_superate": {
+"x": 7,
+"al": "2026-12-23"
+},
+"portafoglio.provate": {
+"x": 65,
+"al": "2026-12-23"
+},
+"portafoglio.riverifica.confronti": {
+"x": 18,
+"al": "2026-12-21"
+},
+"portafoglio.riverifica.massimo": {
+"x": 12,
+"al": "2026-12-21"
+},
+"portafoglio.riverifica.mediana": {
+"x": 18,
+"al": "2026-12-21"
+},
+"portafoglio.riverifica.p99": {
+"x": 17,
+"al": "2026-12-21"
+},
+"portafoglio.riverifica.passate": {
+"x": 190,
+"al": "2026-12-21"
+},
+"portafoglio.riverifica.prove": {
+"x": 190,
+"al": "2026-12-21"
+},
+"portafoglio.tecnologie": {
+"x": 65,
+"al": "2026-12-18"
+},
+"potestas.ammesse": {
+"x": 1808,
+"al": "2026-12-20"
+},
+"potestas.fpga": {
+"x": 117,
+"al": "2026-12-21"
+},
+"potestas.lette": {
+"x": 1920,
+"al": "2026-12-20"
+},
+"potestas.negate": {
+"x": 112,
+"al": "2026-12-20"
+},
+"potestas.oneste": {
+"x": 1966,
+"al": "2026-12-22"
+},
+"potestas.ostili": {
+"x": 103300,
+"al": "2026-12-22"
+}
+},
+"serie": {
+"concordgrid.curva": [
+[
+"2026-12-24",
+87.93
+]
+]
+}
+}

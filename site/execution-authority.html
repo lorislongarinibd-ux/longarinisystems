@@ -402,7 +402,7 @@ button[data-kill]:disabled:hover,button[data-forge]:disabled:hover,button[data-n
       <div class="titolo">
         <h1>Governance<br>for artificial<br>intelligence<br>that acts.</h1>
         <p>Identity, authorisation, a single effect and signed proof, for every action of an agent, a program or a person.</p>
-        <p class="misura">120 million decisions a second. <span>FPGA bench, network excluded.</span></p>
+        <p class="misura"><data data-n="ea.fpga">120</data> million decisions a second. <span>FPGA bench, network excluded.</span></p>
       </div>
       <div class="banco">
         <div class="conti">
@@ -540,34 +540,34 @@ button[data-kill]:disabled:hover,button[data-forge]:disabled:hover,button[data-n
   </div>
   <div class="pista" tabindex="0" role="group" aria-label="Results of the comparison, scroll sideways">
     <div class="linea">
-      <p class="che">Confirmed decisions lost after 20 simulated power cuts</p>
-      <b>0</b><p class="di">of 35,389<br>EXECUTION AUTHORITY</p>
-      <b class="loro">17,003</b><p class="di">of 18,343<br>Agent Governance Toolkit</p>
-      <p class="nota">After one of the cuts the toolkit did not restart. In the configuration we corrected, it lost none of 15,024.</p>
+      <p class="che">Confirmed decisions lost after <data data-n="ea.ms.tagli">20</data> simulated power cuts</p>
+      <b><data data-n="ea.ms.perse">0</data></b><p class="di">of <data data-n="ea.ms.perse_su">35,389</data><br>EXECUTION AUTHORITY</p>
+      <b class="loro"><data data-n="ea.ms.ms_perse">17,003</data></b><p class="di">of <data data-n="ea.ms.ms_perse_su">18,343</data><br>Agent Governance Toolkit</p>
+      <p class="nota">After one of the cuts the toolkit did not restart. In the configuration we corrected, it lost none of <data data-n="ea.ms.ms_corretta_su">15,024</data>.</p>
     </div>
     <div class="linea">
       <p class="che">Orders executed more than once by a system that cannot recognise a repeat</p>
-      <b>0</b><p class="di">of 500, with 27 held for a person<br>EXECUTION AUTHORITY</p>
-      <b class="loro">172</b><p class="di">of 500, none of them reported<br>Agent Governance Toolkit</p>
-      <p class="nota">100 forced stops. Of the 27 held for a person, 13 had been executed and 14 had not.</p>
+      <b><data data-n="ea.ms.doppi">0</data></b><p class="di">of <data data-n="ea.ms.doppi_su">500</data>, with <data data-n="ea.ms.tenute">27</data> held for a person<br>EXECUTION AUTHORITY</p>
+      <b class="loro"><data data-n="ea.ms.ms_doppi">172</data></b><p class="di">of <data data-n="ea.ms.ms_doppi_su">500</data>, none of them reported<br>Agent Governance Toolkit</p>
+      <p class="nota"><data data-n="ea.ms.arresti">100</data> forced stops. Of the <data data-n="ea.ms.tenute">27</data> held for a person, <data data-n="ea.ms.tenute_fatte">13</data> had been executed and <data data-n="ea.ms.tenute_no">14</data> had not.</p>
     </div>
     <div class="linea">
       <p class="che">The decision alone, at equal durability</p>
-      <b>423 µs</b><p class="di">median, 936 at the 99th percentile<br>EXECUTION AUTHORITY</p>
-      <b class="loro">723 µs</b><p class="di">median, 1,671 at the 99th percentile<br>Agent Governance Toolkit</p>
-      <p class="nota">With rules, over HTTP our full path is slower than the toolkit: 1,181 µs for a refusal, 2,384 µs for an executed yes. The toolkit is timed in the configuration we corrected.</p>
+      <b><data data-n="ea.ms.mediana">423</data> µs</b><p class="di">median, <data data-n="ea.ms.p99">936</data> at the 99th percentile<br>EXECUTION AUTHORITY</p>
+      <b class="loro"><data data-n="ea.ms.ms_mediana">723</data> µs</b><p class="di">median, <data data-n="ea.ms.ms_p99">1,671</data> at the 99th percentile<br>Agent Governance Toolkit</p>
+      <p class="nota">With rules, over HTTP our full path is slower than the toolkit: <data data-n="ea.ms.http_no">1,181</data> µs for a refusal, <data data-n="ea.ms.http_si">2,384</data> µs for an executed yes. The toolkit is timed in the configuration we corrected.</p>
     </div>
     <div class="linea">
-      <p class="che">Alterations found, of 240 made to the record</p>
-      <b>240</b><p class="di">after correcting our verifier, which first found 239<br>EXECUTION AUTHORITY</p>
-      <b class="loro">195</b><p class="di">by its own verification<br>Agent Governance Toolkit</p>
+      <p class="che">Alterations found, of <data data-n="ea.ms.alterazioni">240</data> made to the record</p>
+      <b><data data-n="ea.ms.alterazioni_trovate">240</data></b><p class="di">after correcting our verifier, which first found <data data-n="ea.ms.alterazioni_prima">239</data><br>EXECUTION AUTHORITY</p>
+      <b class="loro"><data data-n="ea.ms.ms_alterazioni">195</data></b><p class="di">by its own verification<br>Agent Governance Toolkit</p>
       <p class="nota">Both were measured again after our correction.</p>
     </div>
     <div class="linea">
       <p class="che">Invented decisions accepted by a third party</p>
-      <b>0</b><p class="di">of 100<br>EXECUTION AUTHORITY</p>
-      <b class="loro">100</b><p class="di">of 100<br>Agent Governance Toolkit</p>
-      <p class="nota">Genuine decisions were accepted, and altered ones refused, by both: 100 of 100.</p>
+      <b><data data-n="ea.ms.contraffatte">0</data></b><p class="di">of <data data-n="ea.ms.contraffatte_su">100</data><br>EXECUTION AUTHORITY</p>
+      <b class="loro"><data data-n="ea.ms.ms_contraffatte">100</data></b><p class="di">of <data data-n="ea.ms.contraffatte_su">100</data><br>Agent Governance Toolkit</p>
+      <p class="nota">Genuine decisions were accepted, and altered ones refused, by both: <data data-n="ea.ms.genuine">100</data> of <data data-n="ea.ms.genuine_su">100</data>.</p>
     </div>
     <div class="linea avanti">
       <b>Where the<br>toolkit is<br>ahead</b>
@@ -584,11 +584,11 @@ button[data-kill]:disabled:hover,button[data-forge]:disabled:hover,button[data-n
 
 <section class="tuo" id="tuo">
   <p class="su">On the bench</p>
-  <output style="font-size:clamp(120px,27vw,500px)">22.8</output>
-  <p class="unita">&micro;s, median round trip on persistent memory in the fastest of nine series; 23.2 in the slowest</p>
+  <output style="font-size:clamp(120px,27vw,500px)"><data data-n="ea.giro_min">22.8</data></output>
+  <p class="unita">&micro;s, median round trip on persistent memory in the fastest of nine series; <data data-n="ea.giro_max">23.2</data> in the slowest</p>
   <div class="due">
-    <p><b>54 of 54</b> limits met, on a server with persistent memory</p>
-    <p><b>900,000</b> requests, 17 December 2026</p>
+    <p><b><data data-n="ea.limiti_passati">54</data> of <data data-n="ea.limiti">54</data></b> limits met, on a server with persistent memory</p>
+    <p><b><data data-n="ea.richieste">900,000</data></b> requests, 17 December 2026</p>
   </div>
 </section>
 
