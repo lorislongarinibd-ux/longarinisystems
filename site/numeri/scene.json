@@ -123,7 +123,7 @@
 "lab.compare.2.2": "#portafoglio.riverifica.confronti",
 "lab.compareText": "⟦portafoglio.riverifica.confronti⟧ comparisons with reference engines, same day. Each square is one comparison. Black is better than the reference.",
 "lab.limits.0": "The FPGA campaign covers ⟦portafoglio.fpga.tecnologie⟧ technologies because only their decision fits on the board. It is not a certification.",
-"lab.limits.1": "⟦portafoglio.oscilloscopio.acquisizioni⟧ oscilloscope acquisitions, all of technology ⟦portafoglio.numero64⟧. Widths at half height. The instrument has no calibration certificate.",
+"lab.limits.1": "⟦portafoglio.oscilloscopio.acquisizioni⟧ oscilloscope acquisitions, all of technology ⟦portafoglio.numero64⟧. Widths at half height. Measured with a Rigol DS1102E oscilloscope.",
 "lab.limits.2": "Gate N ran on two FPGA boards at ⟦portafoglio.filo.mbit⟧ Mbit/s in place of two servers. Gate R was run without a power-loss test.",
 "lab.limits.4": "⟦portafoglio.gate.riconciliate⟧ older gate entries were reconciled on 22 December 2026 with receipts already on file. The last ⟦portafoglio.gate.ultime⟧, all on gate D, were measured and passed the same day.",
 "plates.0.rate": "#liquidor.fpga",
