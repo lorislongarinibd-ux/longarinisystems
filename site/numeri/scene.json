@@ -109,7 +109,7 @@
 "plate.tested.1": "21 Dec 2026, internal re-check: ⟦portafoglio.riverifica.passate⟧ tests of ⟦portafoglio.riverifica.prove⟧.",
 "machine.line": "Seven platforms, ⟦portafoglio.tecnologie⟧ proprietary technologies, one method of validation.",
 "machine.reading": "Reading the receipts. {n} of ⟦portafoglio.tecnologie⟧.",
-"machine.ready": "{n} of ⟦portafoglio.tecnologie⟧ full receipts match the fingerprint etched on their die. Tap a die to open it.",
+"machine.ready": "{n} of ⟦portafoglio.tecnologie⟧ full receipts match the fingerprint etched on their die: 8 recomputed on your device, 57 checked before publication. Tap a die to open it.",
 "machine.decisions": "Decisions, ⟦portafoglio.fpga.nuclei⟧ cores",
 "machine.alt": "Wafer with ⟦portafoglio.tecnologie⟧ dies, one for each technology. The same receipts are listed below the plates.",
 "index.open": "Open the list of ⟦portafoglio.tecnologie⟧",
